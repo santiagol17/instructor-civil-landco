@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructor de ingeniería civil · Cuaderno de obra</title>
+<meta name="claude:search" content="Instructor multipista para estudiantes de ingeniería civil: portada, analista de vocación con preguntas que recomiendan por dónde empezar, y rutas prácticas de construcción, geotecnia, estructuras, pavimentos, hidráulica, topografía, BIM, gerencia, urbanismo y medio ambiente. Cada ruta tiene cursos por niveles con trabajos prácticos, lecciones, resultado esperado y revisión de entregas. Incluye progreso por metas, simulacros de entrevista, preguntas técnicas, inglés de obra, registro de horas y plan semanal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --paper:light-dark(#F6F3EC,#151715);
+  --surface:light-dark(#FFFDF8,#1E201D);
+  --inset:light-dark(#EFEAE0,#262924);
+  --ink:light-dark(#1E211E,#ECE8DE);
+  --muted:light-dark(#4E4C45,#B8B4A8);
+  --line:light-dark(#C9C0AD,#3C4039);
+  --line-strong:light-dark(#AFA691,#565B52);
+  --acc:light-dark(#B44A2D,#E0805B);
+  --acc-ink:light-dark(#FFFFFF,#1A1613);
+  --ok:light-dark(#4E6B57,#7FA98C);
+  --wash:light-dark(#F6E4C2,#3A3325);
+  --stage:light-dark(#20231F,#111311);
+  --font-d:"Fraunces",Georgia,serif;
+  --font-u:"DM Sans",system-ui,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--font-u);letter-spacing:-.005em;overflow-x:clip}
+h1,h2,h3,.big,.score,.q,.vt,.cele-t,.step b{font-family:var(--font-d);font-optical-sizing:auto;font-weight:400;letter-spacing:-.022em;line-height:1.08;margin:0}
+mark{background:none;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Estructura: filete lateral + columna de lectura */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100dvh}
+.rail{position:sticky;top:0;height:100dvh;background:var(--surface);border-right:1px solid var(--line);padding:26px 18px 20px;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.mark{flex:none;width:38px;height:38px;border:1.5px solid var(--acc);border-radius:3px;display:grid;place-items:center;font:500 12px var(--font-m);letter-spacing:.04em;color:var(--acc)}
+.brand-t{display:block;font-family:var(--font-d);font-size:21px;line-height:1.05;letter-spacing:-.02em}
+.brand-s{display:block;font:500 9.5px/1.4 var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.rail-meta{font:400 10px/1.5 var(--font-m);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding:17px 0 11px}
+#nav{display:flex;flex-direction:column;gap:2px}
+#nav a,#nav .nav-toggle{display:flex;gap:10px;align-items:center;padding:10px 10px 10px 12px;border-left:2px solid transparent;border-radius:0 5px 5px 0;color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:background .18s,color .18s,border-color .18s;background:transparent;border-top:0;border-right:0;border-bottom:0;width:100%;text-align:left;min-height:40px}
+#nav a i{font:400 10px var(--font-m);font-style:normal;opacity:.65;width:18px;flex:none}
+#nav a:hover,#nav .nav-toggle:hover{color:var(--ink);background:var(--inset)}
+#nav a[aria-current=page]{color:var(--ink);border-left-color:var(--acc);background:var(--inset);font-weight:600}
+#nav a[aria-current=page] i{color:var(--acc);opacity:1}
+.nav-group{display:block}
+.nav-toggle{cursor:pointer;justify-content:space-between}
+.nav-toggle span{display:flex;align-items:center;gap:10px}
+.nav-toggle .chev{width:14px;height:14px;flex:none;transition:transform .18s;opacity:.7}
+.nav-group.open .nav-toggle .chev{transform:rotate(180deg)}
+.nav-group.open .nav-toggle{color:var(--ink)}
+.nav-sub{display:none;padding:2px 0 6px 10px}
+.nav-group.open .nav-sub{display:flex;flex-direction:column;gap:2px}
+.nav-sub a{font-size:13.5px;padding:8px 10px 8px 12px;min-height:36px}
+.nav-top{margin-bottom:4px}
+.rail-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
+.rail-stat{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.rail-stat b{display:block;font-family:var(--font-d);font-size:34px;font-weight:400;line-height:1;color:var(--ink)}
+.rail-stat span{display:block;font:400 10px/1.5 var(--font-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.rail-note{font:400 10px/1.55 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;padding:8px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);font:500 10px var(--font-m);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+#status{font:500 13px var(--font-u);letter-spacing:0;text-transform:none;color:var(--acc);text-align:right}
+.theme-btn{flex:none;min-height:34px;height:34px;width:34px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted)}
+.theme-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+.user-btn{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted);font:500 11px var(--font-m);letter-spacing:.02em;white-space:nowrap}
+.user-btn b{color:var(--ink);font-weight:500}
+.user-btn:hover{border-color:var(--line-strong);color:var(--ink)}
+.main{min-width:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.masthead{padding-top:clamp(30px,5vw,54px);padding-bottom:clamp(22px,3vw,34px)}
+.eyebrow{font:500 11px var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.masthead h1{font-size:clamp(38px,5.4vw,58px)}
+.masthead p{margin:12px 0 0;color:var(--muted);font-size:16px;max-width:62ch}
+section{display:none;padding:0 0 58px}
+section.on{display:block}
+.sec-bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:14px 0 18px;margin-bottom:20px}
+.sec-bar .eyebrow{margin:0}
+.sec-note{font:400 10.5px var(--font-m);letter-spacing:.06em;color:var(--muted)}
+
+/* Controles */
+button,select,input,textarea{font:inherit;font-size:15px;color:inherit}
+button{min-height:42px;padding:0 16px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);font:500 14px var(--font-u);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+button:hover{border-color:var(--ink);background:var(--inset)}
+button.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.main:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.muted{color:var(--muted);font-size:14px;line-height:1.55}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.track{grid-column:1/-1;height:6px;background:var(--inset);border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.track i.done{background:var(--ok)}
+
+/* 01 · Progreso */
+.cele{border:1px solid var(--acc);border-left:4px solid var(--acc);background:var(--inset);margin-bottom:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cele[hidden]{display:none}
+.cele-t{display:block;font-size:22px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:stretch}
+.hero>.card:first-child{border-top:3px solid var(--acc);display:flex;flex-direction:column}
+.big{font-size:clamp(72px,10vw,104px);line-height:.9;margin:16px 0 8px;font-weight:400}
+.big small{font-family:var(--font-m);font-size:14px;font-weight:400;color:var(--muted);vertical-align:baseline;margin-left:2px}
+.streak{display:block;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.streak b{display:inline-block;margin-right:9px;font-family:var(--font-d);font-size:27px;font-weight:600;color:var(--acc)}
+.streak span{font:400 11.5px var(--font-m);color:var(--muted)}
+.goal,.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.goal:last-child,.part:last-child{border-bottom:0}
+.goal b,.part b{font-weight:600;font-size:15px}
+.val{font:400 12px var(--font-m);color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.part a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.part a:hover{color:var(--acc);border-bottom-color:var(--acc)}
+.part label{display:flex;gap:10px;align-items:center;grid-column:1/-1;cursor:pointer;font-size:14px}
+.part.cert label{grid-column:1}
+.part input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.step{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--line-strong);border-radius:6px;padding:15px 16px;display:flex;flex-direction:column}
+.step .muted{font:400 10px var(--font-m);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:9px}
+.step b{font-size:18px;font-weight:600;display:block;margin:0 0 16px;min-height:2.3em}
+.step .track{margin-top:auto}
+.step.cur{border-top-color:var(--acc)}
+.step.ok{border-top-color:var(--ok)}
+.step.lock{opacity:.82}
+.step.lock b{color:var(--muted)}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:400 18px var(--font-m);color:var(--acc);margin-right:10px}
+details[open]>summary::before{content:"−"}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.tg label{display:grid;gap:5px;font:400 10.5px var(--font-m);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hist{margin-top:18px}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr) 132px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row .d{font:400 11px var(--font-m);color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.row .sc{display:flex;align-items:center;gap:10px;font:500 12px var(--font-m);font-variant-numeric:tabular-nums}
+.row .sc span{flex:1;height:3px;background:var(--line);display:block}
+.row .sc span i{display:block;height:100%;background:var(--ink)}
+
+/* 02 · Cursos */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px;border-bottom:1px solid var(--line)}
+.chips button{flex:none;border-radius:6px;min-height:38px;padding:0 13px;font-size:13.5px;background:transparent;border:1px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button.dim{color:var(--muted);border-style:dashed}
+#toggleAll{margin-left:auto;border-style:dashed;color:var(--acc)}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:20px;align-items:end;margin:22px 0 14px}
+.chead h2{font-size:clamp(30px,4.4vw,44px)}
+.chead p{margin:8px 0 0;max-width:64ch}
+.chead label{display:grid;gap:6px;font:500 10px var(--font-m);text-transform:uppercase;letter-spacing:.11em;color:var(--muted)}
+.cgrid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:22px;align-items:start}
+.lvl{margin-bottom:20px}
+.lvl h3{font:500 10.5px var(--font-m);text-transform:uppercase;letter-spacing:.11em;color:var(--acc);margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;line-height:1.4}
+.lvl h3 span{font-family:var(--font-u);font-weight:400;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-align:right;white-space:nowrap}
+.tk{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-left:2px solid transparent;border-radius:0 5px 5px 0;background:transparent;margin-bottom:2px;padding:9px 10px;min-height:46px;font-weight:500;font-size:14.5px;line-height:1.35}
+.tk:hover{background:var(--inset);border-color:var(--line-strong)}
+.tk.cur{border-left-color:var(--acc);background:var(--inset);color:var(--ink)}
+.tk.dim{opacity:.55}
+.vmark{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;margin-top:1px;border:1px solid var(--acc);border-radius:3px;color:var(--acc);font:500 9px var(--font-m)}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font:600 11px var(--font-u);margin-top:1px;color:var(--muted);background:var(--surface)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.rev{border-color:var(--acc);color:var(--acc)}
+.vtag{flex:none;margin-top:3px;padding:1px 4px;border:1px solid var(--acc);border-radius:2px;font:500 9px var(--font-m);text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+.ws h3{font-size:clamp(26px,3vw,32px);margin:6px 0 10px}
+.ws h4{font:500 10.5px var(--font-m);text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin:22px 0 9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.ws p{margin:0 0 10px;max-width:68ch}
+.lesson{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+.lesson h4{margin-top:18px}
+.lesson ul,.lesson ol{padding-left:22px;margin:8px 0}
+.lesson li{margin-bottom:7px}
+.lesson code{background:var(--inset);padding:2px 5px;border-radius:4px;font:400 13px var(--font-m);color:var(--acc)}
+.goalbox{border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--inset);border-radius:0 8px 8px 0;padding:18px 20px;margin-top:18px}
+.goalbox h4{margin-top:0;border-bottom-color:var(--line-strong)}
+.refimgs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px}
+.refimgs figure{flex:none;width:min(400px,85%);margin:0;scroll-snap-align:start}
+.refimgs img{width:100%;display:block;border:1px solid var(--line);border-radius:4px;background:#000;cursor:zoom-in}
+.refimgs figcaption{font:400 11px var(--font-m);color:var(--muted);margin-top:6px}
+#zoom{position:fixed;inset:0;background:rgba(15,16,14,.94);z-index:999;overflow:auto;display:none;cursor:zoom-out}
+#zoom img{display:block;width:200%;max-width:none}
+#zoom.fit img{width:100%}
+#zoom .zc{position:fixed;top:14px;right:18px;color:#ECE8DE;font:400 11px var(--font-m);letter-spacing:.06em;background:#000a;padding:7px 11px;border-radius:5px}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.chk:last-child{border-bottom:0}
+.chk input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--acc);margin-top:2px}
+.chk.on span{color:var(--muted);text-decoration:line-through}
+.chk b{font-weight:600}
+.refsvg{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto;contain:paint}
+.refsvg svg{max-width:100%;height:auto}
+.vbox{margin-top:14px}
+.vstage{position:relative;aspect-ratio:16/9;background:var(--stage);color:#ECE8DE;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,4%,30px);display:flex;flex-direction:column;overflow:hidden}
+.vnum{font:500 10px var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:#A9A59A}
+.vt{font-size:clamp(20px,3.2vw,34px);line-height:1.1;margin:8px 0 11px;color:#F6F3EC}
+.vcmd{align-self:flex-start;background:var(--acc);color:var(--acc-ink);font:500 13px var(--font-m);padding:5px 12px;border-radius:4px;margin-bottom:11px}
+.vcmd:empty{display:none}
+.vb{margin:0;padding-left:20px;font-size:clamp(14px,1.8vw,18px);line-height:1.45}
+.vb li{opacity:0;animation:vin .5s forwards}
+.vb li:nth-child(2){animation-delay:1.2s}.vb li:nth-child(3){animation-delay:2.4s}.vb li:nth-child(4){animation-delay:3.6s}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vb li{opacity:1}}
+.vsub{margin-top:auto;background:rgba(255,255,255,.07);border-left:2px solid var(--acc);padding:8px 12px;font-family:var(--font-d);font-style:italic;font-size:clamp(13px,1.6vw,16px);line-height:1.4}
+.vprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14)}
+.vprog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.fb{border:1px solid var(--line);border-top:3px solid var(--ok);background:var(--inset);border-radius:0 8px 8px 0;padding:18px 20px;margin-top:16px}
+.drop{border:1.5px dashed var(--line-strong);border-radius:8px;padding:22px;text-align:center;margin-bottom:10px;cursor:pointer;color:var(--muted);font-size:14px;transition:background .16s,border-color .16s}
+.drop b{color:var(--ink);font-weight:600}
+.drop:focus,.drop.over{border-color:var(--acc);background:var(--inset);color:var(--ink);outline:none}
+.thumbs .th{position:relative}
+.thumbs .th button{position:absolute;top:-8px;right:-8px;min-height:26px;width:26px;padding:0;border-radius:50%;font-size:13px;background:var(--ink);color:var(--paper);border:1px solid var(--line)}
+.thumbs{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:92px;height:68px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.mic.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+
+/* 03-05 · Entrevista, técnica, inglés */
+.coach{display:grid;gap:16px;max-width:820px}
+.q{font-size:clamp(24px,3.2vw,32px);margin:8px 0 4px}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+.res{display:none}.res.on{display:block}
+.score{font-size:56px;font-weight:600}
+.score small{font:400 15px var(--font-m);color:var(--muted)}
+.res h3{font:500 10.5px var(--font-m);text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin:18px 0 6px}
+.res ul{margin:0;padding-left:20px}
+.model{border-left:2px solid var(--acc);padding:6px 0 6px 15px;white-space:pre-wrap}
+
+/* 06-07 · Registro y plan */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.form{display:grid;gap:12px;margin-top:14px}
+.form label{display:grid;gap:5px;font:500 10px var(--font-m);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.form .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.list{margin-top:16px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.li:last-child{border-bottom:0}
+.li select{min-height:36px;padding:4px 8px;width:auto;font-size:13px}
+.x{min-height:34px;padding:0 10px;font-size:12.5px;color:var(--muted)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task input{width:18px;height:18px;min-height:0;flex:none;margin-top:3px;accent-color:var(--acc)}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.task small{display:block;font:400 10.5px var(--font-m);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{padding:0;border:0}
+  .rail-meta,.rail-foot{display:none}
+  #nav{flex-direction:row;flex-wrap:wrap;gap:6px 10px;flex:1 1 100%;padding-top:9px;border-top:1px solid var(--line);align-items:flex-start}
+  #nav a,#nav .nav-toggle{border-left:0;border-bottom:2px solid transparent;padding:7px 8px;white-space:nowrap;border-radius:0;min-height:34px}
+  #nav a[aria-current=page]{border-left-color:transparent;border-bottom-color:var(--acc)}
+  .nav-group{position:relative}
+  .nav-sub{display:none;position:absolute;left:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;min-width:180px;box-shadow:0 10px 24px rgba(0,0,0,.08);z-index:20}
+  .nav-group.open .nav-sub{display:flex}
+  .nav-sub a{border-bottom:0;border-left:2px solid transparent;border-radius:4px}
+  .nav-sub a[aria-current=page]{border-bottom:0;border-left-color:var(--acc)}
+  .hero,.chead,.cgrid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .row .d{grid-column:1;grid-row:1}
+  .row .sc{grid-column:2;grid-row:1;width:100px}
+  .row>span:nth-child(2){grid-column:1/-1;grid-row:2}
+}
+@media(max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .form .r{grid-template-columns:1fr}
+}
+
+/* Portada y catálogo de rutas */
+section.on{animation:fadein .28s ease}
+@keyframes fadein{from{opacity:.4}to{opacity:1}}
+.cover{position:relative;min-height:min(560px,74dvh);display:flex;align-items:flex-end;overflow:hidden;background:#2a2b27;color:#F6F3EC;border-bottom:1px solid var(--line)}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(.55) brightness(.52) contrast(1.08)}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,16,14,.88) 0%,rgba(14,16,14,.72) 38%,rgba(14,16,14,.46) 72%,rgba(14,16,14,.34) 100%),linear-gradient(180deg,rgba(14,16,14,.18) 0%,rgba(14,16,14,.72) 100%)}
+.cover-in{position:relative;z-index:1;max-width:1080px;width:100%;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,48px) clamp(32px,5vw,56px)}
+.cover .eyebrow{color:#F0B79E;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.cover h1{font-size:clamp(44px,6.6vw,76px);max-width:16ch;color:#FFFDF8;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.cover p{max-width:56ch;margin:16px 0 24px;font-size:clamp(15px,1.8vw,18px);color:#F0EBE0;line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.cover .bar{gap:10px}
+.cover button{border-color:rgba(255,253,248,.55);color:#FFFDF8;background:rgba(20,22,20,.28);backdrop-filter:blur(2px)}
+.cover button:hover{background:rgba(255,253,248,.18);border-color:#FFFDF8}
+.cover button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);text-shadow:none}
+.cover button.main:hover{background:#C65A3B;border-color:#C65A3B}
+.cover-note{position:absolute;top:18px;right:clamp(18px,4vw,48px);z-index:1;font:500 10px var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:#F0EBE0;background:rgba(20,22,20,.35);padding:6px 10px;border-radius:4px}
+.cover-strip{border-bottom:1px solid var(--line);background:var(--surface)}
+.cover-strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.cover-strip div{padding:18px 20px;border-right:1px solid var(--line)}
+.cover-strip div:first-child{padding-left:0}
+.cover-strip div:last-child{border-right:0}
+.cover-strip b{display:block;font-family:var(--font-d);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.cover-strip span{font:400 11px var(--font-m);letter-spacing:.06em;color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.feat figure{margin:0;border:1px solid var(--line);background:var(--surface);border-radius:8px;overflow:hidden;cursor:pointer;transition:border-color .18s,transform .18s}
+.feat figure:hover{border-color:var(--acc);transform:translateY(-2px)}
+.feat img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;filter:saturate(.8)}
+.feat figcaption{padding:13px 15px}
+.feat figcaption b{display:block;font-family:var(--font-d);font-size:19px;font-weight:600;letter-spacing:-.02em}
+.feat figcaption span{display:block;font:400 10.5px var(--font-m);color:var(--muted);margin-top:4px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.howto div{border-top:2px solid var(--line-strong);padding-top:13px}
+.howto i{font:500 10px var(--font-m);font-style:normal;letter-spacing:.12em;color:var(--acc)}
+.howto b{display:block;font-family:var(--font-d);font-size:20px;font-weight:600;margin:7px 0 5px}
+.howto p{margin:0;font-size:14px;color:var(--muted)}
+.credits{font:400 10px var(--font-m);color:var(--muted);letter-spacing:.05em;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+
+/* Analista de vocación */
+.voc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:22px;align-items:center}
+.voc-head img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:8px;filter:saturate(.78)}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px);max-width:820px}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:500 10.5px var(--font-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.quiz h3{font-size:clamp(24px,3vw,32px);margin:12px 0 6px}
+.quiz .qhint{font-size:14px;color:var(--muted);margin:0 0 18px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;min-height:52px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:11px 14px;font-size:15px;font-weight:500;line-height:1.4}
+.opt i{flex:none;font:500 10px var(--font-m);font-style:normal;color:var(--muted);border:1px solid var(--line-strong);border-radius:3px;width:22px;height:22px;display:grid;place-items:center;margin-top:1px}
+.opt:hover{border-color:var(--ink);background:var(--inset)}
+.opt.sel{border-color:var(--acc);background:var(--inset)}
+.opt.sel i{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.vres{display:none}.vres.on{display:block}
+.vres-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;align-items:stretch}
+.vres-main img{width:100%;height:100%;min-height:190px;object-fit:cover;border:1px solid var(--line);border-radius:8px;filter:saturate(.8)}
+.vres h3{font-size:clamp(28px,3.6vw,38px);margin:8px 0 6px}
+.vscores{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.vscores .goal{padding:8px 0}
+.vstart{margin-top:18px;border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--inset);border-radius:0 8px 8px 0;padding:16px 18px}
+.vstart h4{margin:0 0 8px}
+
+/* Portada de cursos y galería de rutas */
+.course-cover{position:relative;min-height:240px;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#1c1d1a;color:#FFFDF8;margin-bottom:22px}
+.course-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.78)}
+.course-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,18,16,.92) 0%,rgba(16,18,16,.70) 55%,rgba(16,18,16,.35) 100%)}
+.course-cover-in{position:relative;z-index:1;padding:clamp(20px,3vw,30px)}
+.course-cover .eyebrow{color:#E49A7D}
+.course-cover h2{font-size:clamp(28px,4vw,42px);color:#FFFDF8}
+.course-cover p{margin:8px 0 0;max-width:58ch;font-size:14.5px;color:#E2DDD1}
+.ruta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-bottom:26px}
+.ruta{position:relative;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column;min-height:0;transition:border-color .18s,transform .18s}
+.ruta:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.ruta.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ruta img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:saturate(.78)}
+.ruta .rb{padding:11px 13px 13px;display:block}
+.ruta b{display:block;font-family:var(--font-d);font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.ruta span{display:block;font:400 10px var(--font-m);color:var(--muted);margin-top:5px;letter-spacing:.05em}
+.ruta.sel .rb::before{content:"RUTA ACTIVA";display:block;font:500 9px var(--font-m);letter-spacing:.12em;color:var(--acc);margin-bottom:6px}
+.ruta-hint{border-left:3px solid var(--acc);background:var(--inset);padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:16px;font-size:14px}
+.ruta-hint b{font-weight:600}
+@media(max-width:760px){
+  .cover-strip .wrap,.feat,.howto,.voc-head,.vres-main{grid-template-columns:1fr}
+  .cover-strip div{padding:12px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .cover-strip div:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">IC</span>
+      <div><span class="brand-t">Instructor</span><span class="brand-s">de carrera</span></div>
+    </div>
+    <div class="rail-meta" id="railDate">Bogotá · 2026</div>
+    <nav id="nav" aria-label="Secciones">
+      <a class="nav-top" href="#inicio"><i>⌂</i><span>Portada</span></a>
+
+      <div class="nav-group open" data-group="ruta">
+        <button class="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-ruta">
+          <span><i>01</i><span>Mi ruta</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-sub" id="nav-ruta">
+          <a href="#vocacion"><i>A</i><span>Vocación</span></a>
+          <a href="#cursos"><i>B</i><span>Cursos</span></a>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="avance">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-avance">
+          <span><i>02</i><span>Mi avance</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-sub" id="nav-avance">
+          <a href="#progreso"><i>A</i><span>Progreso</span></a>
+          <a href="#registro"><i>B</i><span>Registro</span></a>
+          <a href="#plan"><i>C</i><span>Plan semanal</span></a>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="practica">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-practica">
+          <span><i>03</i><span>Practicar</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-sub" id="nav-practica">
+          <a href="#entrevista"><i>A</i><span>Entrevista</span></a>
+          <a href="#tecnica"><i>B</i><span>Técnica</span></a>
+          <a href="#ingles"><i>C</i><span>Inglés</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="rail-foot">
+      <div class="rail-stat"><b id="railPct">—</b><span id="railMeta">Tu avance</span></div>
+      <div class="rail-note">Ruta personal<br>Ingeniería civil</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span>Cuaderno de obra / Ingeniería civil</span>
+      <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+        <span id="status" role="status" aria-live="polite"></span>
+        <button class="user-btn" id="userBtn" type="button" title="Cambiar perfil">Perfil: <b id="userName">Santiago</b></button>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </span>
+    </div>
+
+    <section id="s-inicio" class="on">
+      <div class="cover">
+        <img src="img/portada.jpg" alt="Ingenieros revisando planos en una obra" fetchpriority="high">
+        <div class="cover-note">Cuaderno de obra · Ingeniería civil</div>
+        <div class="cover-in">
+          <div class="eyebrow">Tu instructor de carrera · Bogotá</div>
+          <h1>De estudiante a ingeniero de obra</h1>
+          <p>Elige una línea de la ingeniería civil, descubre por dónde conviene empezar y avanza con cursos prácticos, lecciones paso a paso y trabajos que se parecen a lo que se hace de verdad en obra.</p>
+          <div class="bar">
+            <button class="main" type="button" data-nav="#vocacion">Descubrir mi vocación</button>
+            <button type="button" data-nav="#cursos">Ver los cursos</button>
+          </div>
+        </div>
+      </div>
+      <div class="cover-strip">
+        <div class="wrap">
+          <div><b>9 rutas</b><span>Construcción, estructuras, pavimentos, hidráulica y más</span></div>
+          <div><b>7 cursos nuevos</b><span>Con la misma estructura de trabajos y niveles</span></div>
+          <div><b>Tu progreso intacto</b><span>Metas, entregas y racha guardados</span></div>
+        </div>
+      </div>
+      <div class="wrap" style="padding-top:26px">
+        <div class="sec-bar" style="padding-left:0;padding-right:0"><span class="eyebrow">Rutas destacadas</span><span class="sec-note">Toca una para ver sus cursos</span></div>
+        <div class="feat" id="featRoutes"></div>
+        <div class="howto">
+          <div><i>01</i><b>Responde 6 preguntas</b><p>El analista de vocación mira lo que te gusta y te sugiere una línea y sus primeros trabajos.</p></div>
+          <div><i>02</i><b>Elige tu ruta</b><p>Cambia de especialidad cuando quieras, sin perder lo que ya aprobaste.</p></div>
+          <div><i>03</i><b>Haz y entrega trabajos</b><p>Cada curso tiene niveles, lecciones, resultado esperado y revisión de tu entrega.</p></div>
+        </div>
+        <p class="credits">Fotografías gratuitas de Pexels (pexels.com/license), guardadas en este proyecto para que funcionen sin internet.</p>
+      </div>
+    </section>
+
+    <section id="s-vocacion" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">02 — Analista de vocación</span><span class="sec-note">6 preguntas · una recomendación concreta</span></div>
+      <div class="voc-head">
+        <div>
+          <h1 style="font-size:clamp(32px,4.4vw,48px)">¿Por dónde empiezo?</h1>
+          <p class="muted" style="max-width:56ch;margin:10px 0 0">No tienes que saberlo desde ahora. Responde con lo que te atrae y lo que ya has hecho; el instructor te propone una ruta y los primeros tres trabajos para arrancar esta semana.</p>
+        </div>
+        <img src="img/blueprint.jpg" alt="Manos señalando un plano de construcción">
+      </div>
+      <div class="quiz" id="quizBox" style="margin-top:22px"></div>
+    </section>
+
+    <section id="s-progreso" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">04 — Panorama</span><span class="sec-note">Metas, racha y avance</span></div>
+      <div class="card cele" id="cele" hidden></div>
+      <div class="hero">
+        <div class="card">
+          <div class="muted" id="mNum">Meta 1 de 4</div>
+          <h2 id="mTitle" style="font-size:clamp(26px,3.4vw,32px);margin:6px 0 8px"></h2>
+          <div class="big" id="total">0<small>%</small></div>
+          <p class="muted" id="mWhy" style="margin:6px 0 14px"></p>
+          <div class="streak"><b id="streak">0</b> <span id="streakTxt">días seguidos practicando</span></div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Para cumplir esta meta</div>
+          <div id="mParts"></div>
+        </div>
+      </div>
+      <div class="steps" id="mSteps"></div>
+      <details class="card" style="margin-top:18px">
+        <summary>Todas las métricas (horas, puntajes, postulaciones)</summary>
+        <div id="goals"></div>
+        <details>
+          <summary>Cambiar los objetivos</summary>
+          <div class="tg" id="targets"></div>
+          <button class="main" id="saveTargets" style="margin-top:14px">Guardar objetivos</button>
+        </details>
+      </details>
+      <div class="card hist">
+        <div class="eyebrow">Últimas prácticas</div>
+        <div id="history"><p class="muted">Aún no hay prácticas. Empieza por el primer trabajo de tu meta actual.</p></div>
+      </div>
+    </section>
+
+    <section id="s-cursos" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">03 — Cursos</span><span class="sec-note">Elige tu línea y empieza por un trabajo</span></div>
+      <div class="course-cover" id="portadaRuta">
+        <img src="img/cursos.jpg" alt="Escritorio con planos, maqueta y cuaderno de trabajo">
+        <div class="course-cover-in">
+          <div class="eyebrow">Catálogo de rutas · Ingeniería civil</div>
+          <h2>Aprende a hacer lo que hace un ingeniero</h2>
+          <p>Nueve líneas de trabajo, cada una con cursos por niveles, trabajos prácticos, lecciones y revisión de entregas. Elige una ruta y verás solo sus cursos; tu progreso anterior sigue guardado.</p>
+        </div>
+      </div>
+      <div class="ruta-grid" id="rutaGrid"></div>
+      <div class="ruta-hint" id="rutaHint"></div>
+      <div class="chips" id="courseChips" role="group" aria-label="Curso"></div>
+      <div class="chead">
+        <div>
+          <h2 id="cName"></h2>
+          <p class="muted" id="cIntro" style="margin:8px 0 0"></p>
+        </div>
+        <label>Empiezo en el nivel
+          <select id="cStart"></select>
+        </label>
+      </div>
+      <div class="card" style="margin-bottom:18px;padding:16px 22px">
+        <div class="goal" style="padding:0;border:0"><b>Avance del curso</b><span class="val" id="cVal"></span><div class="track"><i id="cBar"></i></div></div>
+      </div>
+      <div class="cgrid">
+        <div id="cLevels"></div>
+        <div class="card ws" id="ws">
+          <p class="muted" style="font-family:var(--font-d);font-style:italic;font-size:17px">Elige un trabajo de la lista para empezar.</p>
+        </div>
+      </div>
+    </section>
+
+    <template id="coachTpl">
+      <div class="coach">
+        <div class="card">
+          <div class="eyebrow" data-r="tag"></div>
+          <p class="q" data-r="q">Pulsa “Nueva pregunta” para empezar.</p>
+          <div class="bar" style="margin-top:14px">
+            <button class="main" data-r="new">Nueva pregunta</button>
+            <button data-r="listen" hidden>Escuchar pregunta</button>
+          </div>
+        </div>
+        <div class="card">
+          <label class="muted" data-r="alabel">Tu respuesta (escríbela o díctala como si fuera la llamada)</label>
+          <textarea data-r="a" style="margin-top:8px"></textarea>
+          <div class="bar" style="margin-top:10px">
+            <button class="main" data-r="eval">Evaluar mi respuesta</button>
+            <button class="mic" data-r="mic" hidden>Dictar</button>
+            <span class="muted" data-r="msg"></span>
+          </div>
+        </div>
+        <div class="card res" data-r="res">
+          <div class="score" data-r="score"></div>
+          <h3>Lo que hiciste bien</h3><p data-r="good" style="margin:0"></p>
+          <h3>Para mejorar</h3><ul data-r="imp"></ul>
+          <h3 data-r="mtitle">Una versión mejor</h3><div class="model" data-r="model"></div>
+        </div>
+      </div>
+    </template>
+    <section id="s-entrevista" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">05 — Entrevista</span><span class="sec-note">Simulacro telefónico</span></div>
+      <p class="muted" style="margin:0 0 16px;max-width:68ch">Escucha la pregunta, responde en voz alta o por escrito y recibe un puntaje de 0 a 10.</p>
+      <div data-coach="entrevista"></div>
+    </section>
+    <section id="s-tecnica" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">06 — Técnica</span><span class="sec-note">Construcción y geotecnia</span></div>
+      <p class="muted" style="margin:0 0 16px;max-width:68ch">Preguntas técnicas de construcción y geotecnia como las que hacen los ingenieros en una entrevista.</p>
+      <div data-coach="tecnica"></div>
+    </section>
+    <section id="s-ingles" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">07 — Inglés</span><span class="sec-note">Desde A2 · obra y entrevista</span></div>
+      <p class="muted" style="margin:0 0 16px;max-width:68ch">Preguntas en inglés de obra y de entrevista, ajustadas a tu nivel del curso. Las correcciones vienen en español.</p>
+      <div data-coach="ingles"></div>
+    </section>
+
+    <section id="s-registro" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">08 — Registro</span><span class="sec-note">Horas y postulaciones</span></div>
+      <div class="two">
+        <div class="card">
+          <div class="eyebrow">Horas de práctica</div>
+          <p class="muted" style="margin:0 0 4px">Anota cada vez que practiques software o inglés.</p>
+          <form class="form" id="logForm">
+            <div class="r">
+              <label>Habilidad<select id="logSkill"><option>AutoCAD</option><option>Civil 3D</option><option>Excel</option><option>MS Project</option><option>Inglés</option></select></label>
+              <label>Horas<input id="logHours" type="number" min="0.25" step="0.25" placeholder="Ej. 1.5" aria-label="Horas"></label>
+            </div>
+            <label>Qué hiciste<input id="logNote" placeholder="Ej. planta de una vivienda" aria-label="Qué hiciste"></label>
+            <button class="main" type="submit">Agregar horas</button>
+          </form>
+          <div class="list" id="logList"></div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Postulaciones</div>
+          <p class="muted" style="margin:0 0 4px">Cada vacante a la que apliques. Cambia el estado cuando te llamen.</p>
+          <form class="form" id="appForm">
+            <label>Empresa<input id="appCompany" placeholder="Nombre de la empresa" aria-label="Empresa"></label>
+            <label>Cargo<input id="appRole" placeholder="Ej. aprendiz de geotecnia" aria-label="Cargo"></label>
+            <button class="main" type="submit">Agregar postulación</button>
+          </form>
+          <div class="list" id="appList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-plan" class="wrap">
+      <div class="sec-bar"><span class="eyebrow">09 — Plan semanal</span><span class="sec-note">Tareas cortas según tu avance</span></div>
+      <div class="card">
+        <div class="bar" style="justify-content:space-between">
+          <h2 style="font-size:26px">Plan de esta semana</h2>
+          <button class="main" id="mkPlan">Generar plan según mi avance</button>
+        </div>
+        <p class="muted" id="planMsg" style="margin:8px 0 0">El instructor mira tus metas y prácticas y te arma tareas cortas para la semana.</p>
+        <div id="planList" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = localStorage.getItem('instructor-theme');
+  if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  btn.addEventListener('click', function(){
+    var cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('instructor-theme', next);
+  });
+  var d = new Date();
+  document.getElementById('railDate').textContent = 'Bogotá · ' + d.getFullYear();
+  var name = (localStorage.getItem('instructor-user') || 'Santiago').trim() || 'Santiago';
+  var nameEl = document.getElementById('userName');
+  if (nameEl) nameEl.textContent = name;
+  var ub = document.getElementById('userBtn');
+  if (ub) ub.addEventListener('click', function(){
+    var next = prompt('Escribe tu nombre para guardar tu propio progreso en este computador:', name);
+    if (next === null) return;
+    next = next.trim();
+    if (!next) return;
+    localStorage.setItem('instructor-user', next);
+    location.reload();
+  });
+})();
+</script>
+<script src="purify.min.js"></script>
+<script src="claude-local.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const fdate = ts => new Date(ts).toLocaleDateString('es-CO', {day:'numeric', month:'short'});
+const status = t => { $('#status').textContent = t || ''; };
+
+const PERFIL = 'Candidato: Santiago Lozano Sotelo, estudiante de último semestre de Ingeniería Civil en la Escuela Colombiana de Ingeniería Julio Garavito (Bogotá), con enfoque en construcción y geotecnia. Experiencia 2021-2025 con el contratista Ramón Idalgo: demolición, remodelación y acabados en obra blanca; instalación de pisos, enchapes, drywall y cubiertas; trabajos en cocinas, baños, patios y pintura; empezó como ayudante y llegó a ejecutor autónomo, supervisando instalaciones de pisos y enchapes. Promedio 3.7, asignatura destacada Geomática. Excel avanzado; Civil 3D (AutoCAD) y MS Project en aprendizaje; se prepara como auxiliar de residente de obra. Inglés B1. Busca práctica como aprendiz en construcción o geotecnia en Colombia; las entrevistas suelen ser telefónicas.';
+
+const GOALS = [
+  {k:'apps', t:'Postulaciones enviadas', def:20, unit:''},
+  {k:'calls', t:'Entrevistas conseguidas', def:3, unit:''},
+  {k:'entrevista', t:'Simulacro de entrevista (promedio últimas 5)', def:8, unit:'/10', score:true},
+  {k:'tecnica', t:'Preguntas técnicas (promedio últimas 5)', def:7.5, unit:'/10', score:true},
+  {k:'ingles', t:'Inglés hablado (promedio últimas 5)', def:7, unit:'/10', score:true},
+  {k:'AutoCAD', t:'Horas de AutoCAD', def:30, unit:' h'},
+  {k:'Civil 3D', t:'Horas de Civil 3D', def:40, unit:' h'},
+  {k:'Excel', t:'Horas de Excel (obra)', def:20, unit:' h'},
+  {k:'MS Project', t:'MS Project', def:15, unit:' h'},
+  {k:'Inglés', t:'Horas de inglés', def:40, unit:' h'}
+];
+const MODES = {
+  entrevista: {tag:'Simulacro de entrevista', bank:[
+    'Cuénteme de usted.','¿Por qué le interesan la construcción y la geotecnia?','Hábleme de su experiencia en obra. ¿Qué hacía exactamente?','Cuénteme de un problema que tuvo en obra y cómo lo resolvió.','¿Qué manejo tiene de AutoCAD, Civil 3D, Excel y Project?','¿Cuál es su disponibilidad de horario y cuándo se gradúa?','¿Cuáles son sus principales fortalezas?','¿Cuál es una debilidad suya y qué hace para mejorarla?','¿Por qué quiere trabajar con nosotros?','¿Cuál es su aspiración salarial?','¿Cómo maneja la relación con maestros de obra y oficiales?','¿Dónde se ve en cinco años?','¿Qué hace si un trabajador no cumple con las normas de seguridad?','¿Por qué deberíamos escogerlo a usted y no a otro estudiante?','¿Tiene alguna pregunta para nosotros?'
+  ]},
+  tecnica: {tag:'Pregunta técnica', topics:['clasificación de suelos (USCS, límites de Atterberg)','ensayos de laboratorio de suelos (granulometría, Proctor, CBR, corte directo)','consolidación y asentamientos','capacidad portante y cimentaciones superficiales','pilotes y cimentaciones profundas','estabilidad de taludes y muros de contención','exploración del subsuelo (SPT, apiques, sondeos)','control de calidad del concreto en obra','programación de obra y ruta crítica','presupuesto, cantidades de obra y APU','seguridad industrial y trabajo en alturas en obra','subrasante y estructura de pavimentos','excavaciones, entibados y manejo de agua freática','NSR-10 Título H (estudios geotécnicos)']},
+  ingles: {tag:'Pregunta en inglés'}
+};
+
+let loaded = false;
+let db = null, user = null, uid = null, sample = null, tts = null, dict = null;
+let docs = {}; // id -> data
+const all = kind => Object.entries(docs).filter(([,d]) => d.kind === kind).map(([id,d]) => ({id, ...d})).sort((a,b) => b.ts - a.ts);
+const targets = () => ({...Object.fromEntries(GOALS.map(g => [g.k, g.def])), ...(docs.goals?.t || {})});
+
+async function save(id, data){
+  docs[id] = data; render();
+  if (!db || !uid) return;
+  try { await db.doc('data/users/' + uid + '/' + id).set(data); } catch(e){ status('No se pudo guardar. Revisa tu conexión.'); }
+}
+async function remove(id){
+  delete docs[id]; render();
+  if (db && uid) try { await db.doc('data/users/' + uid + '/' + id).delete(); } catch(e){ status('No se pudo borrar.'); }
+}
+
+function values(){
+  const apps = all('app'), logs = all('log'), sess = all('session');
+  const v = {apps: apps.length, calls: apps.filter(a => a.estado === 'entrevista' || a.estado === 'oferta').length};
+  for (const m of ['entrevista','tecnica','ingles']){
+    const s = sess.filter(x => x.mode === m).slice(0,5);
+    v[m] = s.length ? Math.round(s.reduce((a,x) => a + x.score, 0) / s.length * 10) / 10 : 0;
+  }
+  for (const k of ['AutoCAD','Civil 3D','Excel','MS Project','Inglés']) v[k] = Math.round(logs.filter(l => l.skill === k).reduce((a,l) => a + l.h, 0) * 100) / 100;
+  for (const c of ['autocad','civil3d','residente','project','ingles','geo']) v['c_' + c] = Object.values(docs).filter(d => d.kind === 'task' && d.course === c && d.status === 'aprobado').length;
+  return v;
+}
+
+function render(){
+  const v = values(), t = targets();
+  let sum = 0;
+  $('#goals').innerHTML = GOALS.map(g => {
+    const p = Math.min(1, t[g.k] ? v[g.k] / t[g.k] : 0); sum += p;
+    return `<div class="goal"><b>${esc(g.t)}</b><span class="val">${esc(v[g.k])} de ${esc(t[g.k])}${esc(g.unit)}</span><div class="track"><i class="${p>=1?'done':''}" style="width:${Math.round(p*100)}%"></i></div></div>`;
+  }).join('');
+
+  const sess = all('session').slice(0, 12);
+  if (sess.length) $('#history').innerHTML = sess.map(s => `<div class="row"><span class="d muted">${esc(fdate(s.ts))}</span><span>${esc(MODES[s.mode]?.tag || s.mode)}: ${esc(s.q)}</span><span class="sc"><span><i style="width:${s.score*10}%"></i></span>${esc(s.score)}</span></div>`).join('');
+
+  const logs = all('log').slice(0, 8);
+  $('#logList').innerHTML = logs.map(l => `<div class="li"><span><b>${esc(l.skill)}</b> · ${esc(l.h)} h · ${esc(fdate(l.ts))}<br><span class="muted">${esc(l.note)}</span></span><button class="x" data-del="${esc(l.id)}">Quitar</button></div>`).join('') || '<p class="muted">Sin horas registradas todavía.</p>';
+  const apps = all('app');
+  $('#appList').innerHTML = apps.map(a => `<div class="li"><span><b>${esc(a.empresa)}</b> · ${esc(a.cargo)}<br><span class="muted">${esc(fdate(a.ts))}</span></span><span><select data-st="${esc(a.id)}" aria-label="Estado">${['enviada','entrevista','oferta','rechazada'].map(o => `<option ${o===a.estado?'selected':''}>${o}</option>`).join('')}</select> <button class="x" data-del="${esc(a.id)}">Quitar</button></span></div>`).join('') || '<p class="muted">Sin postulaciones todavía.</p>';
+
+  if (typeof renderCourses === 'function') {
+    renderMetas();
+    renderRutas();
+    renderVoc();
+    renderCourses();
+    const fb = $('#wFb'), d = curTask && tdoc(curTask);
+    if (fb && d?.fb) fb.innerHTML = fbHtml(d);
+  }
+
+  const plan = docs.plan;
+  $('#planList').innerHTML = plan?.tareas?.length ? plan.tareas.map((x,i) => `<label class="task ${x.hecho?'done':''}"><input type="checkbox" data-task="${i}" ${x.hecho?'checked':''}><span>${esc(x.texto)}<small>${esc(x.habilidad)}</small></span></label>`).join('') : '';
+  if (plan?.semana) $('#planMsg').textContent = `Plan generado el ${fdate(plan.ts)}. Marca cada tarea cuando la termines.`;
+}
+
+// targets editor
+$('#targets').innerHTML = GOALS.map(g => `<label>${esc(g.t)}<input type="number" min="0" step="0.5" id="tg-${g.k.replace(/\s/g,'')}"></label>`).join('');
+const fillTargets = () => { const t = targets(); GOALS.forEach(g => { $('#tg-' + g.k.replace(/\s/g,'')).value = t[g.k]; }); };
+$('#saveTargets').addEventListener('click', () => {
+  const t = {}; GOALS.forEach(g => { const n = parseFloat($('#tg-' + g.k.replace(/\s/g,'')).value); t[g.k] = isFinite(n) && n > 0 ? n : g.def; });
+  save('goals', {kind:'goals', t, ts: Date.now()}); status('Metas guardadas.');
+});
+
+// registro
+$('#logForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const h = parseFloat($('#logHours').value);
+  if (!(h > 0)) { $('#logHours').focus(); return; }
+  const ts = Date.now();
+  save('l' + ts, {kind:'log', skill: $('#logSkill').value, h, note: $('#logNote').value.trim(), day: today(), ts});
+  $('#logHours').value = ''; $('#logNote').value = '';
+});
+$('#appForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const empresa = $('#appCompany').value.trim();
+  if (!empresa) { $('#appCompany').focus(); return; }
+  const ts = Date.now();
+  save('a' + ts, {kind:'app', empresa, cargo: $('#appRole').value.trim(), estado:'enviada', ts});
+  $('#appCompany').value = ''; $('#appRole').value = '';
+});
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-del]'); if (d) remove(d.dataset.del);
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('[data-st]');
+  if (s && docs[s.dataset.st]) save(s.dataset.st, {...docs[s.dataset.st], estado: s.value});
+  const k = e.target.closest('[data-task]');
+  if (k && docs.plan) { const tareas = docs.plan.tareas.map((x,i) => i == k.dataset.task ? {...x, hecho: k.checked} : x); save('plan', {...docs.plan, tareas}); }
+});
+
+// coaches
+const coaches = {};
+document.querySelectorAll('[data-coach]').forEach(host => {
+  const mode = host.dataset.coach, cfg = MODES[mode];
+  host.appendChild($('#coachTpl').content.cloneNode(true));
+  const r = n => host.querySelector(`[data-r="${n}"]`);
+  r('a').id = 'ans-' + mode;
+  r('tag').textContent = cfg.tag;
+  if (mode === 'ingles') { r('alabel').textContent = 'Your answer (escribe o dicta en inglés)'; r('mtitle').textContent = 'Cómo sonaría mejor (en inglés)'; }
+  if (mode === 'tecnica') r('mtitle').textContent = 'Respuesta técnica sugerida';
+  const st = {q: ''};
+  coaches[mode] = {r, st};
+
+  r('new').addEventListener('click', async () => {
+    r('res').classList.remove('on'); r('a').value = ''; r('msg').textContent = '';
+    const recent = all('session').filter(s => s.mode === mode).slice(0, 8).map(s => s.q);
+    if (mode === 'entrevista') {
+      const pool = cfg.bank.filter(q => !recent.includes(q) && q !== st.q);
+      st.q = (pool.length ? pool : cfg.bank)[Math.floor(Math.random() * (pool.length || cfg.bank.length))];
+      r('q').textContent = st.q; r('listen').hidden = !tts; return;
+    }
+    if (!sample) { r('q').textContent = 'El instructor necesita OpenCode. Inicia el Instructor con iniciar.bat.'; return; }
+    r('new').disabled = true; r('q').textContent = 'Pensando la pregunta…';
+    const topic = cfg.topics ? cfg.topics[Math.floor(Math.random() * cfg.topics.length)] : '';
+    const prompt = mode === 'tecnica'
+      ? `${PERFIL}\n\nEres un ingeniero geotecnista que entrevista practicantes en Colombia. Haz UNA pregunta técnica corta, de nivel de estudiante de último semestre, sobre: ${topic}. Que se pueda responder hablando en 1-2 minutos. Usa normas colombianas cuando aplique (NSR-10, INVÍAS). No repitas estas: ${JSON.stringify(recent)}.\nDevuelve solo JSON: {"pregunta":"..."}`
+      : `${PERFIL}\n\nYou are an interviewer at a Colombian construction or geotechnical company. The candidate's current English level is ${englishLevel()}. Ask ONE short question in English at exactly that level (for A2: simple present or past, short and slow-paced, about the site, tools, materials or himself; for B1-B2: typical interview questions), typical for a civil engineering or construction intern (about himself, experience on site, teamwork, safety, motivation, simple technical topics). Do not repeat: ${JSON.stringify(recent)}.\nReturn only JSON: {"pregunta":"..."}`;
+    try {
+      const j = await sample.json(prompt, {cache:false});
+      st.q = String(j?.pregunta || '').trim() || 'Intenta otra vez.';
+      st.topic = topic;
+    } catch(e) { st.q = ''; r('q').textContent = e?.code === 'rate_limited' ? 'Demasiadas preguntas seguidas. Espera un minuto.' : 'No se pudo generar la pregunta. Intenta de nuevo.'; r('new').disabled = false; return; }
+    r('q').textContent = st.q; r('listen').hidden = !tts; r('new').disabled = false;
+  });
+
+  r('listen').addEventListener('click', () => {
+    if (!tts || !st.q) return;
+    tts.speak(st.q, mode === 'ingles' ? {language:'en'} : {language:'es'}).catch(() => {});
+  });
+
+  r('mic').addEventListener('click', () => {
+    if (!dict) return;
+    if (r('mic').classList.contains('on')) { dict.stop().catch(() => {}); return; }
+    activeMic = mode;
+    dict.start().catch(e => { r('msg').textContent = e?.code === 'not_granted' ? 'Sin permiso de micrófono. Puedes escribir.' : ''; if (e?.code === 'not_granted') r('mic').hidden = true; });
+  });
+
+  r('eval').addEventListener('click', async () => {
+    const a = r('a').value.trim();
+    if (!st.q) { r('msg').textContent = 'Primero pide una pregunta.'; return; }
+    if (a.length < 15) { r('msg').textContent = 'Escribe o dicta una respuesta más completa.'; r('a').focus(); return; }
+    if (!sample) { r('msg').textContent = 'El instructor necesita OpenCode. Inicia el Instructor con iniciar.bat.'; return; }
+    r('eval').disabled = true; r('msg').textContent = 'Evaluando…';
+    const fmt = `Devuelve solo JSON: {"puntaje": entero de 0 a 10, "bien": "1 o 2 frases", "mejorar": ["punto concreto", "punto concreto"], "version_mejorada": "..."}`;
+    const base = `${PERFIL}\n\nPregunta: ${st.q}\nRespuesta del candidato: ${a}\n\n`;
+    const prompt = mode === 'entrevista'
+      ? base + `Eres un instructor de carrera honesto y claro. Evalúa la respuesta como lo haría un reclutador de una constructora en una entrevista telefónica: claridad, ejemplos concretos, relación con construcción y geotecnia, duración adecuada (60-90 s hablando), tono seguro. Sé exigente: 8 o más solo si de verdad está lista para una entrevista. Escribe en español colombiano sencillo, sin palabras rebuscadas. "version_mejorada": cómo respondería él mismo, en primera persona, natural para decir por teléfono, máximo 120 palabras, SIN inventar experiencia, notas ni datos que no estén en su perfil o en su respuesta. ` + fmt
+      : mode === 'tecnica'
+      ? base + `Eres un ingeniero geotecnista evaluando a un practicante. Califica si la respuesta es técnicamente correcta, completa y bien explicada para un estudiante de último semestre. Si hay errores técnicos, dilo claramente en "mejorar". "version_mejorada": la respuesta técnica correcta, explicada como la diría un buen practicante en una entrevista, máximo 150 palabras. Español sencillo. ` + fmt
+      : base + `Eres profesor de inglés preparando a un ingeniero civil colombiano para trabajar en construcción. Su nivel actual es ${englishLevel()}: califica según lo esperado para ese nivel (gramática, vocabulario de obra, claridad y qué tan bien responde la pregunta). "bien" y "mejorar" en español; en "mejorar" señala errores concretos citando lo que escribió y cómo se corrige. "version_mejorada": su respuesta corregida y mejorada en inglés, un paso por encima de su nivel actual, natural, máximo 100 palabras, sin inventar experiencia. ` + fmt;
+    try {
+      const j = await sample.json(prompt, {cache:false});
+      const score = Math.max(0, Math.min(10, Math.round(Number(j?.puntaje) || 0)));
+      r('score').innerHTML = esc(score) + '<small> / 10</small>';
+      r('good').textContent = j?.bien || '';
+      r('imp').innerHTML = (Array.isArray(j?.mejorar) ? j.mejorar : []).map(x => `<li>${esc(x)}</li>`).join('');
+      r('model').textContent = j?.version_mejorada || '';
+      r('res').classList.add('on'); r('msg').textContent = 'Guardado en tu progreso.';
+      const ts = Date.now();
+      save('s' + ts, {kind:'session', mode, q: st.q, a, score, day: today(), ts});
+      r('res').scrollIntoView({behavior:'smooth', block:'start'});
+    } catch(e) { r('msg').textContent = e?.code === 'rate_limited' ? 'Demasiadas evaluaciones seguidas. Espera un minuto.' : 'No se pudo evaluar. Intenta de nuevo.'; }
+    r('eval').disabled = false;
+  });
+});
+let activeMic = null;
+
+// plan
+$('#mkPlan').addEventListener('click', async () => {
+  if (!sample) { $('#planMsg').textContent = 'El instructor necesita OpenCode. Inicia el Instructor con iniciar.bat.'; return; }
+  const v = values(), t = targets();
+  const avance = GOALS.map(g => `${g.t}: ${v[g.k]} de ${t[g.k]}${g.unit}`).join('\n');
+  const mi = Math.min(curMeta(), METAS.length - 1), minfo = metaInfo(mi);
+  const metaTxt = `Meta actual ${mi + 1} de ${METAS.length}: ${METAS[mi].t}. Partes y avance:\n` + minfo.parts.map(x => `- ${x.t}: ${x.cert ? (x.ok ? 'hecho' : 'pendiente') : x.txt}`).join('\n');
+  const cursos = COURSES.filter(c => METAS[mi].parts.some(p => p.c === c.id)).map(c => { const next = c.levels.flatMap(l => l.tasks).find(t => tstat(t.id) !== 'aprobado' && ALLT[t.id].level >= startLvl(c)); return `${c.name}: ${courseDone(c)}/${courseTotal(c)} aprobados; siguiente trabajo: ${next ? next.t + (tstat(next.id) === 'corregir' ? ' (por corregir)' : '') : 'curso terminado'}`; }).join('\n');
+  const debiles = all('session').slice(0, 10).filter(s => s.score < 7).map(s => `${s.mode}: ${s.q} (${s.score}/10)`).join('\n') || 'ninguna';
+  $('#mkPlan').disabled = true; $('#planMsg').textContent = 'Armando tu plan…';
+  try {
+    const j = await sample.json(`${PERFIL}\n\nEstudia y trabaja: tiene clases martes, miércoles y viernes de día, así que las tareas deben ser cortas (20-60 min) y realistas.\n\nAvance actual hacia sus metas:\n${avance}\n\n${metaTxt}\n\nCursos de la meta actual:\n${cursos}\n\nPrácticas con puntaje bajo recientes:\n${debiles}\n\nEres su instructor de carrera. Arma un plan para esta semana con 6 tareas concretas SOLO de la meta actual (no lo abrumes con cursos de metas futuras), priorizando las partes más atrasadas y las preguntas donde le fue mal. Cada tarea debe ser específica (ej. "Importar en Civil 3D los puntos del levantamiento y crear los grupos BM y TN, 45 min"), no genérica. Incluye al menos una postulación o búsqueda de vacantes, y al menos dos tareas que sean el siguiente trabajo de un curso, nombrándolo igual que en la lista. Español sencillo.\nDevuelve solo JSON: {"tareas":[{"texto":"...","habilidad":"..."}]}`, {cache:false});
+    const tareas = (Array.isArray(j?.tareas) ? j.tareas : []).slice(0, 8).map(x => ({texto: String(x.texto || ''), habilidad: String(x.habilidad || ''), hecho: false}));
+    if (tareas.length) save('plan', {kind:'plan', semana: today(), tareas, ts: Date.now()});
+    else $('#planMsg').textContent = 'No salió el plan. Intenta de nuevo.';
+  } catch(e) { $('#planMsg').textContent = 'No se pudo generar el plan. Intenta de nuevo.'; }
+  $('#mkPlan').disabled = false;
+});
+
+// ---------- cursos ----------
+const L = (n, tasks) => ({n, tasks: tasks.map(([id, t, d, e, c, key]) => ({id, t, d, e, c, key: !!key}))});
+const COURSES = [
+ {id:'autocad', name:'AutoCAD', intro:'AutoCAD para los planos que hace un ingeniero civil en Colombia: cimentaciones, plantas estructurales, despieces de refuerzo según NSR-10, topografía, exploración geotécnica, secciones de vías y redes, y entrega profesional en PDF. Es la base para el curso de Civil 3D. Las lecciones con la etiqueta VIDEO tienen video grabado en AutoCAD.', levels:[
+  L('Base para planos de ingeniería', [
+   ['acv1','Plantilla de ingeniería civil','Crea tu plantilla .dwt: unidades en metros, capas por disciplina con nombres claros (S-EJES, S-COLUMNAS, S-VIGAS, S-CIMENTACION, S-REFUERZO, C-TOPOGRAFIA, G-COTAS, G-TEXTOS), tipos de línea para ejes (CENTER) y elementos ocultos (HIDDEN), y estilos de texto y cota para 1:50 y 1:100.','Captura del administrador de capas y de los estilos de cota.','Capas por disciplina con color, grosor y tipo de línea; estilos de cota legibles a escala.', 1],
+   ['acv2','Ejes y planta de cimentación','Dibuja la grilla de ejes (A-D y 1-4) de una vivienda con burbujas, y la planta de cimentación: zapatas, vigas de cimentación y pedestales con su nomenclatura (Z-1, VC-1) y cotas entre ejes.','Captura de la planta de cimentación.','Ejes acotados, nomenclatura de elementos, cimentación coherente con los ejes.'],
+   ['acv3','Escalas y anotación','Usa escala de anotación (annotative) para que la misma planta se vea bien a 1:50 y a 1:100 en dos presentaciones distintas.','Captura de las dos presentaciones.','Textos y cotas del mismo tamaño impreso en ambas escalas.']]),
+  L('Planos estructurales', [
+   ['acv4','Planta estructural de entrepiso','Dibuja la planta estructural del segundo piso: columnas, vigas principales y secundarias, viguetas de placa aligerada, vacíos y nomenclatura de cada elemento (C-1, V-101).','Captura de la planta estructural.','Elementos bien representados, nomenclatura ordenada, ejes y cotas completas.', 1],
+   ['acv5','Despiece de vigas','Dibuja la elevación de una viga con su refuerzo: barras longitudinales con diámetros, estribos y su separación, ganchos, traslapos, cortes transversales y notas de recubrimiento según la NSR-10.','Captura del despiece con sus cortes.','Refuerzo claro y medido, cortes coinciden con la elevación, notas técnicas correctas.', 1],
+   ['acv6','Cuadro de columnas y zapata','Haz el cuadro de columnas (sección, refuerzo, estribos por piso) y el detalle de una zapata con su parrilla de refuerzo en planta y corte.','Captura del cuadro y del detalle.','Tabla ordenada, detalle de zapata con refuerzo y cotas.']]),
+  L('Topografía, geotecnia y redes', [
+   ['acv7','Plano topográfico básico','Sin Civil 3D: dibuja el lote 004-11 a partir de esta cartera (MAGNA-SIRGAS origen Bogotá): P1 E 1001250.00 N 1012400.00 · P2 E 1001282.40 N 1012403.10 · P3 E 1001291.80 N 1012372.50 · P4 E 1001266.20 N 1012355.30 · P5 E 1001244.60 N 1012368.90. Incluye cuadro de coordenadas, cuadrícula, norte, área y linderos.','Captura del plano.','Coordenadas bien ubicadas, área calculada, cuadro y norte.'],
+   ['acv8','Exploración geotécnica','Dibuja el plano de localización de sondeos y el perfil estratigráfico de un sondeo con estratos, valores N del SPT, nivel freático y convenciones de suelo.','Captura del plano y del perfil.','Escala vertical clara, convenciones de suelo, nivel freático marcado.'],
+   ['acv9','Secciones de vía y de tubería','Dibuja la sección transversal típica de una vía urbana (calzada, andenes, sardineles, estructura de pavimento) y la sección de zanja de una tubería con cama de arena y relleno.','Captura de las dos secciones.','Dimensiones, capas de materiales con sombreado y notas completas.']]),
+  L('Entrega profesional', [
+   ['acv10','Rótulo y salida a PDF','Crea un rótulo con atributos (ATTDEF) para proyecto, plano, escala, fecha y revisión. Configura presentaciones y una tabla de estilos de impresión (CTB) con grosores, y exporta a PDF.','Captura de la presentación y del PDF.','Rótulo editable, grosores bien impresos, escalas correctas.', 1],
+   ['acv11','Cantidades desde el plano','Saca áreas, longitudes y número de elementos del plano con AREA, LIST y DATAEXTRACTION, y llévalos a Excel para las cantidades de obra.','Captura de la tabla extraída y de Excel.','Datos correctos y organizados para el presupuesto.'],
+   ['acv12','Proyecto final estructural','Entrega los planos estructurales de una vivienda de 2 pisos: cimentación, entrepiso, cubierta, despieces y cuadro de columnas, en PDF con rótulo.','Capturas de los planos.','Juego coherente y profesional, listo para mostrar en una entrevista.']])]},
+ {id:'civil3d', name:'Civil 3D', intro:'Civil 3D 2027 (Metric) aplicado a lo que hace un ingeniero civil: topografía, superficies, diseño vial, volúmenes de corte y relleno, explanaciones, redes y planos de planta-perfil. Las lecciones marcadas con la etiqueta VIDEO tienen video grabado en Civil 3D.', levels:[
+  L('Fundamentos de Civil 3D', [
+   ['c3d1','Configurar el dibujo','Abre un dibujo con la plantilla “_Autodesk Civil 3D (Metric) NCS”. En Drawing Settings (Configuración del dibujo) define unidades en metros, escala 1:500 y el sistema de coordenadas de Colombia (MAGNA-SIRGAS, Origen Nacional CTM12). Guárdalo como tu plantilla de trabajo.','Captura de la ventana Drawing Settings con las unidades y el sistema de coordenadas.','Unidades, escala y sistema de coordenadas correctos; plantilla guardada.'],
+   ['c3d2','Puntos topográficos','Importa un levantamiento en formato PNEZD (el instructor te da los datos en la lección), crea grupos de puntos por descripción (BM, TN, BORDE, POSTE) y asígnales estilos y etiquetas distintos.','Captura del Prospector con los grupos de puntos y del dibujo con los puntos.','Formato de importación correcto, grupos por descripción, puntos visibles y legibles.', 1],
+   ['c3d3','Superficie del terreno','Crea una superficie TIN desde el grupo de puntos de terreno, ajusta curvas de nivel cada 0,5 m (mayores cada 2,5 m), etiqueta cotas y haz un análisis de pendientes con colores.','Captura de la superficie con curvas, etiquetas y la tabla de pendientes.','Superficie sin triángulos raros en los bordes, intervalos correctos, análisis legible.', 1]]),
+  L('Diseño vial', [
+   ['c3d4','Alineamiento horizontal','Diseña el eje de una vía de unos 500 m sobre tu superficie, con tangentes y curvas circulares. Agrega abscisado (K0+000) y una tabla de elementos de curva.','Captura del alineamiento con abscisas y la tabla de curvas.','Curvas con radios razonables para la velocidad, abscisado y tabla completos.', 1],
+   ['c3d5','Perfil y rasante','Crea el perfil del terreno y su vista de perfil. Diseña la rasante con pendientes máximas del 8 % y curvas verticales.','Captura de la vista de perfil con terreno, rasante y etiquetas.','Pendientes dentro del límite, curvas verticales con longitud adecuada.', 1],
+   ['c3d6','Sección típica','Arma el ensamblaje de la vía: dos carriles de 3,5 m con bombeo del 2 %, bermas, cunetas y taludes de corte y relleno (daylight).','Captura del ensamblaje y sus propiedades.','Subensamblajes correctos y simétricos, taludes definidos.']]),
+  L('Volúmenes y movimiento de tierras', [
+   ['c3d7','Corredor','Crea el corredor con el alineamiento, la rasante y el ensamblaje. Genera la superficie del corredor y revisa que no tenga huecos.','Captura del corredor en planta y en 3D.','Frecuencia adecuada, superficie del corredor bien formada.', 1],
+   ['c3d8','Secciones y volúmenes','Crea líneas de muestreo cada 20 m, vistas de secciones transversales y la tabla de volúmenes de corte y relleno. Explica el diagrama de masas.','Captura de las secciones y de la tabla de volúmenes.','Volúmenes por abscisa y acumulados, interpretación correcta del diagrama de masas.', 1],
+   ['c3d9','Explanación de un lote','Diseña la plataforma de una bodega con una feature line y grading con taludes 1,5H:1V. Calcula el volumen de tierra comparando superficies.','Captura de la explanación y del resultado de volumen.','Taludes bien definidos, volumen de corte y relleno calculado con superficie de volumen.']]),
+  L('Planos para la práctica', [
+   ['c3d10','Red de drenaje','Diseña una red pluvial con tuberías y pozos a lo largo de la vía. Muestra la red en planta y en el perfil.','Captura de la red en planta y perfil.','Pendientes de tubería y profundidades razonables, pozos etiquetados.'],
+   ['c3d11','Planos planta-perfil','Con Plan Production crea marcos de vista y planos planta-perfil con tu rótulo, listos para imprimir.','Captura de un plano planta-perfil terminado.','Escalas correctas, rótulo completo, planos ordenados por abscisa.', 1],
+   ['c3d12','Proyecto final vial','Entrega una vía de 500 m completa: planta-perfil, secciones típicas, secciones transversales y cuadro de cantidades de corte y relleno en PDF.','Capturas de los planos y del cuadro de cantidades.','Juego de planos coherente y profesional, listo para mostrar en una entrevista.']])]},
+ {id:'residente', name:'Auxiliar de residente', intro:'Lo que hace un auxiliar de residente de obra en Colombia: leer planos, sacar cantidades, armar APU y presupuestos, controlar materiales, hacer actas de corte, informes y control de calidad. Todo en Excel, con los datos de una obra que te da el instructor.', levels:[
+  L('Documentos de obra', [
+   ['r1','Lista de ítems de obra','Con la descripción de una vivienda de dos pisos que te da el instructor, arma la lista de ítems de obra por capítulos (preliminares, cimentación, estructura, mampostería, instalaciones, acabados) con su unidad de medida.','Captura de tu lista en Excel.','Capítulos completos, unidades correctas (m, m², m³, kg, un, gl).'],
+   ['r2','Informe diario de obra','Diseña un formato de informe diario: clima, personal por oficio, equipos, actividades ejecutadas, materiales recibidos, novedades y firmas. Llénalo con un día de ejemplo.','Captura del formato lleno.','Toda la información que pide un residente, ordenada y fácil de llenar.'],
+   ['r3','Inspección de seguridad','Arma una lista de chequeo diaria de seguridad: EPP, trabajo en alturas, excavaciones, orden y aseo, señalización. Incluye cómo reportar un hallazgo.','Captura de tu lista de chequeo.','Cubre los riesgos principales de la obra y es práctica de usar.']]),
+  L('Cantidades y presupuesto', [
+   ['r4','Cantidades de concreto','Calcula las cantidades de concreto de zapatas, vigas de cimentación, columnas, vigas y placa de la vivienda con las medidas que te da el instructor.','Captura de la hoja de cantidades.','Medidas bien tomadas, fórmulas claras, cantidades por elemento y totales.', 1],
+   ['r5','Cantidades de acero','Con la cartilla de despiece, calcula los kilos de acero por diámetro (pesos por metro de cada barra) para columnas y vigas.','Captura de la cartilla y el resumen por diámetro.','Longitudes con ganchos y traslapos, pesos correctos por diámetro.'],
+   ['r6','APU y presupuesto','Arma el APU de 5 ítems (materiales, equipo, mano de obra y transporte) y el presupuesto con AIU.','Captura de los APU y del presupuesto.','APU completos con rendimientos razonables, AIU bien aplicado.', 1]]),
+  L('Control de obra', [
+   ['r7','Control de materiales','Haz un kardex de almacén con entradas, salidas y saldo de cemento, arena, acero y bloque, y una solicitud de pedido cuando llegue al mínimo.','Captura del kardex.','Saldos correctos, alerta de mínimo funcionando.'],
+   ['r8','Acta de corte de obra','Con lo ejecutado en el mes, arma el acta de corte de un subcontratista: cantidades contratadas, ejecutadas, % de avance, valor a pagar, anticipo y retenido.','Captura del acta.','Cálculos correctos, amortización de anticipo y retención de garantía bien aplicadas.', 1],
+   ['r9','Control de calidad','Arma el plan de ensayos (cilindros de concreto, densidades en campo) y una hoja para registrar resultados y compararlos con lo especificado.','Captura del plan y del registro.','Frecuencias razonables, verificación automática de cumple o no cumple.']]),
+  L('Nivel para práctica', [
+   ['r10','Informe semanal','Escribe el informe semanal para el residente o la interventoría: avance físico y financiero, problemas, fotos sugeridas y acciones.','Pega el informe o una captura.','Claro, con datos y acciones concretas.'],
+   ['r11','Control de costos','Compara presupuesto contra costo real por capítulo, calcula desviaciones y explica las causas.','Captura de la hoja de control.','Desviaciones bien calculadas y explicadas.'],
+   ['r12','Carpeta de obra final','Entrega la carpeta de control de una obra pequeña: presupuesto, acta de corte, kardex, informe semanal y control de calidad, conectados entre sí.','Capturas de cada parte.','Todo coherente, listo para mostrar en una entrevista de auxiliar de residente.']])]},
+ {id:'project', name:'MS Project', intro:'Programación de obra desde lo que ya conoces: remodelaciones. Si no tienes licencia de Project, ProjectLibre es gratis y funciona casi igual. Las lecciones con la etiqueta VIDEO tienen video grabado.', levels:[
+  L('Básico', [
+   ['pj1','Proyecto y calendario','Crea un proyecto con fecha de inicio y calendario de lunes a sábado. Haz una lista de 10 actividades para remodelar un baño.','Captura de la lista y del calendario.','Calendario laboral correcto, actividades en orden lógico.'],
+   ['pj2','Duraciones y dependencias','Asigna duraciones y relaciones fin-comienzo. Muestra la ruta crítica en el diagrama de Gantt.','Captura del Gantt con ruta crítica.','Dependencias lógicas, ruta crítica visible.', 1],
+   ['pj3','EDT e hitos','Agrupa las actividades en tareas resumen (preliminares, demolición, instalaciones, acabados) y agrega hitos.','Captura de la EDT.','Niveles de resumen claros, hitos con duración cero.']]),
+  L('Intermedio', [
+   ['pj4','Vivienda de un piso','Programa una vivienda de un piso con unas 25 actividades: preliminares, cimentación, estructura, mampostería, cubierta y acabados.','Captura del Gantt completo.','Secuencia constructiva correcta, duraciones realistas.'],
+   ['pj5','Recursos y costos','Crea recursos (oficial, ayudante, concreto, bloque), asígnalos y nivela las sobreasignaciones.','Captura de la hoja de recursos y del uso de recursos.','Recursos con costo, sin sobreasignaciones.', 1],
+   ['pj6','Relaciones avanzadas','Usa relaciones comienzo-comienzo y fin-fin con adelantos y retrasos, por ejemplo el tiempo de fraguado del concreto.','Captura con las relaciones marcadas.','Uso justificado de cada relación y retraso.']]),
+  L('Aplicado', [
+   ['pj7','Línea base y seguimiento','Guarda la línea base, registra avance a una fecha de corte y compara lo planeado contra lo real.','Captura del Gantt de seguimiento.','Línea base guardada, avance bien registrado.', 1],
+   ['pj8','Curva S','Exporta los costos acumulados a Excel y dibuja la curva S del proyecto.','Captura de la curva.','Curva coherente con el cronograma.'],
+   ['pj9','Cimentación con pilotes','Programa la cimentación profunda: estudio de suelos, excavación, pilotaje, ensayos de integridad y dados.','Captura del cronograma.','Incluye ensayos y tiempos de espera reales.']]),
+  L('Nivel para práctica', [
+   ['pj10','Informe semanal','Escribe un informe de avance para el residente: retrasos, ruta crítica y acciones.','Pega el informe y una captura.','Claro, con datos del cronograma y acciones concretas.'],
+   ['pj11','Reprogramación','Simula 5 días de lluvia o un suelo inesperado y reprograma para cumplir la fecha final.','Captura antes y después.','Estrategia de recuperación razonable (traslapos, más cuadrillas).'],
+   ['pj12','Proyecto final','Entrega el cronograma de un edificio de 3 pisos con recursos, línea base y presupuesto.','Capturas del Gantt, recursos y costos.','Completo, coherente y listo para mostrar en una entrevista.']])]},
+ {id:'ingles', name:'Inglés', intro:'De A2 a B2, todo con inglés de ingeniería civil y construcción: herramientas, materiales, medidas, seguridad, procesos de obra y entrevistas. Puedes escribir o dictar. Las lecciones y correcciones vienen en español.', levels:[
+  L('A2 · Inglés de obra', [
+   ['ena1','Herramientas y materiales','Aprende 25 palabras de obra: herramientas (hammer, trowel, drill, wheelbarrow, level, tape measure…) y materiales (cement, sand, gravel, brick, tile, rebar…). Escribe cada una con su traducción y una oración simple, por ejemplo: “This is a trowel. I use it to spread mortar.”','Tu lista de 25 palabras con sus oraciones.','Ortografía correcta, verbo to be y presente simple bien usados.'],
+   ['ena2','Me presento en la obra','Write 6 to 8 simple sentences to introduce yourself on a construction site: your name, what you study, where you study, what you do on site and what you like about construction.','Tus oraciones en inglés.','Verbo to be y presente simple correctos, oraciones cortas y claras.'],
+   ['ena3','Números, medidas y unidades','Escribe en palabras 12 medidas de obra y dilas en voz alta: “three point five meters”, “twenty square meters”, “two cubic meters of concrete”, “one hundred fifty millimeters”, “twenty-one megapascals”. Incluye también 3 fechas y horas de un cronograma.','Tus 12 medidas y 3 fechas escritas en inglés (puedes dictarlas).','Números, decimales (point), unidades (square, cubic) y fechas correctos.']]),
+  L('A2 alto · El día a día en obra', [
+   ['ena4','Mi rutina en obra','Describe a normal day on a construction site in 80 words. Use present simple and frequency adverbs (always, usually, sometimes, never).','Tu texto en inglés.','Presente simple con -s en tercera persona, adverbios en el lugar correcto.'],
+   ['ena5','Reglas de seguridad','Write 8 safety rules for a site using imperatives (“Wear your helmet.”, “Don’t stand under the load.”) and name the PPE: hard hat, safety boots, gloves, harness, safety glasses, vest.','Tus 8 reglas y la lista de EPP.','Imperativos afirmativos y negativos correctos, vocabulario de EPP.'],
+   ['ena6','Lo que hice ayer en obra','Write 60 to 80 words about what you did yesterday (or on your last day on site). Use past simple with regular and irregular verbs (worked, installed, put, cut, built).','Tu texto en inglés.','Pasado simple correcto, incluidos los verbos irregulares.']]),
+  L('B1', [
+   ['en1','Self-introduction','Write or say a 120-word introduction: who you are, what you study, your site experience and what you are looking for.','Tu texto en inglés.','Presente simple correcto, ideas en orden, sin traducir palabra por palabra.'],
+   ['en2','Work experience','Describe your work with the contractor (2021-2025) using past simple: what you did and what you learned.','Tu texto en inglés.','Pasado simple y verbos irregulares bien usados.'],
+   ['en3','Site vocabulary','Write 20 construction terms (rebar, formwork, footing, slab, beam, tiles…) and one sentence with each.','Tu lista con oraciones.','Términos correctos y oraciones que muestran su significado.']]),
+  L('B1+', [
+   ['en4','Application email','Write an email applying for a civil engineering internship.','Tu correo en inglés.','Formato de correo, tono formal, motivo claro y cierre.'],
+   ['en5','Explain a process','Explain step by step how to install ceramic floor tiles. Use sequence words and the passive voice.','Tu texto en inglés.','Conectores (first, then, after that) y voz pasiva correcta.'],
+   ['en6','Interview answers','Answer in writing: strengths, weaknesses, why construction, a problem you solved, and your availability.','Tus 5 respuestas.','Respuestas completas, naturales y con ejemplos.']]),
+  L('B2 inicial', [
+   ['en7','Describe a soil test','Explain how a Proctor or SPT test is done and what it is used for.','Tu texto en inglés.','Vocabulario técnico correcto y explicación clara.'],
+   ['en8','Read and summarize','Paste a paragraph from an English technical text (a manual, a code, an article) and write a 5-line summary.','El párrafo original y tu resumen.','Resumen fiel, con tus propias palabras.'],
+   ['en9','Speaking: a problem you solved','Dictate a 2-minute answer to “Tell me about a problem you solved on site”.','Tu respuesta dictada.','Fluidez, estructura situación-acción-resultado, pocos errores que afecten el sentido.']]),
+  L('B2 para entrevista', [
+   ['en10','Daily site report','Write a daily site report: weather, crew, activities, issues and next steps.','Tu reporte en inglés.','Formato claro y vocabulario de obra.'],
+   ['en11','Mock video call','Dictate answers to three questions in a row: tell me about yourself, why us, and where you see yourself in 5 years.','Tus respuestas dictadas.','Respuestas naturales, sin pausas largas, gramática B2.'],
+   ['en12','LinkedIn summary','Write your LinkedIn “About” section in English, focused on construction and geotechnics.','Tu texto.','Profesional, concreto, sin errores.']])]},
+ {id:'geo', name:'Geotecnia y construcción', intro:'Cálculos de geotecnia que te preguntan en entrevistas, resueltos en Excel. Pide la lección de cada trabajo: el instructor te da los datos del ejercicio. Las lecciones con la etiqueta VIDEO tienen video grabado en Excel.', levels:[
+  L('Básico', [
+   ['gt1','Clasificación USCS','Clasifica dos suelos con su granulometría y límites de Atterberg.','Tu clasificación con el procedimiento.','Uso correcto de la carta de plasticidad y los porcentajes.'],
+   ['gt2','Relaciones de fase','Calcula relación de vacíos, porosidad, humedad, peso unitario y saturación a partir de datos de laboratorio.','Tus cálculos (captura de Excel o texto).','Fórmulas correctas y unidades consistentes.'],
+   ['gt3','Leer un estudio de suelos','Explica las partes de un estudio geotécnico según la NSR-10 Título H y para qué sirve cada una.','Tu explicación.','Menciona exploración, perfil, parámetros, recomendaciones y asentamientos.']]),
+  L('Intermedio', [
+   ['gt4','Curva de compactación','Con datos de un ensayo Proctor, grafica la curva en Excel y saca humedad óptima y densidad seca máxima.','Captura de la tabla y la gráfica.','Densidades secas bien calculadas, óptimo bien leído.', 1],
+   ['gt5','Esfuerzos efectivos','Calcula esfuerzo total, presión de poros y esfuerzo efectivo en un perfil con nivel freático y grafícalos.','Captura de la tabla y la gráfica.','Cambio de pendiente en el nivel freático, valores correctos.'],
+   ['gt6','Capacidad portante','Calcula la capacidad portante de una zapata cuadrada de 1,5 m con Terzaghi o Meyerhof y el factor de seguridad.','Tus cálculos.','Factores de capacidad correctos y capacidad admisible razonable.']]),
+  L('Aplicado', [
+   ['gt7','Asentamiento por consolidación','Calcula el asentamiento por consolidación primaria de un estrato de arcilla bajo una carga.','Tus cálculos.','Uso correcto de Cc, e0 y del cambio de esfuerzo.'],
+   ['gt8','Empuje de tierras','Calcula el empuje activo de Rankine sobre un muro de 3 m y su punto de aplicación.','Tus cálculos y un esquema.','Coeficiente Ka y diagrama de presiones correctos.'],
+   ['gt9','Cantidades y APU','Calcula cantidades de excavación y concreto de 6 zapatas y arma el APU del concreto.','Captura de Excel.','Cantidades bien medidas, APU con materiales, mano de obra y equipo.']]),
+  L('Nivel para práctica', [
+   ['gt10','Hoja de cálculo reutilizable','Arma una hoja de Excel de capacidad portante donde cambias los datos y se recalcula todo, con verificación de cumple o no cumple.','Captura de la hoja.','Celdas de entrada separadas, fórmulas sin valores fijos, verificación clara.', 1],
+   ['gt11','Estabilidad de talud','Calcula el factor de seguridad de un talud con el método de talud infinito o Fellenius.','Tus cálculos.','Método bien aplicado e interpretación del factor de seguridad.'],
+   ['gt12','Mini informe geotécnico','Con los datos que te dé el instructor, escribe un informe corto: perfil, parámetros y recomendación de cimentación.','Tu informe.','Recomendación justificada con los cálculos.']])]},
+ {id:'geosoft', name:'Software geotécnico', intro:'Modelación geotécnica con los programas que usan las firmas: GeoStudio (SLOPE/W, SEEP/W, SIGMA/W) como base, y Settle3 o Plaxis 2D cuando aplique. Todo con su versión estudiantil o de prueba. Cada resultado se compara con un cálculo a mano. Las lecciones con la etiqueta VIDEO tienen video grabado.', levels:[
+  L('Estabilidad de taludes', [
+   ['gs1','Primer talud en SLOPE/W','Modela un talud de 8 m con dos estratos (Mohr-Coulomb), define la superficie de falla y calcula el factor de seguridad con Bishop.','Captura del modelo y de la superficie crítica con su FS.','Geometría y materiales bien definidos, superficie crítica razonable, FS interpretado.', 1],
+   ['gs2','Efecto del agua','Agrega el nivel freático al talud anterior y compara el factor de seguridad seco y con agua. Explica por qué cambia.','Capturas de los dos casos y tu explicación.','Nivel freático bien asignado, comparación clara y explicación con esfuerzos efectivos.'],
+   ['gs3','Comparar métodos','Calcula el FS con Fellenius, Bishop y Morgenstern-Price y compáralos con un cálculo a mano por dovelas.','Tabla comparativa y captura.','Diferencias entre métodos explicadas correctamente.']]),
+  L('Cargas, sismo y refuerzo', [
+   ['gs4','Sobrecarga y sismo','Agrega una sobrecarga de vía y un análisis pseudoestático con el coeficiente sísmico de la NSR-10 para Bogotá.','Captura de resultados.','Coeficiente justificado, FS estático y sísmico comparados con los mínimos de la NSR-10.'],
+   ['gs5','Talud reforzado','Diseña un refuerzo con anclajes o geomallas para llevar el talud a un FS aceptable.','Captura antes y después del refuerzo.','Refuerzo bien modelado y FS mínimo cumplido.'],
+   ['gs6','Asentamientos','Calcula el asentamiento de un terraplén sobre arcilla con Settle3 o SIGMA/W y compáralo con el cálculo de consolidación a mano.','Captura del resultado y la comparación.','Parámetros de consolidación bien usados, diferencia explicada.']]),
+  L('Flujo y excavaciones', [
+   ['gs7','Flujo con SEEP/W','Modela el flujo bajo una presa pequeña o hacia una excavación: red de flujo, caudal y gradiente de salida.','Captura de la red de flujo y del caudal.','Condiciones de borde correctas, caudal y gradiente interpretados.', 1],
+   ['gs8','Excavación con tablestaca','Modela una excavación de 4 m soportada con tablestaca en Plaxis 2D o SIGMA/W y revisa desplazamientos.','Captura de deformaciones.','Etapas de excavación bien definidas, desplazamientos razonables.'],
+   ['gs9','Capacidad portante numérica','Compara la capacidad portante de una zapata obtenida con el modelo y con Terzaghi.','Captura y tabla comparativa.','Comparación coherente y explicación de diferencias.']]),
+  L('Nivel profesional', [
+   ['gs10','Análisis de sensibilidad','Varía cohesión, ángulo de fricción y nivel freático y muestra cuál pesa más en el factor de seguridad.','Gráfica o tabla de sensibilidad.','Conclusión clara sobre el parámetro crítico.'],
+   ['gs11','Informe de estabilidad','Redacta un informe corto con figuras del modelo, parámetros, resultados y recomendaciones.','Pega el informe y capturas.','Ordenado, técnico y con recomendaciones justificadas.'],
+   ['gs12','Proyecto final de talud vial','Estudia un talud de una vía: modelo, análisis estático y sísmico, y recomendación de tratamiento con su verificación.','Capturas e informe.','Listo para mostrar en una entrevista con una firma geotécnica.']])]},
+ {id:'revit', name:'Revit y BIM', intro:'BIM aplicado a estructuras con Revit: modelo estructural, refuerzo, cantidades, coordinación y entrega IFC. Colombia viene adoptando BIM en la obra pública, y saberlo te diferencia. Revit tiene licencia gratuita para estudiantes. Las lecciones con la etiqueta VIDEO tienen video grabado.', levels:[
+  L('Fundamentos de BIM y Revit', [
+   ['rv1','Proyecto y niveles','Crea un proyecto con la plantilla estructural, define niveles, rejillas (ejes) y la configuración de unidades. Explica en 5 líneas qué es BIM y en qué se diferencia de CAD.','Captura de niveles y rejillas, y tu explicación.','Niveles y rejillas bien nombrados, explicación correcta de BIM.'],
+   ['rv2','Modelo estructural de vivienda','Modela la estructura de una vivienda de 2 pisos: zapatas, vigas de cimentación, columnas, vigas y losas.','Captura 3D y de una planta.','Elementos con las familias correctas, unidos y en sus niveles.', 1],
+   ['rv3','Vistas y planos','Crea plantas, cortes y una vista 3D, y arma dos planos con tu rótulo.','Captura de los planos.','Vistas bien configuradas y planos ordenados.']]),
+  L('Estructura detallada', [
+   ['rv4','Familias paramétricas','Crea una familia de zapata con ancho, largo y altura como parámetros.','Captura del editor de familias y de la familia cargada.','Parámetros que funcionan al cambiar las medidas.'],
+   ['rv5','Refuerzo en Revit','Modela el refuerzo de una viga y de una zapata con Rebar, con recubrimientos de la NSR-10.','Captura del refuerzo en 3D y en corte.','Barras, estribos y recubrimientos correctos.', 1],
+   ['rv6','Tablas de cantidades','Crea tablas de cantidades de concreto por elemento y de acero por diámetro.','Captura de las tablas.','Cantidades bien agrupadas y totales correctos.', 1]]),
+  L('Coordinación', [
+   ['rv7','Vincular arquitectura','Vincula un modelo arquitectónico y ajusta la estructura a él.','Captura del modelo vinculado.','Vínculo bien ubicado, estructura coherente con la arquitectura.'],
+   ['rv8','Detección de interferencias','Revisa interferencias entre estructura e instalaciones con Interference Check o Navisworks y propone soluciones.','Captura del reporte.','Interferencias identificadas y soluciones razonables.'],
+   ['rv9','Fases de obra (4D)','Asigna fases de construcción y muestra la secuencia de la obra.','Capturas de cada fase.','Secuencia constructiva lógica.']]),
+  L('Nivel profesional', [
+   ['rv10','Plan de ejecución BIM','Escribe un plan de ejecución BIM básico: usos, niveles de detalle (LOD), roles y entregables.','Pega tu plan.','Claro y aplicable a un proyecto real.'],
+   ['rv11','Exportar IFC','Exporta el modelo a IFC y revísalo en un visor gratuito.','Captura del modelo IFC en el visor.','Exportación completa y sin elementos perdidos.'],
+   ['rv12','Proyecto final BIM','Entrega el modelo estructural de un edificio de 3 pisos con planos, refuerzo típico y cantidades.','Capturas del modelo, planos y tablas.','Listo para mostrar en una entrevista.']])]},
+ {id:'licita', name:'Licitaciones y contratación', intro:'Cómo se consiguen las obras: buscar procesos en SECOP II, leer pliegos, armar propuestas, entender contratos y pólizas. Te sirve en una constructora y para tus propias propuestas.', levels:[
+  L('Entender los procesos', [
+   ['lc1','Buscar en SECOP II','Busca en SECOP II tres procesos de obra en Bogotá y explica de qué tipo es cada uno (licitación, selección abreviada, mínima cuantía) y por qué.','Tu tabla con los tres procesos.','Modalidades bien identificadas y explicadas.'],
+   ['lc2','Leer un pliego','De uno de esos procesos, resume los requisitos habilitantes (jurídicos, financieros, técnicos) y los factores de puntaje.','Tu resumen.','Requisitos completos y bien clasificados.'],
+   ['lc3','Matriz de riesgos','Analiza la matriz de riesgos del proceso: qué riesgos asume el contratista y cuáles la entidad.','Tu análisis.','Riesgos bien entendidos y su impacto en el precio.']]),
+  L('Armar la propuesta', [
+   ['lc4','Propuesta económica','Con el presupuesto oficial, arma tu propuesta económica con AIU y revisa que no quede artificialmente baja.','Captura del formato económico.','Cálculos correctos y precio defendible.'],
+   ['lc5','Experiencia y RUP','Explica cómo se acredita experiencia con el RUP y los códigos UNSPSC que pide el pliego.','Tu explicación con ejemplos.','Uso correcto del clasificador y de la acreditación.'],
+   ['lc6','Lista de documentos','Arma el cronograma y la lista de chequeo de todos los documentos de la propuesta.','Tu lista y cronograma.','Nada importante falta y las fechas son realistas.']]),
+  L('Obra privada y evaluación', [
+   ['lc7','Propuesta a un cliente privado','Arma una propuesta técnico-económica para una obra privada: alcance, exclusiones, precio, plazo y forma de pago.','Tu propuesta.','Clara, profesional y que protege al contratista.'],
+   ['lc8','Observaciones al pliego','Redacta dos observaciones bien fundamentadas a un pliego.','Tus observaciones.','Argumentos claros con base en la norma o el pliego.'],
+   ['lc9','Evaluar ofertas','Simula la evaluación de tres ofertas con los criterios del pliego y saca el ganador.','Tu tabla de evaluación.','Puntajes bien aplicados.']]),
+  L('Contrato y ejecución', [
+   ['lc10','Pólizas y garantías','Explica las garantías de un contrato de obra (cumplimiento, salarios, estabilidad, responsabilidad civil) con sus porcentajes y vigencias.','Tu explicación.','Garantías correctas y bien explicadas.'],
+   ['lc11','Adiciones y prórrogas','Explica cuándo y cómo se hace una adición, una prórroga o una suspensión, y redacta un borrador de justificación.','Tu explicación y borrador.','Procedimiento correcto y justificación sólida.'],
+   ['lc12','Proyecto final','Prepara una propuesta completa para un proceso real de mínima cuantía en SECOP II.','Tu propuesta y lista de documentos.','Completa, lista para presentar.']])]},
+ {id:'code', name:'Python y VBA para ingenieros', intro:'Programación para ahorrar horas: cálculos repetitivos, cantidades, reportes y gráficas. Empiezas en Google Colab, gratis y sin instalar nada. Las lecciones con la etiqueta VIDEO tienen video grabado.', levels:[
+  L('Primeros pasos', [
+   ['py1','Mi primer cálculo','En Google Colab, escribe un programa que calcule la capacidad portante de una zapata con Terzaghi a partir de datos que tú cambias.','Pega tu código y el resultado.','Código que corre, variables con nombres claros.'],
+   ['py2','Ciclos y tablas','Calcula esfuerzo total, presión de poros y esfuerzo efectivo cada 0,5 m en un perfil con un ciclo y muéstralo en tabla.','Tu código y la tabla.','Ciclo correcto y resultados coherentes.'],
+   ['py3','Gráficas','Grafica la curva Proctor con matplotlib y marca la humedad óptima.','Captura de la gráfica y tu código.','Ejes con unidades, óptimo bien marcado.']]),
+  L('Datos de obra', [
+   ['py4','Excel con pandas','Lee una hoja de cantidades de obra con pandas y calcula totales por capítulo y el valor del presupuesto.','Tu código y el resultado.','Lectura correcta del Excel y totales bien agrupados.', 1],
+   ['py5','Tu librería de fórmulas','Crea funciones para relaciones de fase, empuje de Rankine y pesos de acero, y úsalas en un ejemplo.','Tu código.','Funciones claras, reutilizables y probadas.'],
+   ['py6','Macro VBA','Crea una macro en Excel con un botón que llene el acta de corte a partir de la hoja de cantidades ejecutadas.','Captura del botón y de tu código VBA.','La macro funciona y no rompe la hoja.']]),
+  L('Automatizar', [
+   ['py7','Reporte automático','Genera un informe en Word o PDF con tablas y gráficas a partir de tus datos.','Captura del informe generado y tu código.','Informe ordenado y sin edición manual.'],
+   ['py8','Clasificación automática','Procesa una granulometría y límites de Atterberg y clasifica el suelo USCS automáticamente.','Tu código y resultado.','Clasificación correcta para varios suelos.'],
+   ['py9','Dibujar en AutoCAD desde Python','Con pyautocad, dibuja automáticamente la grilla de ejes y las columnas de una planta.','Captura del dibujo y tu código.','Dibujo correcto a partir de datos.']]),
+  L('Tus herramientas', [
+   ['py10','Calculadora de APU','Construye una herramienta que arme APU a partir de una base de precios.','Tu código y una prueba.','Resultados correctos y fácil de usar.'],
+   ['py11','Portafolio en GitHub','Sube tus herramientas a GitHub con una descripción clara de qué hace cada una.','El enlace o captura de tu repositorio.','Ordenado y presentable para un empleador.'],
+   ['py12','Proyecto final','Crea una herramienta que te ahorre tiempo en obra o en geotecnia, documentada y probada.','Tu código, captura y explicación.','Útil de verdad y bien documentada.']])]}
+];
+// ---------- cursos de las nuevas líneas ----------
+const NEW_COURSES = [
+ {id:'estructura', name:'Diseño estructural', intro:'Cómo se calcula y se dibuja la estructura de un edificio en Colombia con la NSR-10: predimensionamiento, cargas, modelo en ETABS o SAP2000, combinaciones, despiece y entrega de planos. Estructura similar a los cursos de construcción y geotecnia: 4 niveles con 3 trabajos cada uno.', levels:[
+  L('Predimensionamiento y cargas', [
+   ['es1','Predimensionamiento de una vivienda','Con los planos arquitectónicos de una vivienda de 2 pisos (4 m × 6 m por piso), predimensiona columnas, vigas y espesor de losa por el método de rigidez y reglas prácticas de la NSR-10.','Tu tabla de predimensionamiento y un esquema.','Secciones razonables, justificación breve y medidas coherentes entre ejes.', 1],
+   ['es2','Cargas gravitacionales','Calcula carga permanente (losa, acabados, mampostería, vigas y columnas) y carga variable de una vivienda y de un edificio de oficinas según la NSR-10 Título B.','Captura de tu hoja de cálculo.','Cargas por unidad bien separadas, unidades en kN y kN/m², totales correctos.'],
+   ['es3','Modelo estructural inicial','Modela la vivienda en ETABS o SAP2000 (versión estudiantil): ejes, niveles, columnas, vigas, losas y restricciones de base.','Captura 3D y de la planta del modelo.','Geometría coherente con los planos, nodos conectados y base bien restringida.']]),
+  L('Análisis y combinaciones', [
+   ['es4','Combinaciones de carga NSR-10','Arma las combinaciones básicas y extremas de la NSR-10 (1.4D+1.7L, 0.9D±1.3W, etc.) y revisa cuál controla en columnas y vigas.','Captura de las combinaciones y de la tabla de fuerzas.','Factores correctos y combinación crítica identificada.'],
+   ['es5','Desplazamientos y deriva','Revisa desplazamientos laterales y deriva de entrepiso del modelo contra los límites de la NSR-10 y explica si la estructura es flexible o rígida.','Captura del diagrama de desplazamientos y tu conclusión.','Límites comparados con la norma y conclusión clara.'],
+   ['es6','Revisión de vigas y columnas','Revisa el corte, el momento y la interacción axión-momento de una viga y una columna del modelo y determina si las secciones pasan.','Captura de la revisión y tus cálculos.','Chequeos de la NSR-10 bien aplicados, conclusión cumple o no cumple.', 1]]),
+  L('Diseño de elementos', [
+   ['es7','Despiece de una viga','Diseña el refuerzo longitudinal y los estribos de una viga con los momentos del análisis: cuantía, diámetros, ganchos, traslapos y recubrimiento.','Captura del despiece con cortes transversales.','Refuerzo suficiente, estribos en zonas de confinamiento, cortes coincidentes.'],
+   ['es8','Cuadro de columnas','Arma el cuadro de columnas de los dos pisos con sección, refuerzo longitudinal, estribos y traslapos según la NSR-10.','Captura del cuadro en Excel o AutoCAD.','Valores por piso coherentes, estribos de confinamiento en extremos.'],
+   ['es9','Losa y viguetas','Diseña el refuerzo de una losa maciza o el despiece de una losa aligerada con viguetas y distribución, y saca las cantidades de acero.','Captura del plano de refuerzo y la tabla de acero.','Refuerzo en ambas direcciones, separaciones claras, cantidades correctas.']]),
+  L('Sismo y entrega', [
+   ['es10','Análisis sísmico por espectro','Define el espectro de diseño para Bogotá con los parámetros de la NSR-10 Título A y ejecuta el análisis modal y espectral; compara con el análisis estático.','Captura de los modos y del espectro.','Zona, grupo de suelos y factores bien tomados, modos dominantes explicados.'],
+   ['es11','Diseño de zapatas','Con las reacciones del modelo, diseña una zapata aislada: capacidad portante, flexión, corte punzonante y parrilla de refuerzo.','Captura de los cálculos y del detalle de la zapata.','Dimensiones según capacidad del suelo, refuerzo y recubrimientos correctos.'],
+   ['es12','Proyecto final estructural','Entrega el juego de planos estructurales de la vivienda de 2 pisos: cimentación, plantas, despieces, cuadro de columnas y notas de diseño en PDF.','Capturas o PDF de los planos.','Planos coherentes con el modelo y la NSR-10, listos para mostrar en una entrevista.']])]},
+ {id:'pavimentos', name:'Pavimentos y vías', intro:'Diseño y control de pavimentos flexibles y rígidos con normas colombianas (INVÍAS, MTC): subrasante, tráfico, espesores, drenaje, señalización y cantidades de obra. Todo con ejercicios de una vía urbana concreta.', levels:[
+  L('Subrasante y materiales', [
+   ['pv1','Ensayos de subrasante','Con los resultados de granulometría, límites de Atterberg, Proctor y CBR de tres muestras, clasifica la subrasante y saca el CBR de diseño al 95 % del máximo.','Captura de tu hoja de cálculo.','Clasificación correcta, CBR de diseño bien interpolado.'],
+   ['pv2','Compactación en campo','Calcula el número de pasadas y verifica densidades de campo de un terraplén frente al 95 % del Proctor modificado, e interpreta un resultado reprobado.','Tu tabla de control y la conclusión.','Densidades secas y grados de compactación bien calculados, decisión justificada.'],
+   ['pv3','Materiales de base y subbase','Revisa los requisitos de granulometría, índice de plasticidad y valor de soporte de una base granular y decide si cumple la especificación INVÍAS.','Tu tabla comparativa.','Comparación contra la franja de la especificación y fallos señalados.']]),
+  L('Pavimento flexible', [
+   ['pv4','Tráfico y ESAL','Convierte el tráfico diario de una vía (carros, buses, camiones) a ejes equivalentes de 8,2 t para 10 años, con factor de crecimiento y distribución por carril.','Captura de la hoja de cálculo.','Factores de carga y de carril correctos, ESAL total razonable.'],
+   ['pv5','Espesores por método INVÍAS','Con el CBR de la subrasante y los ESAL, determina el espesor de base, subbase y carpeta asfáltica por el método de diseño INVÍAS o AASHTO.','Captura de los cálculos y la sección.','Espesores redondeados a capas constructivas, verificación de espesor mínimo.', 1],
+   ['pv6','Sección transversal de la vía','Dibuja en AutoCAD la sección típica: calzada de dos carriles de 3,5 m, bombeo 2 %, bermas, sardineles, andenes y capas del pavimento con cotas.','Captura de la sección.','Pendientes, anchos y capas acotados y con sombreado de materiales.']]),
+  L('Pavimento rígido y drenaje', [
+   ['pv7','Losas y juntas','Diseña el espesor de una losa de concreto para un parqueadero y define separación de juntas de contracción y expansión, pasadores y refuerzo.','Captura de tus cálculos y del croquis de juntas.','Espesor justificado, juntas y pasadores correctamente ubicados.'],
+   ['pv8','Drenaje pluvial de la vía','Calcula el caudal de diseño por el método racional para una cuenca de 2 hectáreas y dimensiona cunetas y sumideros.','Captura de los cálculos y de la planta.','Coeficiente de escorrentía y tiempo de concentración bien justificados, caudales correctos.'],
+   ['pv9','Señalización y demarcación','Arma el plano de señalización horizontal y vertical de un tramo de 300 m con líneas, flechas, pasos peatonales y señales.','Captura del plano y la lista de señales.','Demarcación coherente con los anchos de la vía y señales ubicadas con sentido.']]),
+  L('Obra y control', [
+   ['pv10','Control de calidad del asfalto','Arma una hoja de registro de ensayos de densidad, espesor y templanza del asfalto con verificación automática de cumple o no cumple.','Captura de la hoja en Excel.','Frecuencias razonables, fórmulas y alertas funcionando.'],
+   ['pv11','Cantidades y presupuesto','Saca las cantidades de excavación, base, asfalto, sardineles y demarcación del tramo y arma el presupuesto con AIU.','Captura de las cantidades y del presupuesto.','Cantidades por capa sin solapes, unidades y precios coherentes.'],
+   ['pv12','Proyecto final de vía','Entrega el diseño completo de una vía urbana de 300 m: Study geotécnico resumido, sección, espesores, drenaje, señalización y presupuesto.','PDF o capturas ordenadas.','Todo coherente entre sí y presentable en una entrevista.']])]},
+ {id:'hidraulica', name:'Hidráulica y redes', intro:'Agua potable, alcantarillado y drenaje para un lote o un barrio: caudal, pérdidas de carga, dimensionado de tuberías, perfil piezométrico y modelación en EPANET. Con datos concretos de un proyecto de Bogotá.', levels:[
+  L('Fundamentos', [
+   ['hi1','Caudal y continuidad','Calcula el caudal de una tubería a partir del diámetro y la velocidad, y verifica el cambio de velocidad en una reducción.','Tus cálculos y un esquema.','Ecuación de continuidad bien aplicada, unidades en m³/s y L/s.'],
+   ['hi2','Bernoulli y pérdidas','Aplica Bernoulli entre dos puntos de un sistema con pérdidas por fricción (Darcy-Weisbach o Hazen-Williams) y calcula la presión disponible.','Captura de tus cálculos.','Cota, presión y pérdidas bien separadas, resultado físico razonable.'],
+   ['hi3','Tuberías y accesorios','Compara PVC, HDPE y acero para una línea de 100 m: rugosidad, presión de trabajo, uniones y costo aproximado.','Tu tabla comparativa y recomendación.','Criterios técnicos correctos y elección justificada.']]),
+  L('Acueducto', [
+   ['hi4','Demanda de agua','Calcula el consumo diario y la demanda máxima horaria de un edificio de 12 apartamentos con dotación y factor de simultaneidad.','Captura de la hoja de cálculo.','Dotación, factor de pico y demanda en L/s correctos.'],
+   ['hi5','Red de distribución en EPANET','Modela una red sencilla de 8 nodos en EPANET, asigna demandas, cotas y diámetros, y corrige presiones bajas.','Captura de la red y del reporte de presiones.','Presiones dentro del rango de servicio, diámetros económicos.'],
+   ['hi6','Perfil piezométrico','Dibuja el perfil de la línea de conducción con la rasante del terreno, la línea piezométrica y la presión en cada nodo.','Captura del perfil.','Línea piezométrica coherente con las pérdidas y cotas marcadas.']]),
+  L('Alcantarillado y pluvial', [
+   ['hi7','Caudal pluvial','Calcula el caudal de diseño de una cuenca urbana de 3 hectáreas por el método racional para un periodo de retorno de 10 años.','Captura de los cálculos.','Área, coeficiente, intensidad y caudal bien calculados.'],
+   ['hi8','Dimensionado del alcantarillado','Dimensiona un tramo de colector de 120 m con pendiente del 0,5 %, revisa velocidad mínima y máxima y llena parcial.','Captura de la hoja de cálculo.','Diámetro comercial, velocidad de arrastre y llena dentro de norma.'],
+   ['hi9','Pozos y conexiones','Ubica pozos de inspección en un tramo, define caídas internas, conexiones domiciliarias y el perfil del colector.','Captura de la planta y del perfil.','Distancias de pozo razonables, caídas y cotas coherentes.']]),
+  L('Obras hidráulicas', [
+   ['hi10','Canal abierto','Calcula la sección de un canal trapezoidal para un caudal dado con la ecuación de Manning y revisa la velocidad no erosionante.','Tus cálculos y el croquis de la sección.','Talud, pendiente y rugosidad bien usados, sección segura.'],
+   ['hi11','Estanque y sistema de bombeo','Dimensiona un tanque de almacenamiento para 12 horas de consumo y selecciona bomba y potencia para subir el caudal a un edificio.','Captura de los cálculos.','Volumen útil, altura dinámica total y potencia bien calculados.'],
+   ['hi12','Proyecto final de redes','Entrega la red de agua y alcantarillado de un lote residencial en planta y perfil, con cuadro de tuberías y cantidades.','PDF o capturas ordenadas.','Redes sin cruces raros, cotas y diámetros completos, listo para entrevista.']])]},
+ {id:'topografia', name:'Topografía y geomática', intro:'Del levantamiento en campo al plano final: estación total, nivelación, poligonales, coordenadas MAGNA-SIRGAS, curvas de nivel, superficies en Civil 3D y replanteo de obra. Se trabaja con una cartera de puntos de un lote en Bogotá.', levels:[
+  L('Levantamiento en campo', [
+   ['tp1','Estación total y configuración','Configura una estación total para levantamiento: unidades, orientación, altura de instrumento y prisma, y describe el chequeo con puntos de control.','Tu lista de pasos y captura de la configuración.','Parámetros coherentes, control de orientación claro.'],
+   ['tp2','Levantamiento por radiales','Levanta 20 puntos de un lote por radiales desde una estación y organiza la cartera en formato PNEZD (punto, este, norte, cota, descripción).','Tu cartera de puntos ordenada.','Formato correcto, descripciones claras, sin puntos repetidos.'],
+   ['tp3','Nivelación geométrica','Con una nivelación de ida y vuelta entre dos BM, calcula las cotas de los puntos intermedios y el error de cierre.','Captura de tu hoja de cálculo.','Sumas de alturas y cerradura bien calculadas, error dentro de la tolerancia.']]),
+  L('Cálculos y coordenadas', [
+   ['tp4','Coordenadas y distancias','A partir de distancias y rumbos de una poligonal de 5 vértices, calcula coordenadas Este y Norte y el cierre angular y lineal.','Captura de la hoja de cálculo.','Conversiones correctas, desviación angular y error relativo calculados.'],
+   ['tp5','Ajuste de poligonal','Aplica el ajuste de Bowditch a la poligonal anterior y compara coordenadas antes y después del ajuste.','Captura de la tabla ajustada.','Correcciones proporcionales bien aplicadas, cierre angular y lineal explicados.'],
+   ['tp6','Área y volúmenes','Calcula el área del lote por coordenadas y el volumen de un terraplén por secciones o superficies promediadas.','Captura de los cálculos.','Fórmula de Gauss correcta, volúmenes con unidades en m³.']]),
+  L('Planos y Civil 3D', [
+   ['tp7','Curvas de nivel','Con un conjunto de cotas de terreno, interpola curvas de nivel cada 0,5 m y dibuja el plano topográfico del lote con norte y escala.','Captura del plano topográfico.','Curvas suaves y etiquetadas, cotas y norte claros.'],
+   ['tp8','Superficie TIN en Civil 3D','Importa la cartera PNEZD a Civil 3D, crea el grupo de puntos, genera la superficie TIN y revisa curvas y pendientes.','Captura de la superficie y del Prospector.','Superficie sin triángulos anómalos, intervalos y estilos correctos.'],
+   ['tp9','Replanteo de ejes','Calcula los datos de replanteo (coordenadas y distancias desde un punto conocido) para los ejes de una vivienda y arma la tabla de replanteo.','Captura de la tabla y del croquis.','Puntos de control y distancias verificados, tabla lista para campo.']]),
+  L('Entrega profesional', [
+   ['tp10','Cartografía y convenciones','Arma el plano topográfico final con cuadro de coordenadas, linderos, norte, escala gráfica, rótulo y símbolos convencionales.','Captura del plano terminado.','Convenciones claras, rótulo completo y legible a escala.'],
+   ['tp11','Control de cotas en obra','Diseña una tabla de control de replanteo y nivelación para el día de la cimentación: ejes, cotas de zapatas y tolerancias.','Captura de la tabla en Excel.','Cotas y tolerancias razonables, lista para usar en obra.'],
+   ['tp12','Proyecto final topográfico','Entrega el levantamiento completo de un lote: cartera, plano topográfico, superficie en Civil 3D, volumen y tabla de replanteo.','PDF o capturas ordenadas.','Todo coherente entre plano, cálculos y superficie, listo para entrevista.']])]},
+ {id:'urbanismo', name:'Urbanismo y planeación', intro:'Cómo se lee y se transforma una ciudad: normas de uso del suelo, retiros, implantación, vías, espacio público, equipamiento y presentación de un proyecto urbano. Ejercicios sobre lotes y barrios reales de Bogotá.', levels:[
+  L('Lectura de la ciudad', [
+   ['ur1','Norma y POT','Consulta la norma urbanística de un sector de Bogotá y resume uso principal, aprovechamiento, altura máxima, retiros y cesiones.','Tu resumen con la fuente.','Datos tomados de la norma vigente y bien citados.'],
+   ['ur2','Usos y zonificación','Clasifica los usos permitidos, condicionados y prohibidos para un lote residencial y explica qué cambios de uso piden permiso.','Tu cuadro de usos.','Clasificación correcta y ejemplos concretos.'],
+   ['ur3','Análisis del lote','Levanta la ficha de un lote: área, frente, fondo, topografía, linderos, servicios, accesos y restricciones; dibuja el croquis de análisis.','Captura de la ficha y del croquis.','Información completa, croquis con norte y medidas.']]),
+  L('Diseño urbano', [
+   ['ur4','Implantación y retiros','Propón la implantación de un edificio de 4 pisos en el lote respetando retiros, aislamientos, patios y sombras, y verifica el aprovechamiento.','Captura del plano de implantación.','Retiros cumplidos, área construida calculada, sombras revisadas.'],
+   ['ur5','Vías y accesibilidad','Diseña el acceso vehicular y peatonal, la rampa, el andén y el parqueadero de la implantación según las normas de accesibilidad.','Captura del detalle de acceso.','Pendientes de rampa, anchos y radios correctos.'],
+   ['ur6','Espacio público','Diseña el espacio público frente al lote: andén, arbolado, mobiliario, zonas verdes y continuidad con la calle.','Captura del plano y una vista o croquis.','Continuidad peatonal, especies y mobiliario bien ubicados.']]),
+  L('Servicios y equipamiento', [
+   ['ur7','Redes y servidumbres','Ubica las redes de agua, alcantarillado, gas y energía del sector y define las servidumbres y conexiones del proyecto.','Captura del plano de redes.','Redes identificadas, conexiones y servidumbres claras.'],
+   ['ur8','Arbolado y drenaje urbano','Propón manejo de aguas lluvias y arbolado para el lote (sumideros, zonas de infiltración, especies nativas) y calcula el caudal a manejar.','Captura del plano y los cálculos.','Soluciones coherentes con la norma ambiental local, caudal bien calculado.'],
+   ['ur9','Perfil urbano y volumetría','Dibuja el perfil de la calle y la volumetría del edificio propuesto frente a los edificios vecinos y revisa alturas y líneas de norte.','Captura del perfil y de la volumetría.','Escala clara, relación con el entorno bien explicada.']]),
+  L('Proyecto y entrega', [
+   ['ur10','Cesiones y norma','Verifica las cesiones para espacio público, equipamiento y vivienda de interés social que aplican al proyecto y calcula sus áreas.','Captura de la verificación normativa.','Cesiones bien calculadas y sustentadas en la norma.'],
+   ['ur11','Memoria y láminas','Escribe la memoria descriptiva del proyecto urbano y arma el índice de láminas (localización, análisis, implantación, accesos, redes, perfil).','Tu memoria y el índice.','Texto claro, láminas completas y ordenadas.'],
+   ['ur12','Proyecto final urbano','Entrega la carpeta completa de implantación urbana de un lote en Bogotá: análisis, norma, plano, perfil, redes y memoria.','PDF o capturas ordenadas.','Coherente y presentable para una oficina de arquitectura o planeación.']])]},
+ {id:'ambiente', name:'Sostenibilidad y ambiente', intro:'Cómo se hace una obra o un edificio con menos impacto: huella de carbono de los materiales, manejo del agua, energía, residuos de construcción y planes de gestión ambiental. Con cálculos sencillos en Excel y normas aplicables en Colombia.', levels:[
+  L('Base ambiental', [
+   ['am1','Aspectos e impactos','Identifica los aspectos ambientales de una obra de vivienda (polvo, ruido, agua, residuos, suelo) y califica su impacto antes, durante y después.','Tu matriz de aspectos e impactos.','Matriz completa, significancia bien justificada.'],
+   ['am2','Huella de carbono de materiales','Calcula el CO₂ aproximado del concreto, acero y ladrillo de una vivienda con factores de emisión y detecta cuál pesa más.','Captura de tu hoja de cálculo.','Factores con fuente, unidades correctas y conclusión clara.'],
+   ['am3','Normativa y permisos','Resume qué permisos ambientales y manejo de residuos exige una obra en Bogotá y qué entidad los vigila.','Tu resumen con fuentes.','Normas y entidades correctas, sin inventar requisitos.']]),
+  L('Agua y energía', [
+   ['am4','Ahorro de agua en obra','Estima el consumo de agua de una obra de 6 meses y propone medidas de ahorro (recirculación, captación, riego controlado) con ahorro estimado.','Captura de los cálculos y medidas.','Consumo base y ahorro cuantificado, medidas realistas.'],
+   ['am5','Agua lluvia y reutilización','Dimensiona un tanque de captación de aguas lluvias para un edificio a partir de la lluvia media de Bogotá y el área de captación.','Captura de tus cálculos y esquema.','Volumen de lluvia, pérdidas y tanque útil bien calculados.'],
+   ['am6','Energía y climatización','Compara el consumo energético de dos opciones de iluminación y climatización para una oficina y calcula el ahorro anual.','Captura de la comparación.','Potencias, horas y costo anual bien calculados.']]),
+  L('Materiales y residuos', [
+   ['am7','Concreto de bajo carbono','Compara un concreto convencional con uno que sustituye parte del cemento por ceniza volante o escoria: resistencia, curado y reducción de CO₂.','Tu tabla comparativa y recomendación.','Dosificación y reducción bien calculadas, precauciones de curado claras.'],
+   ['am8','Residuos de construcción','Arma un plan de separación y disposición de escombros, madera, plástico y metales para una remodelación, con cantidades estimadas.','Captura del plan y de la tabla.','Cantidades por material y destino (reutilización, reciclaje, disposición).'],
+   ['am9','Economía circular en obra','Propón tres reutilizaciones concretas de materiales en la obra de la vivienda y calcula el ahorro frente a comprar nuevo.','Tu propuesta y cálculo de ahorro.','Reutilizaciones viables y ahorro con números claros.']]),
+  L('Certificación y entrega', [
+   ['am10','Lista de chequeo LEED / HQE','Revisa los requisitos básicos de una certificación sostenible (LEED o HQE) y marca cuáles se pueden lograr en un proyecto de vivienda pequeño.','Tu lista de chequeo.','Créditos bien identificados, sin inventar requisitos.'],
+   ['am11','Plan de gestión ambiental','Redacta un plan de gestión ambiental de obra: objetivos, responsables, medidas de control, indicadores y registro de cumplimiento.','Tu plan en documento o captura.','Medidas concretas, responsables e indicadores medibles.'],
+   ['am12','Proyecto final sostenible','Entrega la evaluación ambiental completa de una vivienda: huella de carbono, agua, energía, residuos y plan de gestión en PDF.','PDF o capturas ordenadas.','Cálculos coherentes y presentable en una entrevista.']])]},
+ {id:'gerencia', name:'Gerencia de proyectos', intro:'Cómo se dirige una obra de principio a fin: alcance, cronograma, presupuesto, contratos, control de avance, riesgos, calidad, seguridad y cierre. Con herramientas de Excel y MS Project sobre un proyecto de vivienda.', levels:[
+  L('Planeación', [
+   ['ge1','Alcance y acta de inicio','Define el alcance, los entregables, los actores y las exclusiones de una obra de vivienda de 2 pisos y redacta el acta de inicio.','Tu acta y lista de alcance.','Entregables claros, exclusiones explícitas y responsables definidos.'],
+   ['ge2','EDT y cronograma base','Arma la estructura de desglose de trabajo (EDT) hasta nivel 3 y el cronograma base en MS Project o ProjectLibre con ruta crítica.','Captura de la EDT y del Gantt.','Niveles lógicos, secuencia constructiva y ruta crítica visible.'],
+   ['ge3','Presupuesto y flujo de caja','Con el presupuesto por capítulos y el cronograma, arma el flujo de caja mensual y calcula el requerimiento máximo de capital.','Captura de la hoja en Excel.','Cálculos correctos, flujo acumulado y punto máximo identificados.']]),
+  L('Ejecución y control', [
+   ['ge4','Adquisiciones y contratos','Haz el cuadro de contratistas y proveedores, define los criterios de selección y las cláusulas clave de un contrato de subcontratación.','Tu cuadro y resumen de cláusulas.','Plazos, garantías y alcance bien definidos.'],
+   ['ge5','Control de avance y curva S','Registra el avance físico y financiero a 3 meses, dibuja la curva S planeada contra la real y calcula desviaciones.','Captura de la curva y de la tabla.','Desviaciones bien calculadas y explicadas con causas.'],
+   ['ge6','Riesgos y cambios','Arma la matriz de riesgos (probabilidad, impacto, mitigación y responsable) y resuelve un cambio de alcance con su impacto en costo y plazo.','Captura de la matriz y del registro de cambio.','Riesgos priorizados, impacto del cambio cuantificado.']]),
+  L('Calidad y seguridad', [
+   ['ge7','Plan de calidad','Diseña el plan de calidad de la obra: puntos de control, ensayos, frecuencias, responsables y formatos de registro.','Captura del plan y de un formato.','Puntos de inspección claros y trazabilidad de registros.'],
+   ['ge8','SG-SST y permisos','Arma el plan de seguridad y salud de la obra con permisos de trabajo (alturas, caliente, excavación) y brigada de emergencia.','Captura del plan y de un permiso lleno.','Riesgos cubiertos, permisos completos y rigor normativo.'],
+   ['ge9','Comunicación e interventoría','Diseña el flujo de información entre residente, interventoría y contratista: actas, informes, solicitudes y plazos de respuesta.','Tu matriz de comunicaciones y un acta de ejemplo.','Frecuencias y responsables claros, acta bien diligenciada.']]),
+  L('Cierre y liderazgo', [
+   ['ge10','Actas y liquidación','Prepara el acta de recibo final, la liquidación del contrato y la lista de pendientes y garantías.','Captura de los documentos.','Cálculos de liquidación correctos, garantías y plazos claros.'],
+   ['ge11','Lecciones aprendidas','Redacta el informe de lecciones aprendidas de la obra: qué salió bien, qué falló y qué cambiarías en el próximo proyecto.','Tu informe.','Conclusiones concretas ligadas a datos del proyecto.'],
+   ['ge12','Proyecto final de gerencia','Entrega el dossier de dirección de obra: acta de inicio, EDT, cronograma, presupuesto, flujo, curva S, matriz de riesgos y plan de calidad.','PDF o capturas ordenadas.','Documentos conectados entre sí, listo para mostrar en una entrevista.']])]}
+];
+COURSES.push(...NEW_COURSES);
+const ALLT = {}; COURSES.forEach(c => c.levels.forEach((l, li) => l.tasks.forEach(t => { ALLT[t.id] = {...t, course: c, level: li}; })));
+const tdoc = id => docs['k_' + id];
+const tstat = id => tdoc(id)?.status || 'pendiente';
+const courseDone = c => c.levels.flatMap(l => l.tasks).filter(t => tstat(t.id) === 'aprobado').length;
+const courseTotal = c => c.levels.reduce((a, l) => a + l.tasks.length, 0);
+const startLvl = c => docs.cursos?.start?.[c.id] ?? 0;
+let VIDEOS = {}, REFS = {};
+fetch('refs.json').then(r => r.ok ? r.json() : {}).then(v => { REFS = v || {}; if (curTask) renderWs(); }).catch(() => {});
+fetch('videos.json').then(r => r.ok ? r.json() : {}).then(v => { VIDEOS = v || {}; if (curTask) renderWs(); }).catch(() => {});
+let curCourse = COURSES[0].id, curTask = null, canImg = false, pics = [];
+const ws = {lesson: '', answer: ''};
+
+function md(s){
+  const out = []; let list = null;
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  for (const raw of String(s).split('\n')) {
+    const line = raw.trim();
+    const m = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)/);
+    if (m) { const tag = /^\d/.test(line) ? 'ol' : 'ul'; if (list !== tag) { if (list) out.push(`</${list}>`); out.push(`<${tag}>`); list = tag; } out.push(`<li>${inl(m[1])}</li>`); continue; }
+    if (list) { out.push(`</${list}>`); list = null; }
+    if (!line) continue;
+    const h = line.match(/^#{1,4}\s+(.*)/);
+    out.push(h ? `<h4>${inl(h[1])}</h4>` : `<p>${inl(line)}</p>`);
+  }
+  if (list) out.push(`</${list}>`);
+  return out.join('');
+}
+
+
+// ---------- metas ----------
+const CERTS = {alturas: 'Certificado de trabajo en alturas (centro de entrenamiento autorizado)', sgsst: 'Curso virtual de 50 horas del SG-SST', copnia: 'Matrícula profesional (COPNIA) cuando te gradúes'};
+const METAS = [
+  {t: 'Listo para postularme', why: 'Lo básico que te piden para entrar a una práctica en obra.', parts: [{c:'autocad', lv:[0,1]}, {c:'residente', lv:[0,1]}, {c:'ingles', lv:[0,1]}, {cert:'alturas'}, {cert:'sgsst'}, {score:'entrevista', min:7, t:'Simulacro de entrevista con promedio de 7 o más'}]},
+  {t: 'Practicante fuerte', why: 'Lo que te hace destacar entre los demás practicantes.', parts: [{c:'autocad', lv:[2,3]}, {c:'residente', lv:[2,3]}, {c:'ingles', lv:[2,3]}, {c:'project', lv:[0,1]}, {count:'apps', min:10, t:'10 postulaciones enviadas'}, {score:'entrevista', min:8, t:'Simulacro de entrevista con promedio de 8 o más'}]},
+  {t: 'Ingeniero de obra y geotecnia', why: 'Las herramientas de un ingeniero junior completo en obra y geotecnia.', parts: [{c:'civil3d', lv:[0,1,2,3]}, {c:'geo', lv:[0,1,2,3]}, {c:'geosoft', lv:[0,1]}, {c:'project', lv:[2,3]}, {c:'ingles', lv:[4,5]}, {cert:'copnia'}]},
+  {t: 'Ingeniero competitivo', why: 'Lo que te diferencia en el mercado laboral.', parts: [{c:'revit', lv:[0,1,2,3]}, {c:'geosoft', lv:[2,3]}, {c:'licita', lv:[0,1,2,3]}, {c:'code', lv:[0,1,2,3]}]}
+];
+const ORDER = [...new Set(METAS.flatMap(m => m.parts.filter(p => p.c).map(p => p.c)))];
+const levelMeta = (cid, li) => METAS.findIndex(m => m.parts.some(p => p.c === cid && p.lv.includes(li)));
+const courseMeta = cid => METAS.findIndex(m => m.parts.some(p => p.c === cid));
+let showAll = false;
+
+// ---------- rutas de la ingeniería civil ----------
+const RUTAS = [
+ {id:'construccion', name:'Construcción', img:'img/construccion.jpg', tag:'Obra, planos y control', para:'Te gusta estar en obra, leer planos, controlar materiales y coordinar cuadrillas. Es la línea más directa para entrar como aprendiz de residente.', courses:[...ORDER, 'gerencia'], first:'acv1'},
+ {id:'geotecnia', name:'Geotecnia', img:'img/geotecnia.jpg', tag:'Suelos, cimentación y taludes', para:'Te atrae lo que está debajo de la obra: ensayos de suelos, capacidad portante, asentamientos y estabilidad de taludes.', courses:['geo','geosoft','civil3d','autocad','code'], first:'gt1'},
+ {id:'estructura', name:'Estructuras', img:'img/estructura.jpg', tag:'Cálculo, norma y modelos', para:'Te gusta calcular cuánto aguanta un edificio, modelarlo en ETABS o SAP2000 y dibujar el refuerzo según la NSR-10.', courses:['estructura','autocad','revit','geo','code'], first:'es1'},
+ {id:'pavimentos', name:'Pavimentos y vías', img:'img/pavimentos.jpg', tag:'Carreteras, tráfico y capas', para:'Te interesa diseñar vías que duren: subrasante, ESAL, espesores de asfalto, drenaje y control de calidad en campo.', courses:['pavimentos','civil3d','topografia','geo','residente'], first:'pv1'},
+ {id:'hidraulica', name:'Hidráulica y redes', img:'img/hidraulica.jpg', tag:'Agua, alcantarillado y drenaje', para:'Quieres resolver cómo llega el agua a un barrio, cómo se evacuan las lluvias y cómo se dimensionan tuberías y canales.', courses:['hidraulica','civil3d','topografia','autocad','residente'], first:'hi1'},
+ {id:'topografia', name:'Topografía y geomática', img:'img/topografia.jpg', tag:'Campo, coordenadas y superficies', para:'Te gusta medir el terreno con estación total, trabajar con coordenadas MAGNA-SIRGAS y construir superficies en Civil 3D.', courses:['topografia','civil3d','autocad','pavimentos'], first:'tp1'},
+ {id:'bim', name:'BIM y modelación', img:'img/bim.jpg', tag:'Revit, coordinación e IFC', para:'Prefieres trabajar en modelos 3D, detectar interferencias antes de construir y entregar información coordinada en Revit e IFC.', courses:['revit','autocad','estructura','gerencia'], first:'rv1'},
+ {id:'gerencia', name:'Gerencia de proyectos', img:'img/gerencia.jpg', tag:'Cronograma, costos y riesgo', para:'Te mueven la planeación, los presupuestos, el cronograma y tomar decisiones para que la obra salga a tiempo y sin sobrecostos.', courses:['gerencia','residente','project','licita','ingles'], first:'ge1'},
+ {id:'urbanismo', name:'Urbanismo y planeación', img:'img/urbanismo.jpg', tag:'Ciudad, norma y espacio público', para:'Te interesa cómo se organiza una ciudad: usos del suelo, retiros, vías, espacio público y proyectos que sirvan al barrio.', courses:['urbanismo','hidraulica','pavimentos','topografia','ambiente'], first:'ur1'},
+ {id:'ambiente', name:'Sostenibilidad', img:'img/ambiente.jpg', tag:'Obra verde y recursos', para:'Quieres reducir el impacto de la construcción: huella de carbono, agua lluvia, energía, residuos y gestión ambiental.', courses:['ambiente','urbanismo','hidraulica','residente'], first:'am1'}
+];
+const trackInfo = id => RUTAS.find(r => r.id === id) || RUTAS[0];
+let curTrack = 'construccion', trackChosen = false;
+function renderRutas(){
+  if (!trackChosen && docs.vocacion?.ruta && RUTAS.some(r => r.id === docs.vocacion.ruta)) curTrack = docs.vocacion.ruta;
+  const grid = $('#rutaGrid'); if (!grid) return;
+  grid.innerHTML = RUTAS.map(r => `<button class="ruta ${r.id === curTrack ? 'sel' : ''}" type="button" data-ruta="${r.id}" aria-pressed="${r.id === curTrack}"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy"><span class="rb"><b>${esc(r.name)}</b><span>${esc(r.tag)}</span></span></button>`).join('');
+  const feat = $('#featRoutes');
+  if (feat) feat.innerHTML = ['construccion','estructura','pavimentos'].map(id => { const r = trackInfo(id); return `<figure data-ruta="${r.id}"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy"><figcaption><b>${esc(r.name)}</b><span>${esc(r.tag)}</span></figcaption></figure>`; }).join('');
+  const r = trackInfo(curTrack), v = docs.vocacion;
+  const hint = $('#rutaHint');
+  if (hint) hint.innerHTML = v?.ruta === curTrack
+    ? `<b>Tu analista de vocación te recomendó ${esc(r.name)}:</b> ${esc(v.motivo || r.para)} <button type="button" data-nav="#vocacion" style="margin-left:8px">Ver mi resultado</button>`
+    : `<b>Ruta ${esc(r.name)}:</b> ${esc(r.para)}`;
+  const cc = $('#portadaRuta');
+  if (cc) { cc.querySelector('img').src = r.img; cc.querySelector('h2').textContent = r.name + ' · ' + r.tag; cc.querySelector('p').textContent = r.para; }
+}
+
+// ---------- analista de vocación ----------
+const VOCQ = [
+ {q:'Cuando llegas a una obra, ¿qué te llama más la atención?', h:'Elige lo que más te atrae, no lo que crees que «debería» gustarte.', o:[
+  ['Ver cómo se levanta la estructura, los andamios y los acabados', {construccion:3, gerencia:1}],
+  ['Revisar el plano y calcular si una viga o una columna aguanta', {estructura:3, bim:1}],
+  ['Mirar el terreno y el suelo antes de excavar y cimentar', {geotecnia:3, topografia:1}],
+  ['Ver cómo se mide y se traza el lote con equipos de precisión', {topografia:3, pavimentos:1}]]},
+ {q:'¿Cómo te gusta pasar más tiempo trabajando?', h:'Tanto en campo como en computador hay lugar en la ingeniería civil.', o:[
+  ['En campo, con casco, planos y cuadrillas', {construccion:3, topografia:1}],
+  ['En oficina, modelando en 3D y coordinando planos', {bim:3, estructura:1}],
+  ['Con datos, hojas de cálculo, ensayos y gráficas', {geotecnia:2, hidraulica:2, ambiente:1}],
+  ['Organizando personas, plazos, costos y decisiones', {gerencia:3, urbanismo:1}]]},
+ {q:'¿Qué problema te parece más interesante de resolver?', h:'Cada ruta resuelve un tipo de problema distinto.', o:[
+  ['Que un edificio no se mueva ni se raje con el sismo', {estructura:3, construccion:1}],
+  ['Que una vía dure años sin hundirse ni agrietarse', {pavimentos:3, geotecnia:1}],
+  ['Que el agua llegue con buena presión y no se inunde el barrio', {hidraulica:3, urbanismo:1}],
+  ['Que la obra termine a tiempo, con calidad y sin sobrecostos', {gerencia:3, construccion:1}]]},
+ {q:'¿Qué has hecho ya o qué se te da más fácil?', h:'Tu experiencia cuenta, incluso si fue como ayudante o en la universidad.', o:[
+  ['Trabajé en obra blanca, acabados o instalaciones', {construccion:3, gerencia:1}],
+  ['Se me da bien la geometría, los equipos y las coordenadas', {topografia:3, pavimentos:1}],
+  ['Excel, organizar información y hacer presupuestos', {gerencia:2, hidraulica:1, ambiente:1}],
+  ['Dibujar o modelar en computador (AutoCAD, Revit, Civil 3D)', {bim:2, estructura:2, topografia:1}]]},
+ {q:'Si eligieras tu primer proyecto de práctica, ¿cuál sería?', h:'No tiene que ser tu trabajo definitivo, solo lo que más te entusiasma ahora.', o:[
+  ['Una vivienda o edificio, desde la cimentación hasta los acabados', {construccion:3, estructura:1}],
+  ['Una vía, un puente o un corredor vial', {pavimentos:2, estructura:2, hidraulica:1}],
+  ['Un acueducto, un alcantarillado o un canal', {hidraulica:3, geotecnia:1}],
+  ['Un barrio nuevo con calles, parques, redes y normas', {urbanismo:3, ambiente:1}]]},
+ {q:'¿Qué papel te gustaría tener dentro de un equipo de obra?', h:'Piensa en lo que disfrutas hacer cada día.', o:[
+  ['Ejecutar y resolver lo que sale en el terreno', {construccion:2, topografia:2}],
+  ['Calcular, revisar y firmar lo que va en los planos', {estructura:2, bim:2, geotecnia:1}],
+  ['Medir, ensayar y verificar que los números cuadren', {geotecnia:2, hidraulica:2, ambiente:1}],
+  ['Coordinar, programar y reportar a la interventoría', {gerencia:3, urbanismo:1}]]},
+ {q:'¿Qué tanto te importa cuidar el entorno en la obra?', h:'Hoy casi toda especialidad tiene una cara ambiental.', o:[
+  ['Mucho: quiero trabajar en obras sostenibles y manejo de residuos', {ambiente:3, urbanismo:1}],
+  ['Me importa, pero me atrae más la parte técnica del suelo y el agua', {geotecnia:2, hidraulica:2}],
+  ['Priorizo que la obra cumpla la norma, la seguridad y el presupuesto', {construccion:1, gerencia:2}],
+  ['Me interesa que el proyecto se vea bien y sirva a la comunidad', {urbanismo:2, bim:1}]]}
+];
+let vocStep = 0, vocSel = [], vocStarted = false, vocShowResult = false, vocCurrent = null;
+function vocResults(sel){
+  const sc = Object.fromEntries(RUTAS.map(r => [r.id, 0]));
+  sel.forEach((idx, qi) => { const o = VOCQ[qi]?.o[idx]; if (o) Object.entries(o[1]).forEach(([k, p]) => { if (k in sc) sc[k] += p; }); });
+  return Object.entries(sc).sort((a, b) => b[1] - a[1]);
+}
+function vocStartTasks(r){
+  const c1 = COURSES.find(c => c.id === r.courses[0]), c2 = COURSES.find(c => c.id === r.courses[1]);
+  const t = [...(c1?.levels[0].tasks.slice(0, 2).map(x => ({...x, course: c1})) || []), ...(c2?.levels[0].tasks.slice(0, 1).map(x => ({...x, course: c2})) || [])];
+  return t.filter(x => tstat(x.id) !== 'aprobado').slice(0, 3);
+}
+function renderVoc(){
+  const box = $('#quizBox'); if (!box) return;
+  const v = docs.vocacion;
+  if (vocShowResult || (!vocStarted && v)) { renderVres(vocCurrent || v); return; }
+  if (vocStep >= VOCQ.length) { finishVoc(); return; }
+  const q = VOCQ[vocStep];
+  const bar = Math.round(vocStep / VOCQ.length * 100);
+  box.innerHTML = `<div class="quiz-top"><span>Pregunta ${vocStep + 1} de ${VOCQ.length}</span><span>${bar}% completo</span></div>
+    <div class="track" style="margin:10px 0 18px"><i style="width:${bar}%"></i></div>
+    <h3>${esc(q.q)}</h3><p class="qhint">${esc(q.h)}</p>
+    <div class="opts">${q.o.map(([txt, w], i) => `<button class="opt ${vocSel[vocStep] === i ? 'sel' : ''}" type="button" data-voc="${i}"><i>${String.fromCharCode(65 + i)}</i><span>${esc(txt)}</span></button>`).join('')}</div>
+    <div class="quiz-foot"><button type="button" id="vocBack" ${vocStep === 0 ? 'disabled' : ''}>Atrás</button><span class="muted">Puedes cambiar de ruta cuando quieras.</span></div>`;
+}
+function renderVres(v){
+  const box = $('#quizBox'); if (!box || !v) return;
+  const r = trackInfo(v.ruta), starts = vocStartTasks(r), ranks = (v.scores || vocResults(v.sel || [])).slice(0, 4);
+  const top = ranks[0]?.[1] || 0;
+  box.innerHTML = `<div class="vres on">
+    <div class="quiz-top"><span>Analista de vocación · resultado</span><span>${esc(v.day || fdate(v.ts))}</span></div>
+    <div class="vres-main" style="margin-top:14px">
+      <div><div class="eyebrow">Tu mejor camino para empezar</div><h3>${esc(r.name)}</h3>
+        <p>${esc(v.motivo || r.para)}</p>
+        ${v.nota ? `<p class="muted" style="font-size:14px">${esc(v.nota)}</p>` : ''}
+        <div class="bar" style="margin-top:16px"><button class="main" type="button" data-ruta="${r.id}">Empezar esta ruta</button><button type="button" id="vocAgain">Responder de nuevo</button></div>
+      </div>
+      <img src="${r.img}" alt="${esc(r.name)}">
+    </div>
+    <div class="vstart"><h4>Por dónde empezar esta semana</h4>
+      ${starts.length ? `<ol style="margin:0;padding-left:20px">${starts.map(t => `<li style="margin:6px 0"><b>${esc(t.t)}</b><br><span class="muted">${esc(t.course.name)} · Nivel 1</span></li>`).join('')}</ol>` : '<p class="muted" style="margin:0">Ya aprobaste estos primeros trabajos. Sigue con el siguiente nivel de la ruta.</p>'}
+      <p class="muted" style="margin:10px 0 0">Abre cada trabajo para pedir la lección y entregar tu resultado. No tienes que hacerlos todos de una vez.</p>
+    </div>
+    <div class="vscores"><div class="eyebrow">Cómo quedaron las rutas según tus respuestas</div>
+      ${ranks.map(([id, sc]) => `<div class="goal"><b>${esc(trackInfo(id).name)}</b><span class="val">${sc} pts</span><div class="track"><i style="width:${top ? Math.round(sc / top * 100) : 0}%"></i></div></div>`).join('')}
+    </div>
+  </div>`;
+}
+async function finishVoc(){
+  const scores = vocResults(vocSel), best = scores[0][0], r = trackInfo(best);
+  const motivo = `${r.para} Según tus respuestas, esta es la línea con mejor enganche para empezar, sin cerrarte a las demás.`;
+  const v = {kind:'vocacion', ruta: best, scores, sel: [...vocSel], motivo, day: today(), ts: Date.now()};
+  vocCurrent = v; vocShowResult = true;
+  await save('vocacion', v);
+  renderVres(v);
+  if (sample) {
+    try {
+      const perfil = VOCQ.map((q, i) => `${q.q} ${q.o[vocSel[i]]?.[0] || ''}`).join('\n');
+      const j = await sample.json(`Eres instructor de una universidad en Bogotá. Un estudiante de último semestre de Ingeniería Civil respondió este analista de vocación:\n${perfil}\n\nEl resultado dio la ruta de ${r.name}. Escribe UNA frase corta, sencilla y cercana (máximo 35 palabras) explicándole por qué esa ruta le conviene y qué le puede gustar de ella. Sin halagos exagerados, sin palabras rebuscadas, sin enumerar cursos.\nDevuelve solo JSON: {"nota":"..."}`, {cache:false});
+      const nota = String(j?.nota || '').trim().slice(0, 260);
+      if (nota && docs.vocacion?.ts === v.ts) { await save('vocacion', {...v, nota}); renderVres({...v, nota}); }
+    } catch(e) {}
+  }
+}
+function partInfo(p){
+  if (p.c) {
+    const c = COURSES.find(x => x.id === p.c), sl = startLvl(c);
+    const tasks = p.lv.flatMap(i => c.levels[i].tasks.map(t => ({t, skip: i < sl})));
+    const done = tasks.filter(x => x.skip || tstat(x.t.id) === 'aprobado').length;
+    const lv = p.lv.length === c.levels.length ? 'curso completo' : 'niveles ' + p.lv.map(i => i + 1).join(p.lv.length > 2 ? ', ' : ' y ');
+    return {t: `${c.name}: ${lv}`, txt: `${done} de ${tasks.length} trabajos`, p: done / tasks.length, course: c.id};
+  }
+  if (p.cert) { const ok = !!docs.certs?.c?.[p.cert]; return {t: CERTS[p.cert], cert: p.cert, ok, p: ok ? 1 : 0}; }
+  const val = values()[p.score || p.count] || 0;
+  return {t: p.t, txt: `${val} de ${p.min}`, p: Math.min(1, val / p.min)};
+}
+function metaInfo(i){ const parts = METAS[i].parts.map(partInfo); return {parts, p: parts.reduce((a, x) => a + x.p, 0) / parts.length, done: parts.every(x => x.p >= 1)}; }
+function curMeta(){ for (let i = 0; i < METAS.length; i++) if (!metaInfo(i).done) return i; return METAS.length; }
+const dkey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+function streak(){
+  const days = new Set(Object.values(docs).filter(d => d.ts && ['session','log','task'].includes(d.kind)).map(d => dkey(new Date(d.ts))));
+  const d = new Date(); if (!days.has(dkey(d))) d.setDate(d.getDate() - 1);
+  let n = 0; while (days.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return {n, today: days.has(dkey(new Date()))};
+}
+function renderMetas(){
+  const m = curMeta(), idx = Math.min(m, METAS.length - 1), info = metaInfo(idx);
+  $('#mNum').textContent = m >= METAS.length ? '¡Completaste las 4 metas!' : `Meta ${m + 1} de ${METAS.length}`;
+  $('#mTitle').textContent = METAS[idx].t; $('#mWhy').textContent = METAS[idx].why;
+  const pct = Math.round(info.p * 100);
+  $('#total').innerHTML = pct + '<small>%</small>';
+  $('#railPct').textContent = pct + '%';
+  $('#railMeta').textContent = m >= METAS.length ? 'Ruta completa' : `Meta ${m + 1} de ${METAS.length} · ${METAS[m].t}`;
+  $('#mParts').innerHTML = info.parts.map(x => x.cert
+    ? `<div class="part cert"><label><input type="checkbox" data-cert="${x.cert}" ${x.ok ? 'checked' : ''}><span>${esc(x.t)}</span></label><span class="val">${x.ok ? 'hecho' : 'pendiente'}</span></div>`
+    : `<div class="part">${x.course ? `<a href="#cursos" data-goto="${x.course}"><b>${esc(x.t)}</b></a>` : `<b>${esc(x.t)}</b>`}<span class="val">${esc(x.txt)}</span><div class="track"><i class="${x.p >= 1 ? 'done' : ''}" style="width:${Math.round(x.p * 100)}%"></i></div></div>`).join('');
+  $('#mSteps').innerHTML = METAS.map((x, i) => { const pi = i < m ? 1 : metaInfo(i).p; return `<div class="step ${i < m ? 'ok' : i === m ? 'cur' : 'lock'}"><span class="muted">Meta ${i + 1} ${i < m ? '· completa' : i > m ? '· por abrir' : '· en curso'} · ${Math.round(pi * 100)}%</span><b>${esc(x.t)}</b><div class="track"><i class="${i < m ? 'done' : ''}" style="width:${Math.round(pi * 100)}%"></i></div></div>`; }).join('');
+  const st = streak();
+  $('#streak').textContent = st.n;
+  $('#streakTxt').textContent = st.n === 0 ? 'Practica hoy para empezar tu racha' : (st.n === 1 ? 'día seguido practicando' : 'días seguidos practicando') + (st.today ? '' : ' · practica hoy para no perderla');
+  const seen = docs.metas?.seen ?? 0, cele = $('#cele');
+  if (loaded && m > seen) {
+    cele.hidden = false;
+    cele.innerHTML = `<div><span class="cele-t">¡Cumpliste la Meta ${m}: ${esc(METAS[m - 1].t)}!</span><p class="muted" style="margin:4px 0 0">${m < METAS.length ? `Se abrió la Meta ${m + 1}: ${esc(METAS[m].t)}. Sus cursos ya aparecen en la pestaña Cursos.` : 'Terminaste toda la ruta. Eres un ingeniero preparado para competir.'}</p></div><button class="main" id="celeOk">¡Vamos!</button>`;
+  } else cele.hidden = true;
+}
+
+function renderCourses(){
+  const m = curMeta();
+  const base = showAll ? COURSES.map(x => x.id) : trackInfo(curTrack).courses;
+  const vis = [...new Set(base)].map(id => COURSES.find(x => x.id === id)).filter(x => x && (showAll || courseMeta(x.id) <= m || courseMeta(x.id) === -1));
+  if (!vis.some(x => x.id === curCourse)) { curCourse = vis[0].id; curTask = null; }
+  const c = COURSES.find(x => x.id === curCourse);
+  $('#courseChips').innerHTML = vis.map(x => `<button data-course="${x.id}" class="${courseMeta(x.id) > m ? 'dim' : ''}" aria-pressed="${x.id === curCourse}">${esc(x.name)} · ${courseDone(x)}/${courseTotal(x)}</button>`).join('') + `<button id="toggleAll">${showAll ? 'Ver solo la ruta ' + esc(trackInfo(curTrack).name) : 'Ver todos los cursos'}</button>`;
+  $('#cName').textContent = c.name; $('#cIntro').textContent = c.intro;
+  const sl = startLvl(c);
+  $('#cStart').innerHTML = c.levels.map((l, i) => `<option value="${i}" ${i === sl ? 'selected' : ''}>${i + 1}. ${esc(l.n)}</option>`).join('');
+  const d = courseDone(c), tot = courseTotal(c);
+  $('#cVal').textContent = `${d} de ${tot} trabajos aprobados`;
+  $('#cBar').style.width = Math.round(d / tot * 100) + '%'; $('#cBar').className = d === tot ? 'done' : '';
+  $('#cLevels').innerHTML = c.levels.map((l, li) => {
+    const ok = l.tasks.filter(t => tstat(t.id) === 'aprobado').length, lm = levelMeta(c.id, li), later = lm > m;
+    const lbl = lm === -1 ? 'Ruta libre · ' : `Meta ${lm + 1} · `;
+    const note = (lm !== -1 && li < sl ? ' · lo saltaste' : '') + (later ? ' · se abre en la Meta ' + (lm + 1) : '');
+    return `<div class="lvl"><h3>Nivel ${li + 1}: ${esc(l.n)} <span>${lbl}${ok}/${l.tasks.length}${note}</span></h3>${l.tasks.map(t => {
+      const s = tstat(t.id), dot = s === 'aprobado' ? '<span class="dot ok">✓</span>' : s === 'corregir' ? '<span class="dot rev">!</span>' : '<span class="dot"></span>';
+      return `<button class="tk ${t.id === curTask ? 'cur' : ''} ${(li < sl || later) && s !== 'aprobado' ? 'dim' : ''}" data-task-open="${t.id}">${dot}<span>${esc(t.t)}${s === 'corregir' ? ' · por corregir' : ''}</span>${t.key ? '<span class="vtag">video</span>' : ''}</button>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+
+function renderWs(){
+  const t = ALLT[curTask];
+  if (!t) return;
+  const d = tdoc(t.id) || {};
+  const lesson = ws.lesson || d.lesson || '';
+  $('#ws').innerHTML = `
+    <div class="muted">${esc(t.course.name)} · Nivel ${t.level + 1}: ${esc(t.course.levels[t.level].n)}</div>
+    <h3>${esc(t.t)}</h3>
+    <p>${esc(t.d)}</p>
+    <h4>Qué entregas</h4><p>${esc(t.e)}</p>
+    <h4>Cómo se califica</h4><p>${esc(t.c)}</p>
+    <div class="goalbox" id="wGoal"></div>
+    <div class="bar" style="margin-top:12px">
+      <button class="main" id="wLesson">${lesson ? 'Explícamelo de nuevo' : 'Enséñame cómo hacerlo'}</button>
+    </div>
+    ${t.key ? (VIDEOS[t.id] ? `<h4>Video grabado en el programa</h4><video controls preload="metadata" src="${esc(VIDEOS[t.id].src)}" style="width:100%;border-radius:6px;background:#000"></video>` : '<p class="muted" style="margin-top:12px">Lección clave: tendrá un video grabado en el programa. Mientras tanto, usa el video narrado.</p>') : ''}
+    <div class="vbox" id="wVideo"></div>
+    <div class="lesson" id="wLessonOut" ${lesson ? '' : 'hidden'}>${md(lesson)}</div>
+    <h4 style="margin-top:20px">¿Tienes una duda?</h4>
+    <div class="bar"><input id="wQ" placeholder="Ej. ¿cómo cambio la escala de la cota?" aria-label="Tu duda" style="flex:1 1 240px"><button id="wAsk">Preguntar</button></div>
+    <label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="wScr" checked> Que el instructor mire mi pantalla (AutoCAD u otro programa abierto)</label>
+    <div class="lesson" id="wAnsOut" ${ws.answer ? '' : 'hidden'}>${md(ws.answer)}</div>
+    <h4 style="margin-top:20px">Entregar trabajo</h4>
+    <div class="drop" id="wDrop" tabindex="0" role="button" aria-label="Pega o arrastra aquí tus capturas"><b>Pega aquí tu captura</b> con Ctrl+V (o arrástrala). Para tomarla: Windows + Shift + S.</div>
+    <textarea id="wSub" placeholder="Cuenta qué hiciste, los valores que obtuviste o pega tu texto. También puedes pegar la captura aquí con Ctrl+V."></textarea>
+    <div class="bar" style="margin-top:8px">
+      <label id="wPicL" ${canImg ? '' : 'hidden'}><button type="button" id="wPicB">Elegir archivo</button><input type="file" id="wPic" accept="image/*" multiple hidden></label>
+      <button class="mic" id="wMic" ${dict ? '' : 'hidden'}>Dictar</button>
+      <button class="main" id="wSend">Enviar al instructor</button>
+      <span class="muted" id="wMsg"></span>
+    </div>
+    <div class="thumbs" id="wThumbs"></div>
+    <div id="wFb">${d.fb ? fbHtml(d) : ''}</div>`;
+  showThumbs();
+  renderGoal();
+  stopVideo();
+  if (d.video?.escenas?.length) mountVideo(d.video);
+  else if (lesson) $('#wVideo').innerHTML = '<button id="wMkVid">Crear el video de esta lección</button>';
+}
+
+
+// ----- resultado esperado -----
+function refFor(id){ const r = REFS[id]; if (r) return {resumen: r.resumen, imagenes: r.imagenes || [], checklist: r.checklist || [], svg: ''}; const d = tdoc(id); return d?.ref || null; }
+function renderGoal(){
+  const box = $('#wGoal'), t = ALLT[curTask]; if (!box || !t) return;
+  const r = refFor(t.id), d = tdoc(t.id) || {}, ticks = d.chk || [];
+  if (!r) { box.innerHTML = `<h4>Resultado esperado</h4><p class="muted">Mira cómo debe quedar el trabajo terminado y úsalo como meta: intenta llegar a ese resultado y compara.</p><button class="main" id="wRef">Ver el resultado final</button> <span class="muted" id="wRefMsg"></span>`; return; }
+  const done = r.checklist.filter((_, i) => ticks[i]).length;
+  box.innerHTML = `<h4>Resultado esperado</h4><p>${esc(r.resumen)}</p>
+    ${r.imagenes.length ? `<div class="refimgs">${r.imagenes.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.pie)}" loading="lazy"><figcaption>${esc(im.pie)}</figcaption></figure>`).join('')}</div>` : ''}
+    <div class="refsvg" id="wRefSvg" ${r.svg ? '' : 'hidden'}></div>
+    <h4>Compara tu trabajo: ${done} de ${r.checklist.length} listos</h4>
+    <div>${r.checklist.map(([a, b], i) => `<label class="chk ${ticks[i] ? 'on' : ''}"><input type="checkbox" data-chk="${i}" ${ticks[i] ? 'checked' : ''}><span><b>${esc(a)}</b> — ${esc(b)}</span></label>`).join('')}</div>
+    ${REFS[t.id] ? '' : '<p class="muted" style="margin-top:8px">Resultado generado por el instructor. Si algo no cuadra con el enunciado, manda la duda en «¿Tienes una duda?».</p>'}`;
+  if (r.svg) {
+    const el = $('#wRefSvg');
+    if (window.DOMPurify) el.innerHTML = DOMPurify.sanitize(r.svg, {USE_PROFILES: {svg: true, svgFilters: true}});
+    else el.hidden = true;
+  }
+}
+async function makeRef(t){
+  const msg = $('#wRefMsg'), btn = $('#wRef'); if (!sample) { if (msg) msg.textContent = 'Inicia el Instructor con iniciar.bat para usar OpenCode.'; return; }
+  if (btn) btn.disabled = true; if (msg) msg.textContent = 'Preparando el resultado final…';
+  const lesson = ws.lesson || tdoc(t.id)?.lesson || '';
+  const draw = ['autocad','civil3d','revit'].includes(t.course.id);
+  try {
+    const j = await sample.json(`${PERFIL_CORTO}\n\n${CONV}\n\n${taskCtx(t)}\n\n${lesson ? 'Lección y datos del ejercicio:\n' + lesson.slice(0, 4000) + '\n\n' : ''}Eres el instructor. Describe el RESULTADO FINAL de este trabajo hecho por un profesional, para que el alumno sepa exactamente a dónde debe llegar y pueda compararse. Usa valores concretos (medidas, nombres, configuraciones, cifras). Si hay cálculos, da los resultados finales correctos con los datos de la lección. Devuelve solo JSON: {"resumen": "2 o 3 frases de cómo queda terminado", "checklist": [["elemento", "cómo debe estar, con su valor"], ...] (8 a 15 filas), ${draw ? '"svg": "un SVG simple (viewBox 0 0 800 500, fondo blanco, líneas negras y de color, textos legibles de 14px o más) que muestre en planta o corte cómo se ve el plano terminado, con cotas y etiquetas"' : '"svg": ""'}}`, {cache: false});
+    const ref = {resumen: String(j?.resumen || ''), checklist: (Array.isArray(j?.checklist) ? j.checklist : []).filter(x => Array.isArray(x)).map(x => [String(x[0] || ''), String(x[1] || '')]).slice(0, 18), imagenes: [], svg: typeof j?.svg === 'string' && j.svg.trim().startsWith('<svg') ? j.svg.slice(0, 60000) : ''};
+    if (!ref.checklist.length) throw new Error('vacío');
+    await save('k_' + t.id, {...(tdoc(t.id) || {kind:'task', course: t.course.id, task: t.id, status: 'pendiente', ts: Date.now()}), ref});
+    if (curTask === t.id) renderGoal();
+  } catch (e) { if (msg) msg.textContent = e?.code === 'rate_limited' ? 'Espera un minuto e intenta de nuevo.' : 'No se pudo preparar. Intenta de nuevo.'; if (btn) btn.disabled = false; }
+}
+
+// ----- video narrado -----
+const vid = {scenes: [], i: 0, playing: false, timer: null};
+function mountVideo(v){
+  vid.scenes = v.escenas; vid.i = 0; vid.playing = false;
+  const yt = v.youtube ? 'https://www.youtube.com/results?search_query=' + encodeURIComponent(v.youtube) : '';
+  $('#wVideo').innerHTML = `
+    <div class="vstage" id="vStage" aria-live="polite"><div class="vnum" id="vNum"></div><div class="vt" id="vT"></div><div class="vcmd" id="vCmd"></div><ul class="vb" id="vB"></ul><div class="vsub" id="vSub"></div><div class="vprog"><i id="vProg"></i></div></div>
+    <div class="bar" style="margin-top:8px">
+      <button id="vPrev" aria-label="Escena anterior">Anterior</button>
+      <button class="main" id="vPlay">Reproducir</button>
+      <button id="vNext" aria-label="Escena siguiente">Siguiente</button>
+      ${yt ? `<a href="${esc(yt)}" target="_blank" rel="noopener" style="margin-left:auto">Ver tutoriales reales en YouTube</a>` : ''}
+    </div>`;
+  showScene(0);
+}
+function showScene(i){
+  const s = vid.scenes[i]; if (!s || !$('#vStage')) return;
+  vid.i = i;
+  $('#vNum').textContent = `Paso ${i + 1} de ${vid.scenes.length}`;
+  $('#vT').textContent = s.titulo || '';
+  $('#vCmd').textContent = s.comando || '';
+  const ul = $('#vB'); ul.innerHTML = (s.puntos || []).slice(0, 4).map(p => `<li>${esc(p)}</li>`).join('');
+  $('#vSub').textContent = s.narracion || '';
+  $('#vProg').style.width = Math.round((i + 1) / vid.scenes.length * 100) + '%';
+}
+function setPlayBtn(){ const b = $('#vPlay'); if (b) b.textContent = vid.playing ? 'Pausa' : (vid.i >= vid.scenes.length - 1 && !vid.playing && vid.ended ? 'Ver de nuevo' : 'Reproducir'); }
+function stopVideo(){ vid.run = (vid.run || 0) + 1; clearTimeout(vid.timer); if (vid.playing && tts) try { tts.stop(); } catch(e) {} vid.playing = false; setPlayBtn(); }
+function playVideo(){
+  vid.ended = false; vid.playing = true; setPlayBtn();
+  const run = vid.run = (vid.run || 0) + 1;
+  if (tts) {
+    const lines = vid.scenes.slice(vid.i).map((s, k) => ({text: s.narracion || s.titulo || '', id: String(vid.i + k), language: 'es'}));
+    tts.speak(lines).then(() => { if (run === vid.run) { vid.playing = false; vid.ended = true; setPlayBtn(); } }).catch(() => { if (run === vid.run) { vid.playing = false; setPlayBtn(); } });
+  } else {
+    const step = () => {
+      const s = vid.scenes[vid.i], words = String(s?.narracion || '').split(/\s+/).length;
+      vid.timer = setTimeout(() => {
+        if (!vid.playing || run !== vid.run) return;
+        if (vid.i < vid.scenes.length - 1) { showScene(vid.i + 1); step(); } else { vid.playing = false; vid.ended = true; setPlayBtn(); }
+      }, Math.max(4000, words / 2.6 * 1000 + 1500));
+    };
+    step();
+  }
+}
+async function makeVideo(t, lesson){
+  const box = $('#wVideo'); if (!box || !sample) return;
+  box.innerHTML = '<p class="muted">Preparando el video de la lección…</p>';
+  try {
+    const j = await sample.json(`${PERFIL_CORTO}\n\n${taskCtx(t)}\n\nLección que le diste:\n${lesson.slice(0, 5000)}\n\nConvierte esta lección en el guion de un video explicativo corto de 5 a 8 escenas, siguiendo el mismo paso a paso. Cada escena tiene: "titulo" (máximo 6 palabras), "narracion" (lo que dice el instructor en voz alta, 25 a 55 palabras, natural y cercano, en español colombiano sencillo, hablándole a Santiago de tú), "comando" (el comando, menú, botón o fórmula clave de esa escena tal como aparece en el programa, o "" si no aplica), "puntos" (2 a 4 frases muy cortas que se ven en pantalla). La primera escena dice qué va a aprender y para qué sirve; la última repasa los errores comunes y qué debe entregar. Si la lección tiene datos de un ejercicio, menciónalos en la escena que corresponde. Agrega "youtube": una búsqueda corta en español para encontrar un tutorial real de este tema en YouTube.\nDevuelve solo JSON: {"escenas":[{"titulo":"","narracion":"","comando":"","puntos":[""]}],"youtube":""}`, {cache:false});
+    const escenas = (Array.isArray(j?.escenas) ? j.escenas : []).slice(0, 10).map(s => ({titulo: String(s?.titulo || ''), narracion: String(s?.narracion || ''), comando: String(s?.comando || ''), puntos: (Array.isArray(s?.puntos) ? s.puntos : []).map(String).slice(0, 4)}));
+    if (!escenas.length) throw new Error('vacío');
+    const video = {escenas, youtube: String(j?.youtube || '')};
+    if (curTask === t.id) mountVideo(video);
+    save('k_' + t.id, {...(tdoc(t.id) || {kind:'task', course: t.course.id, task: t.id, status: 'pendiente', ts: Date.now()}), video});
+  } catch(e) {
+    if (curTask === t.id) box.innerHTML = '<button id="wMkVid">Crear el video de esta lección</button> <span class="muted">No salió el video. Intenta de nuevo.</span>';
+  }
+}
+function fbHtml(d){
+  return `<div class="fb"><div class="score">${esc(d.score)}<small> / 10 · ${d.status === 'aprobado' ? 'aprobado' : 'por corregir'}</small></div>
+    <h4>Lo que hiciste bien</h4><p>${esc(d.fb.bien)}</p>
+    <h4>Para mejorar</h4><ul>${(d.fb.mejorar || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h4>Siguiente paso</h4><p>${esc(d.fb.siguiente)}</p>
+    <p class="muted">Entregas: ${esc(d.tries || 1)} · ${esc(fdate(d.ts))}</p></div>`;
+}
+function showThumbs(){
+  const el = $('#wThumbs'); if (!el) return;
+  el.innerHTML = ''; pics.forEach((b, n) => { const w = document.createElement('div'); w.className = 'th'; const i = document.createElement('img'); i.src = URL.createObjectURL(b); i.alt = 'Captura adjunta ' + (n + 1); const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.dataset.rmpic = n; x.setAttribute('aria-label', 'Quitar captura ' + (n + 1)); w.append(i, x); el.appendChild(w); });
+}
+async function shrink(file){
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+  return new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85));
+}
+const taskCtx = t => `Curso: ${t.course.name}. Nivel ${t.level + 1} de ${t.course.levels.length} (${t.course.levels[t.level].n}).\nTrabajo: ${t.t}\nInstrucciones: ${t.d}\nEntrega: ${t.e}\nCriterios: ${t.c}`;
+const CONV = 'Convenciones del curso: en AutoCAD el alumno dibuja en METROS (1 unidad = 1 m, plantilla métrica); la escala general de cota (DIMSCALE) es la escala del plano dividida por 1000 (0.05 para 1:50, 0.1 para 1:100, 0.02 para 1:20), y altura de texto y tamaño de flecha se escriben en milímetros de papel (2.5). Por eso, en el espacio modelo las cotas de 1:100 se ven el doble de grandes que las de 1:50, y eso es correcto. Los decimales en pantalla usan coma y en la línea de comandos se escriben con punto. Para escala de anotación (annotative) en un dibujo en metros, las escalas estándar 1:50 y 1:100 de AutoCAD NO sirven (dan textos 1000 veces más grandes): hay que crear con SCALELISTEDIT las escalas «1:50 m» (unidades de papel 1 = unidades de dibujo 0.05) y «1:100 m» (1 = 0.1), y usarlas como escala de anotación y como escala de las ventanas.';
+const PERFIL_CORTO = 'Alumno: Santiago, estudiante de último semestre de Ingeniería Civil en Bogotá, enfoque en construcción y geotecnia, con experiencia práctica en obra blanca. Ya hizo un curso básico; está aprendiendo Civil 3D 2027 Metric, MS Project, Excel para control de obra (auxiliar de residente) e inglés (empieza en A2, enfocado en ingeniería civil y construcción). Le gusta el lenguaje sencillo, directo y sin palabras rebuscadas.';
+
+const MAXPICS = 20;
+async function addPics(files){
+  files = files.filter(f => f && f.type && f.type.startsWith('image/'));
+  if (!files.length) return false;
+  const room = MAXPICS - pics.length;
+  if (room <= 0) { $('#wMsg').textContent = 'Ya tienes ' + MAXPICS + ' capturas, el máximo. Quita alguna para agregar otra.'; return true; }
+  for (const f of files.slice(0, room)) { try { const b = await shrink(f); if (b) pics.push(b); } catch(err) {} }
+  showThumbs();
+  $('#wMsg').textContent = canImg ? `${pics.length} captura${pics.length > 1 ? 's' : ''} lista${pics.length > 1 ? 's' : ''} para enviar.` : 'Captura agregada, pero en esta vista el instructor no puede ver imágenes. Abre la página en claude.ai.';
+  return true;
+}
+document.addEventListener('paste', async e => {
+  if (!curTask || !$('#wDrop') || !$('#s-cursos').classList.contains('on')) return;
+  const files = [...(e.clipboardData?.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile());
+  if (!files.length) return;
+  e.preventDefault(); await addPics(files);
+});
+document.addEventListener('dragover', e => { const d = e.target.closest?.('#wDrop, #wSub'); if (d) { e.preventDefault(); $('#wDrop').classList.add('over'); } });
+document.addEventListener('dragleave', e => { if (e.target.closest?.('#wDrop')) $('#wDrop').classList.remove('over'); });
+document.addEventListener('drop', async e => { const d = e.target.closest?.('#wDrop, #wSub'); if (!d) return; e.preventDefault(); $('#wDrop').classList.remove('over'); await addPics([...(e.dataTransfer?.files || [])]); });
+document.addEventListener('click', async e => {
+  const nav = e.target.closest('[data-nav]');
+  if (nav) { location.hash = nav.dataset.nav; return; }
+  const voc = e.target.closest('[data-voc]');
+  if (voc) { vocStarted = true; vocSel[vocStep] = +voc.dataset.voc; vocStep++; renderVoc(); return; }
+  if (e.target.id === 'vocBack') { vocStep = Math.max(0, vocStep - 1); renderVoc(); return; }
+  if (e.target.id === 'vocAgain') { vocStep = 0; vocSel = []; vocStarted = false; vocShowResult = false; vocCurrent = null; renderVoc(); return; }
+  const rt = e.target.closest('[data-ruta]');
+  if (rt) {
+    curTrack = rt.dataset.ruta; trackChosen = true; showAll = false;
+    curCourse = trackInfo(curTrack).courses.find(id => COURSES.some(c => c.id === id) && (courseMeta(id) <= curMeta() || courseMeta(id) === -1)) || COURSES[0].id;
+    curTask = null; ws.lesson = ws.answer = ''; pics = [];
+    renderRutas(); renderCourses(); $('#ws').innerHTML = '<p class="muted">Elige un trabajo de la lista para empezar.</p>';
+    location.hash = '#cursos'; return;
+  }
+  if (e.target.dataset?.rmpic != null) { pics.splice(+e.target.dataset.rmpic, 1); showThumbs(); $('#wMsg').textContent = ''; return; }
+  if (e.target.closest?.('#wDrop')) { $('#wDrop').focus(); return; }
+  if (e.target.id === 'toggleAll') { showAll = !showAll; renderCourses(); return; }
+  if (e.target.id === 'celeOk') { save('metas', {kind:'metas', seen: curMeta(), ts: Date.now()}); return; }
+  const gl = e.target.closest('[data-goto]');
+  if (gl) {
+    e.preventDefault(); const cid = gl.dataset.goto; const r = RUTAS.find(x => x.courses.includes(cid));
+    if (r) { curTrack = r.id; trackChosen = true; showAll = false; } else showAll = true;
+    curCourse = cid; curTask = null; location.hash = '#cursos';
+    renderRutas(); renderCourses(); $('#ws').innerHTML = '<p class="muted">Elige un trabajo de la lista para empezar.</p>'; return;
+  }
+  const cb = e.target.closest('[data-course]');
+  if (cb) {
+    curCourse = cb.dataset.course;
+    if (!showAll && !trackInfo(curTrack).courses.includes(curCourse)) showAll = true;
+    curTask = null; ws.lesson = ws.answer = ''; pics = []; renderCourses(); $('#ws').innerHTML = '<p class="muted">Elige un trabajo de la lista para empezar.</p>'; return;
+  }
+  const tb = e.target.closest('[data-task-open]');
+  if (tb) { curTask = tb.dataset.taskOpen; ws.lesson = ws.answer = ''; pics = []; renderCourses(); renderWs(); if (innerWidth < 860) $('#ws').scrollIntoView({behavior:'smooth'}); return; }
+  if (e.target.id === 'wPicB') { $('#wPic').click(); return; }
+  if (e.target.id === 'vPlay') { if (vid.playing) stopVideo(); else { if (vid.ended) showScene(0); playVideo(); } return; }
+  if (e.target.id === 'vPrev' || e.target.id === 'vNext') {
+    const was = vid.playing; stopVideo(); vid.ended = false;
+    showScene(Math.max(0, Math.min(vid.scenes.length - 1, vid.i + (e.target.id === 'vNext' ? 1 : -1))));
+    if (was) playVideo(); else setPlayBtn();
+    return;
+  }
+  if (e.target.id === 'wRef') { const t = ALLT[curTask]; if (t) makeRef(t); return; }
+  if (e.target.id === 'wMkVid') { const t = ALLT[curTask], l = ws.lesson || tdoc(curTask)?.lesson; if (t && l) makeVideo(t, l); return; }
+  if (e.target.id === 'wMic') {
+    if (!dict) return;
+    if (e.target.classList.contains('on')) { dict.stop().catch(() => {}); return; }
+    activeMic = 'curso';
+    dict.start().catch(() => {});
+    return;
+  }
+  const t = ALLT[curTask]; if (!t) return;
+  if (e.target.id === 'wLesson') {
+    if (!sample) { $('#wMsg').textContent = 'Inicia el Instructor con iniciar.bat para usar OpenCode.'; return; }
+    const out = $('#wLessonOut'), btn = e.target; out.hidden = false; out.innerHTML = '<p class="muted">Preparando la lección…</p>'; btn.disabled = true;
+    const refTxt = REFS[t.id] ? `\n\nEste trabajo ya tiene un RESULTADO ESPERADO hecho por un profesional, que el alumno ve en la misma pantalla. El ejercicio de la lección DEBE usar exactamente estos mismos datos, medidas y nombres; no inventes otros ni cambies ninguno:\n${REFS[t.id].resumen}\n${(REFS[t.id].checklist || []).map(([a, b]) => '- ' + a + ': ' + b).join('\n')}` : '';
+    const prompt = `${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${CONV}${refTxt}\n\nEres su instructor personal. Enséñale a hacer este trabajo paso a paso, como un buen profesor del SENA: primero qué va a aprender y por qué sirve en obra o en una entrevista; luego los pasos numerados con los comandos, menús o fórmulas exactas (en ${t.course.id === 'ingles' ? 'español, con ejemplos y frases útiles en inglés' : 'español'}); después los errores más comunes y cómo evitarlos. Si el trabajo necesita datos (ensayos, cargas, dimensiones), dale un ejercicio con datos concretos y realistas para resolver (si hay resultado esperado, con sus mismos datos), pero NO le des el resultado final. Si es AutoCAD, enfócalo en planos de ingeniería civil colombianos y da los comandos en inglés y en español. Si es Civil 3D, usa la versión 2027 Metric y da los nombres de comandos, pestañas y menús en inglés y en español (por ejemplo Toolspace > Prospector). Si es Excel o Project, da las fórmulas o menús exactos.${t.course.id === 'ingles' ? ' Como es inglés, explica la gramática en español con ejemplos de obra, da el vocabulario con traducción y una guía simple de pronunciación entre paréntesis (por ejemplo trowel (tráuel)), y adapta la dificultad a su nivel: ' + t.course.levels[t.level].n + '.' : ''} Máximo 450 palabras. Usa títulos cortos con ## y listas.`;
+    stopVideo(); $('#wVideo').innerHTML = '';
+    try { const r = await sample(prompt, {cache:false, onText: ({text}) => { out.innerHTML = md(text); }}); ws.lesson = r.text; out.innerHTML = md(r.text); await save('k_' + t.id, {...(tdoc(t.id) || {kind:'task', course: t.course.id, task: t.id, status: 'pendiente'}), lesson: r.text.slice(0, 6000), video: null, ts: tdoc(t.id)?.ts || Date.now()}); btn.disabled = false; makeVideo(t, r.text); return; }
+    catch(err) { out.innerHTML = '<p class="muted">No se pudo preparar la lección. Intenta de nuevo en un momento.</p>'; }
+    btn.disabled = false; return;
+  }
+  if (e.target.id === 'wAsk') {
+    const q = $('#wQ').value.trim(); if (!q) { $('#wQ').focus(); return; }
+    if (!sample) return;
+    const out = $('#wAnsOut'); out.hidden = false; const scr = $('#wScr')?.checked; out.innerHTML = '<p class="muted">' + (scr ? 'Mirando tu pantalla y pensando…' : 'Pensando…') + '</p>'; e.target.disabled = true;
+    const lesson = ws.lesson || tdoc(t.id)?.lesson || '';
+    try { const r = await sample(`${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${lesson ? 'Lección que ya le diste:\n' + lesson.slice(0, 4000) + '\n\n' : ''}Su duda: ${q}\n\n${CONV}\n\n${scr ? 'Va adjunta una captura de lo que tiene abierto ahora en su computador (por ejemplo AutoCAD). Primero mira la captura: di en una frase qué ves (comando activo, cuadro de diálogo, valores, escala de anotación, estilos, mensajes de la línea de comandos) y si hay un error, dónde está. Luego dale la corrección exacta para lo que tiene en pantalla, con los nombres de botones y comandos tal como aparecen en su programa. Si la captura no muestra lo que hace falta, dile qué abrir para que vuelva a preguntar.\n\n' : ''}Responde como su instructor, corto y práctico (máximo 250 palabras), con pasos si aplica.`, {cache:false, screen: scr, onText: ({text}) => { out.innerHTML = md(text); }}); ws.answer = r.text; out.innerHTML = md(r.text); $('#wQ').value = ''; }
+    catch(err) { out.innerHTML = '<p class="muted">No se pudo responder. Intenta de nuevo.</p>'; }
+    e.target.disabled = false; return;
+  }
+  if (e.target.id === 'wSend') {
+    const sub = $('#wSub').value.trim();
+    if (sub.length < 10 && !pics.length) { $('#wMsg').textContent = 'Describe lo que hiciste o adjunta una captura.'; return; }
+    if (!sample) { $('#wMsg').textContent = 'Inicia el Instructor con iniciar.bat para usar OpenCode.'; return; }
+    const btn = e.target; btn.disabled = true; $('#wMsg').textContent = 'El instructor está revisando…';
+    const prev = tdoc(t.id) || {};
+    const lesson = ws.lesson || prev.lesson || '';
+    const prompt = `${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${lesson ? 'Lección y datos del ejercicio que le diste:\n' + lesson.slice(0, 4000) + '\n\n' : ''}${prev.fb ? 'En la entrega anterior sacó ' + prev.score + '/10 y le pediste: ' + (prev.fb.mejorar || []).join('; ') + '\n\n' : ''}${refFor(t.id) ? 'Resultado de referencia que debe alcanzar (úsalo para comparar, sin exigir más que los criterios):\n' + refFor(t.id).checklist.map(x => '- ' + x[0] + ': ' + x[1]).join('\n') + '\n\n' : ''}Su entrega (texto): ${sub || '(sin texto)'}\n${pics.length ? 'Adjuntó ' + pics.length + ' captura(s).' : 'No adjuntó capturas.'}\n\nEres su instructor. Revisa la entrega SOLO contra las instrucciones y criterios de ESTE trabajo. Reglas: no inventes requisitos que no estén escritos en el trabajo (colores exactos, nombres de capa, valores o capturas que no se pidieron) ni mezcles otros trabajos; si algo no se ve en la captura, pídelo en lugar de suponer que está mal; no contradigas lo que el alumno muestra sin verificarlo; si no estás seguro de un valor, dilo como pregunta. ${CONV} Sé honesto: aprueba (7 o más) solo si cumple los criterios escritos; si cumple todos y está bien presentado, puede ser 9 o 10. Si el trabajo pedía una captura y no la hay, no pases de 6 y pídela. Si hay cálculos, verifica los números y di cuáles están mal. Español sencillo.\nDevuelve solo JSON: {"puntaje": entero 0-10, "bien": "1 o 2 frases", "mejorar": ["acción concreta", "..."], "siguiente": "qué hacer ahora, en una frase"}`;
+    try {
+      let j;
+      if (pics.length && canImg) {
+        let max = 1;
+        try { max = Math.max(1, (await sample.limits())?.images?.maxCount || 1); } catch (er) {}
+        const chunks = [];
+        for (let k = 0; k < pics.length; k += max) chunks.push(pics.slice(k, k + max));
+        const notes = [];
+        for (let c = 0; c < chunks.length - 1; c++) {
+          const a = c * max + 1, b = a + chunks[c].length - 1;
+          $('#wMsg').textContent = `Leyendo capturas ${a} a ${b} de ${pics.length}…`;
+          const r = await sample(`Estas son las capturas ${a} a ${b} de ${pics.length} que entregó un estudiante para este trabajo:\n${taskCtx(t)}\n\nDescribe con precisión lo que se ve en cada captura (numéralas): ventanas abiertas, valores, nombres, configuraciones y textos legibles, para que otro instructor pueda evaluarlas sin verlas. No evalúes, solo describe. Máximo 120 palabras por captura.`, {images: chunks[c], cache: false});
+          notes.push(r.text);
+        }
+        $('#wMsg').textContent = 'El instructor está revisando…';
+        const last = chunks[chunks.length - 1], la = (chunks.length - 1) * max + 1;
+        const extra = notes.length ? `\n\nDescripción de las capturas 1 a ${la - 1} (ya revisadas por ti):\n${notes.join('\n\n').slice(0, 12000)}\n\nAdjuntas van las capturas ${la} a ${pics.length}. Evalúa la entrega con TODAS las capturas.` : '';
+        j = await sample.json(prompt + extra, {cache: false, images: last});
+      } else {
+        j = await sample.json(prompt, {cache: false});
+      }
+      const score = Math.max(0, Math.min(10, Math.round(Number(j?.puntaje) || 0)));
+      const doc = {...prev, kind:'task', course: t.course.id, task: t.id, score, status: score >= 7 ? 'aprobado' : 'corregir', tries: (prev.tries || 0) + 1, sub: sub.slice(0, 3000), fb: {bien: String(j?.bien || ''), mejorar: (Array.isArray(j?.mejorar) ? j.mejorar : []).map(String).slice(0, 6), siguiente: String(j?.siguiente || '')}, ts: Date.now()};
+      if (lesson) doc.lesson = lesson.slice(0, 6000);
+      await save('k_' + t.id, doc);
+      pics = [];
+      $('#wMsg').textContent = score >= 7 ? '¡Aprobado! Sigue con el próximo trabajo.' : 'Revisa las correcciones y vuelve a entregar.';
+    } catch(err) { $('#wMsg').textContent = err?.code === 'rate_limited' ? 'Muchas revisiones seguidas. Espera un minuto.' : err?.code === 'image_rejected' ? 'Una captura no se pudo leer (formato o tamaño). Quítala y vuelve a intentar.' : err?.code === 'images_unavailable' ? 'Aquí el instructor no puede ver imágenes. Abre la página en claude.ai.' : 'No se pudo revisar. Intenta de nuevo.'; }
+    btn.disabled = false;
+  }
+});
+document.addEventListener('change', async e => {
+  if (e.target.dataset?.chk != null && curTask) { const d = tdoc(curTask) || {kind:'task', course: ALLT[curTask].course.id, task: curTask, status: 'pendiente', ts: Date.now()}; const chk = [...(d.chk || [])]; chk[+e.target.dataset.chk] = e.target.checked; save('k_' + curTask, {...d, chk}).then(renderGoal); renderGoal(); return; }
+  if (e.target.dataset?.cert) { const c = {...(docs.certs?.c || {}), [e.target.dataset.cert]: e.target.checked}; save('certs', {kind:'certs', c, ts: Date.now()}); return; }
+  if (e.target.id === 'cStart') { const c = COURSES.find(x => x.id === curCourse); const start = {...(docs.cursos?.start || {}), [c.id]: Number(e.target.value)}; save('cursos', {kind:'cursos', start, ts: Date.now()}); }
+  if (e.target.id === 'wPic') {
+    await addPics([...e.target.files]); e.target.value = '';
+  }
+});
+
+function englishLevel(){ const c = COURSES.find(x => x.id === 'ingles'); const next = c.levels.flatMap(l => l.tasks).find(t => tstat(t.id) !== 'aprobado' && ALLT[t.id].level >= startLvl(c)); return next ? c.levels[ALLT[next.id].level].n.split(' ')[0] : 'B2'; }
+// routing
+const TABS = ['inicio','vocacion','cursos','progreso','entrevista','tecnica','ingles','registro','plan'];
+function route(){
+  const h = location.hash.slice(1), cur = TABS.includes(h) ? h : 'inicio';
+  TABS.forEach(t => $('#s-' + t).classList.toggle('on', t === cur));
+  document.querySelectorAll('#nav a[href^="#"]').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('#nav .nav-group').forEach(g => {
+    const has = !!g.querySelector('a[aria-current="page"]');
+    const shouldOpen = has || (g.dataset.group === 'ruta' && (cur === 'inicio' || cur === 'vocacion' || cur === 'cursos'));
+    g.classList.toggle('open', shouldOpen);
+    const btn = g.querySelector('.nav-toggle');
+    if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+  });
+}
+document.addEventListener('click', e => {
+  const tog = e.target.closest('.nav-toggle');
+  if (tog) {
+    const g = tog.closest('.nav-group');
+    const willOpen = !g.classList.contains('open');
+    document.querySelectorAll('#nav .nav-group').forEach(x => {
+      x.classList.toggle('open', x === g ? willOpen : false);
+      const b = x.querySelector('.nav-toggle'); if (b) b.setAttribute('aria-expanded', x.classList.contains('open') ? 'true' : 'false');
+    });
+    return;
+  }
+  if (e.target.closest('#nav a[href^="#"]') && innerWidth <= 900) {
+    document.querySelectorAll('#nav .nav-group').forEach(g => { if (!g.querySelector('a[aria-current="page"]')) { g.classList.remove('open'); const b=g.querySelector('.nav-toggle'); if(b) b.setAttribute('aria-expanded','false'); } });
+  }
+});
+addEventListener('hashchange', route); route(); render(); fillTargets();
+
+// capabilities
+(async () => {
+  const c = window.claude;
+  if (!c?.use) { status('Inicia el Instructor con iniciar.bat para guardar tu progreso.'); return; }
+  c.use('sample').then(async s => { sample = s; try { canImg = !!(await s?.limits?.())?.images; } catch(e) {} const l = $('#wPicL'); if (l) l.hidden = !canImg; });
+  c.use('tts').then(t => { tts = t;
+    t?.onLine?.(({id}) => { if (vid.playing && id != null && vid.scenes[+id]) showScene(+id); });
+    t?.onState?.(({state, reason}) => { if (state === 'idle' && reason === 'viewer_stopped' && vid.playing) { vid.playing = false; setPlayBtn(); } }); Object.values(coaches).forEach(({r, st}) => { r('listen').hidden = !t || !st.q; }); });
+  c.use('dictation').then(d => {
+    dict = d; if (!d) return;
+    Object.values(coaches).forEach(({r}) => { r('mic').hidden = false; });
+    const wm = $('#wMic'); if (wm) wm.hidden = false;
+    d.onFinal(({text}) => { const ta = activeMic === 'curso' ? $('#wSub') : coaches[activeMic]?.r('a'); if (ta) ta.value = (ta.value ? ta.value.trimEnd() + ' ' : '') + text; });
+    d.onState(({state}) => {
+      Object.entries(coaches).forEach(([m, {r}]) => { const on = state === 'listening' && m === activeMic; r('mic').classList.toggle('on', on); r('mic').textContent = on ? 'Detener' : 'Dictar'; });
+      const b = $('#wMic'); if (b) { const on = state === 'listening' && activeMic === 'curso'; b.classList.toggle('on', on); b.textContent = on ? 'Detener' : 'Dictar'; }
+    });
+  });
+  db = await c.use('db'); user = await c.use('user');
+  if (!db || !user) { status('No se pudo abrir datos.json.'); return; }
+  uid = await user.id();
+  if (!uid) { status('No se pudo identificar tu cuenta para guardar.'); return; }
+  status('Cargando tu progreso…');
+  const timer = setTimeout(() => status('Está tardando en cargar. Revisa tu conexión.'), 10000);
+  db.collection('data/users/' + uid).onSnapshot(snap => {
+    clearTimeout(timer); status('');
+    const next = {}; snap.docs.forEach(d => { next[d.id] = d.data(); });
+    docs = next; loaded = true; render(); fillTargets();
+  }, () => { clearTimeout(timer); status('No se pudo cargar tu progreso.'); });
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ans-entrevista,#ans-tecnica,#ans-ingles,#logHours,#logNote,#appCompany,#appRole').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<div id="zoom" class="fit"><span class="zc">Toca para acercar · Esc para cerrar</span><img alt=""></div>
+<script>
+(function(){const z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.addEventListener('click',e=>{const im=e.target.closest('.refimgs img');if(im){zi.src=im.src;z.className='fit';z.style.display='block';return;}
+if(e.target.closest('#zoom')){if(z.classList.contains('fit')){const r=zi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.className='';requestAnimationFrame(()=>{z.scrollLeft=fx*zi.width-innerWidth/2;z.scrollTop=fy*zi.height-innerHeight/2;});}else z.style.display='none';}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')z.style.display='none';});})();
+</script>
+</body>
+</html>

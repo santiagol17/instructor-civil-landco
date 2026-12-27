@@ -1,0 +1,738 @@
+{
+ "acv1": {
+  "resumen": "Plantilla .dwt en metros, con 8 capas por disciplina, dos estilos de texto y dos estilos de cota (1:50 y 1:100). Al acotar dos ejes separados 4 m, la cota debe decir 4,00 con flechas oblicuas.",
+  "imagenes": [
+   {
+    "src": "refs/acv1-unidades.jpg",
+    "pie": "Unidades: Decimal, precisión 0.000, inserción en Meters"
+   },
+   {
+    "src": "refs/acv1-capas.jpg",
+    "pie": "Las 8 capas con su color, tipo de línea y grosor"
+   },
+   {
+    "src": "refs/acv1-texto50.jpg",
+    "pie": "Estilo de texto TEXTO-50 (igual TEXTO-100): Arial, altura 0"
+   },
+   {
+    "src": "refs/acv1-cota50-unidades.jpg",
+    "pie": "COTA-50, Primary Units: precisión 0.00, coma decimal, Trailing desmarcado"
+   },
+   {
+    "src": "refs/acv1-cota50-fit.jpg",
+    "pie": "COTA-50, Fit: escala general 0.050"
+   },
+   {
+    "src": "refs/acv1-cota100-fit.jpg",
+    "pie": "COTA-100, Fit: escala general 0.100"
+   },
+   {
+    "src": "refs/acv1-prueba.jpg",
+    "pie": "Prueba: dos ejes a 4 m acotados con COTA-50 → 4,00"
+   }
+  ],
+  "checklist": [
+   [
+    "Unidades",
+    "Decimal · precisión 0.000 · inserción en metros"
+   ],
+   [
+    "S-EJES",
+    "Rojo (1) · CENTER · 0.18 mm"
+   ],
+   [
+    "S-COLUMNAS",
+    "Cian (4) · Continuous · 0.50 mm"
+   ],
+   [
+    "S-VIGAS",
+    "Verde (3) · Continuous · 0.35 mm"
+   ],
+   [
+    "S-CIMENTACION",
+    "Azul (5) · HIDDEN · 0.35 mm"
+   ],
+   [
+    "S-REFUERZO",
+    "Magenta (6) · Continuous · 0.25 mm"
+   ],
+   [
+    "C-TOPOGRAFIA",
+    "Color 32 · Continuous · 0.18 mm"
+   ],
+   [
+    "G-COTAS",
+    "Amarillo (2) · Continuous · 0.18 mm"
+   ],
+   [
+    "G-TEXTOS",
+    "Blanco (7) · Continuous · 0.18 mm"
+   ],
+   [
+    "Escala de líneas",
+    "LTSCALE 0.02, para que CENTER y HIDDEN se vean con rayas"
+   ],
+   [
+    "TEXTO-50 y TEXTO-100",
+    "Fuente Arial · altura 0"
+   ],
+   [
+    "COTA-50",
+    "Texto 2.5 · flecha oblicua 2.5 · precisión 0.00 · coma · Trailing desmarcado · escala general 0.05 · TEXTO-50"
+   ],
+   [
+    "COTA-100",
+    "Igual que COTA-50, pero escala general 0.1 y TEXTO-100"
+   ],
+   [
+    "Prueba",
+    "Dos ejes a 4 m acotados con COTA-50 → la cota dice 4,00"
+   ],
+   [
+    "Guardado",
+    "Archivo .dwt (AutoCAD Drawing Template), sin la prueba dibujada"
+   ]
+  ]
+ },
+ "acv2": {
+  "resumen": "Planta de cimentación de una vivienda de 3 luces por 3 luces (ejes 1-4 y A-D, con burbujas en los cuatro lados), a escala 1:50 en hoja A3. Zapatas Z-1 de 1.20 m en el interior y Z-2 de 1.00 m en el perímetro dibujadas con contorno azul grueso y achurado, pedestales de 0.40 m rellenos en gris, vigas de cimentación VC-1 de 0.30×0.40 sobre los ejes, cotas parciales y totales, cuadro de elementos, notas y un corte típico de zapata a 1:20. Úsalo como meta: arranca por los ejes y ve añadiendo capa por capa.",
+  "imagenes": [
+   {
+    "src": "refs/acv2-hoja.jpg",
+    "pie": "Plano completo E-01 a 1:50: ejes, zapatas, vigas de cimentación, cuadros, notas y rótulo"
+   },
+   {
+    "src": "refs/acv2-detalle.jpg",
+    "pie": "Acercamiento: zapatas achuradas, pedestal relleno, VC-1 y cotas"
+   },
+   {
+    "src": "refs/acv2-corte.jpg",
+    "pie": "Corte típico de zapata a 1:20 con parrilla #4 c/0.15 y pedestal 4#5"
+   }
+  ],
+  "checklist": [
+   [
+    "Ejes",
+    "Ejes 1-4 (3.80 · 4.20 · 3.50) y D-A (3.20 · 3.50 · 4.00) en S-EJES, rojo, CENTER, de punta a punta, con burbujas de 0.6 m en ambos extremos"
+   ],
+   [
+    "Zapatas",
+    "Z-1 1.20×1.20 interiores y Z-2 1.00×1.00 perimetrales en S-CIMENTACION, contorno grueso y achurado ANSI31"
+   ],
+   [
+    "Pedestales",
+    "Pedestales 0.40×0.40 centrados en cada cruce de ejes, con sombreado"
+   ],
+   [
+    "Vigas de cimentación",
+    "VC-1 de 0.30 de ancho sobre todos los ejes, entre caras de pedestales"
+   ],
+   [
+    "Nomenclatura",
+    "Cada zapata y viga marcada (Z-1, Z-2, VC-1) en G-TEXTOS"
+   ],
+   [
+    "Cotas",
+    "Cadena de cotas parciales entre ejes y una cota total en cada dirección, COTA-50 → 11,50 y 10,70"
+   ],
+   [
+    "Cuadro",
+    "Cuadro de zapatas con marca, dimensiones, refuerzo y cantidad"
+   ],
+   [
+    "Notas",
+    "Notas generales: concreto, acero, recubrimiento, capacidad del suelo"
+   ],
+   [
+    "Corte típico",
+    "Corte de zapata a 1:20 con parrilla, pedestal, concreto de limpieza y nivel de desplante"
+   ],
+   [
+    "Rótulo",
+    "Marco A3 con rótulo: proyecto, plano, escala 1:50, número E-01, tu nombre"
+   ]
+  ]
+ },
+ "acv4": {
+  "resumen": "Planta estructural del entrepiso (N+2.60) sobre la misma grilla de la cimentación, a 1:50. Columnas C-1 de 0.30×0.30 rellenas, vigas principales V-101 a V-104 (0.30×0.40) en los ejes de letra, vigas V-201 a V-204 (0.25×0.35) en los ejes de número, viguetas de la placa aligerada cada 0.50 con flecha de sentido, vacío de escalera con aspa, cuadro de elementos, notas y corte típico de la losa a 1:20.",
+  "imagenes": [
+   {
+    "src": "refs/acv4-hoja.jpg",
+    "pie": "Plano completo E-02 a 1:50: columnas, vigas V-101…V-204, viguetas, vacío de escalera, cuadro y notas"
+   },
+   {
+    "src": "refs/acv4-detalle.jpg",
+    "pie": "Acercamiento: columnas C-1 rellenas, vigas a ejes, viguetas @0.50 y vacío con aspa"
+   },
+   {
+    "src": "refs/acv4-corte.jpg",
+    "pie": "Corte típico de losa aligerada a 1:20: torta 0.05, viguetas 0.10, casetón"
+   }
+  ],
+  "checklist": [
+   [
+    "Grilla",
+    "Misma grilla y cotas del plano de cimentación, con burbujas en los cuatro lados"
+   ],
+   [
+    "Columnas",
+    "C-1 0.30×0.30 en los 16 cruces, en S-COLUMNAS con relleno sólido"
+   ],
+   [
+    "Vigas principales",
+    "V-101…V-104 de 0.30 en los ejes A-D, en S-VIGAS, con su marca y sección"
+   ],
+   [
+    "Vigas secundarias",
+    "V-201…V-204 de 0.25 en los ejes 1-4, marca girada a lo largo de la viga"
+   ],
+   [
+    "Viguetas",
+    "Viguetas 0.10 cada 0.50 en una sola dirección, con flecha que indica el sentido de la losa"
+   ],
+   [
+    "Vacío",
+    "Vacío de escalera marcado con aspa y texto"
+   ],
+   [
+    "Espesor",
+    "Texto e=0.25 en cada paño de losa"
+   ],
+   [
+    "Cuadro",
+    "Cuadro de elementos: marca, b×h, refuerzo, cantidad"
+   ],
+   [
+    "Corte de losa",
+    "Corte típico 1:20: torta 0.05, viguetas 0.10×0.20, casetón, cotas"
+   ],
+   [
+    "Rótulo",
+    "Rótulo con E-02 y título PLANTA ESTRUCTURAL ENTREPISO N+2.60"
+   ]
+  ]
+ },
+ "acv5": {
+  "resumen": "Despiece de la viga V-101 (eje A, tres luces de 3.80, 4.20 y 3.50). Elevación a 1:50 con columnas, 2#5 corridos arriba y abajo con ganchos, bastones 1#5 de 2.80 m en los apoyos interiores, estribos E#3 a 0.10 en los 0.80 m junto a cada apoyo y a 0.20 en el centro, cortes A-A y B-B a 1:20, cartilla de despiece con pesos (≈139 kg) y notas NSR-10.",
+  "imagenes": [
+   {
+    "src": "refs/acv5-hoja.jpg",
+    "pie": "Plano completo E-03: elevación de V-101, cortes A-A y B-B, cartilla de despiece y notas"
+   },
+   {
+    "src": "refs/acv5-detalle.jpg",
+    "pie": "Acercamiento: corridos 2#5, bastón 1#5 L=2.80 en apoyo, estribos E#3 @0.10 junto a columnas y @0.20 al centro"
+   },
+   {
+    "src": "refs/acv5-secciones.jpg",
+    "pie": "Cortes A-A (3#5 sup.) y B-B (2#5 sup.) a 1:20, con estribo y gancho a 135°"
+   }
+  ],
+  "checklist": [
+   [
+    "Elevación",
+    "Viga de 0.40 de alto entre ejes 1-4 con las columnas cortadas y sombreadas"
+   ],
+   [
+    "Corridos",
+    "2#5 superiores y 2#5 inferiores de punta a punta con gancho de 90° en los extremos, en S-REFUERZO"
+   ],
+   [
+    "Bastones",
+    "1#5 L=2.80 sobre cada apoyo interior (1.40 a cada lado del eje)"
+   ],
+   [
+    "Estribos",
+    "E#3: zona de 2h = 0.80 a 0.10 junto a cada apoyo, centro a 0.20"
+   ],
+   [
+    "Leyendas",
+    "Cada barra rotulada con cantidad, diámetro y longitud"
+   ],
+   [
+    "Marcas de corte",
+    "Líneas A-A en el apoyo y B-B al centro de la luz"
+   ],
+   [
+    "Cortes 1:20",
+    "Sección 0.30×0.40, recubrimiento 0.04, estribo con gancho 135°, barras en su posición"
+   ],
+   [
+    "Cotas",
+    "Luces entre ejes, zona de estribos y altura de la viga"
+   ],
+   [
+    "Cartilla",
+    "Tabla con marca, cantidad, diámetro, longitud y peso; total en kg"
+   ],
+   [
+    "Notas",
+    "Recubrimiento, ganchos, traslapos de barras de 12 m, f'c y fy, NSR-10"
+   ]
+  ]
+ },
+ "acv3": {
+  "resumen": "La vivienda de un piso de tu lección, dibujada una sola vez en metros y mostrada en dos presentaciones: P-1-50 en A3 vertical a 1:50 y P-1-100 en A4 vertical a 1:100. Lote de 8,00 × 15,00 con retiro frontal de 3,00 y posterior de 1,00, área construida de 6,00 × 11,00 (66 m²) y muros exteriores de 0,15. Espacios: sala-comedor de 4,00 × 5,50, alcoba de 3,00 × 3,50 y baño de 1,50 × 2,50; acceso, cocina, pasillo y ropas ocupan el resto. Puerta principal de 0,90 y ventana de 1,20. Como textos y cotas son anotativos, en las dos hojas miden 2,5 mm impresos aunque la planta salga a la mitad en 1:100. Ojo: la sala de 5,50 × 4,00 no cabe a lo ancho en 5,70 libres, por eso va girada (4,00 de ancho por 5,50 de fondo).",
+  "imagenes": [
+   {
+    "src": "refs/acv3-hoja50.jpg",
+    "pie": "Presentación P-1-50: A3 vertical, ventana a 1:50"
+   },
+   {
+    "src": "refs/acv3-hoja100.jpg",
+    "pie": "Presentación P-1-100: A4 vertical, ventana a 1:100"
+   },
+   {
+    "src": "refs/acv3-comparacion.jpg",
+    "pie": "Mismo recorte de papel en las dos hojas: la planta cambia de tamaño y los textos y cotas no"
+   }
+  ],
+  "checklist": [
+   [
+    "Un solo dibujo",
+    "La planta está una sola vez en el modelo, en metros; no se copió ni se escaló"
+   ],
+   [
+    "Lote y retiros",
+    "Lote 8,00 × 15,00 · retiro frontal 3,00 · posterior 1,00 · laterales 1,00"
+   ],
+   [
+    "Muros",
+    "Muros exteriores de 0,15 y área construida de 6,00 × 11,00"
+   ],
+   [
+    "Espacios",
+    "Sala-comedor 4,00 × 5,50 · alcoba 3,00 × 3,50 · baño 1,50 × 2,50, con su nombre"
+   ],
+   [
+    "Puerta y ventana",
+    "Puerta principal de 0,90 con arco de giro y ventana de 1,20"
+   ],
+   [
+    "Escalas en metros",
+    "Con SCALELISTEDIT: «1:50 m» = 1 papel : 0.05 dibujo y «1:100 m» = 1 : 0.1 (las 1:50 y 1:100 de fábrica dan textos gigantes en metros)"
+   ],
+   [
+    "Estilo de texto",
+    "TXT-ANOT anotativo con altura de papel 2.5"
+   ],
+   [
+    "Estilo de cota",
+    "Anotativo (Fit), texto TXT-ANOT 2.5 y flecha 2.5"
+   ],
+   [
+    "Cotas",
+    "Cotas exteriores (lote, retiros, construido) e interiores de cada espacio"
+   ],
+   [
+    "Presentaciones",
+    "P-1-50 con ventana a «1:50 m» y P-1-100 con ventana a «1:100 m», ambas bloqueadas"
+   ],
+   [
+    "Mismo tamaño impreso",
+    "Textos y cotas miden 2,5 mm en el papel en las dos presentaciones"
+   ]
+  ]
+ },
+ "acv6": {
+  "resumen": "Plano E-04 en hoja A2: cuadro de las 16 columnas C-1 por piso, con la sección a 1:20 dibujada dentro de la tabla (piso 2: 4#5; piso 1: 6#5 con gancho suplementario; pedestal 0.40: 4#5), niveles, dimensiones y estribos con su zona confinada. Debajo, el detalle de la zapata Z-1 a 1:20 en planta (parrilla de 8 #4 c/0.15 en cada dirección y pedestal) y su corte A-A, más cuadro de zapatas y notas NSR-10.",
+  "imagenes": [
+   {
+    "src": "refs/acv6-hoja.jpg",
+    "pie": "Plano completo E-04: cuadro de columnas, planta y corte de zapata, cuadro de zapatas y notas"
+   },
+   {
+    "src": "refs/acv6-cuadro.jpg",
+    "pie": "Cuadro de columnas: cada piso con su sección 1:20, refuerzo y estribos"
+   },
+   {
+    "src": "refs/acv6-zapata.jpg",
+    "pie": "Zapata Z-1: planta con parrilla y línea de corte A-A, y el corte A-A a 1:20"
+   }
+  ],
+  "checklist": [
+   [
+    "Tabla",
+    "Cuadro con columnas PISO, NIVELES, SECCIÓN, b×h, REFUERZO y ESTRIBOS, una fila por piso más el pedestal"
+   ],
+   [
+    "Secciones 1:20",
+    "Sección dibujada en cada fila: concreto, estribo con gancho de 135°, barras en su posición y cota del lado"
+   ],
+   [
+    "Refuerzo por piso",
+    "Piso 2: 4#5 · Piso 1: 6#5 con gancho suplementario · Pedestal 0.40: 4#5"
+   ],
+   [
+    "Estribos",
+    "E#3 a 0.10 en la zona confinada de 0.50 en cada extremo y a 0.15 en el centro; pedestal a 0.10"
+   ],
+   [
+    "Planta de zapata",
+    "Zapata 1.20×1.20 con parrilla #4 c/0.15 en las dos direcciones (8 barras cada una), pedestal y concreto de limpieza"
+   ],
+   [
+    "Leyendas de parrilla",
+    "Cada dirección rotulada con cantidad, diámetro, separación y longitud"
+   ],
+   [
+    "Corte A-A",
+    "Línea de corte en la planta y corte con zapata, pedestal, parrilla, limpieza y niveles"
+   ],
+   [
+    "Cotas",
+    "Zapata, pedestal, separación de barras y altura, con COTA a 1:20 (factor de medida 0.4 en la hoja 1:50)"
+   ],
+   [
+    "Notas NSR-10",
+    "Concreto, acero, recubrimientos, gancho sísmico, zona confinada y traslapos"
+   ],
+   [
+    "Rótulo",
+    "Rótulo con E-04 y título CUADRO DE COLUMNAS Y DETALLE DE ZAPATA"
+   ]
+  ]
+ },
+ "acv7": {
+  "resumen": "Plano topográfico T-01 del lote 004-11 a escala 1:250 en hoja A2, dibujado en coordenadas reales MAGNA-SIRGAS origen Bogotá. Cartera: P1 E 1.001.250,00 N 1.012.400,00 · P2 E 1.001.282,40 N 1.012.403,10 · P3 E 1.001.291,80 N 1.012.372,50 · P4 E 1.001.266,20 N 1.012.355,30 · P5 E 1.001.244,60 N 1.012.368,90. Resultado: área 1.594,37 m² y perímetro 152,49 m. Lleva cuadrícula cada 10 m con coordenadas en los bordes, linderos con distancia y colindante, cuadro de coordenadas con azimuts, norte, escala gráfica y notas.",
+  "imagenes": [
+   {
+    "src": "refs/acv7-hoja.jpg",
+    "pie": "Plano completo T-01: cuadrícula, lote, cuadro de coordenadas, norte y rótulo"
+   },
+   {
+    "src": "refs/acv7-lote.jpg",
+    "pie": "Acercamiento al lote: vértices, distancias, linderos, área y perímetro"
+   },
+   {
+    "src": "refs/acv7-cuadro.jpg",
+    "pie": "Cuadro de coordenadas con distancias y azimuts, área total y notas"
+   }
+  ],
+  "checklist": [
+   [
+    "Coordenadas reales",
+    "Los 5 vértices dibujados con sus coordenadas E y N exactas (no en 0,0)"
+   ],
+   [
+    "Cuadrícula",
+    "Cuadrícula cada 10 m con rótulos E y N en los cuatro bordes"
+   ],
+   [
+    "Linderos",
+    "Polígono cerrado en C-LINDEROS con la distancia de cada lado y el nombre del colindante"
+   ],
+   [
+    "Vértices",
+    "Cada vértice marcado y nombrado P1 a P5"
+   ],
+   [
+    "Área",
+    "Área 1.594,37 m² y perímetro 152,49 m, calculados con AREA o LIST"
+   ],
+   [
+    "Cuadro de coordenadas",
+    "Tabla con punto, este, norte, lado, distancia y azimut"
+   ],
+   [
+    "Azimuts",
+    "P1-P2 084°32'05\", P2-P3 162°55'25\", P3-P4 236°06'14\", P4-P5 302°11'45\", P5-P1 009°51'01\""
+   ],
+   [
+    "Norte",
+    "Flecha de norte y sistema de coordenadas indicado"
+   ],
+   [
+    "Escala gráfica",
+    "Escala gráfica 0-20 m y escala 1:250 en título y rótulo"
+   ],
+   [
+    "Rótulo",
+    "Hoja A2 con rótulo, número T-01 y notas"
+   ]
+  ]
+ },
+ "acv8": {
+  "resumen": "Plano G-01 de exploración geotécnica en hoja A2. A la izquierda, la localización de sondeos a 1:100: lote, ejes de la vivienda, S-1 (10 m), S-2 (8 m), S-3 (6 m) y el apique A-1, con su cuadro de coordenadas. A la derecha, el perfil estratigráfico de S-1 a 1:50: escala de profundidad, columna con sombreado por tipo de suelo (OL, CL, CH, SM, SW), descripción, USCS, muestras SPT y Shelby, gráfica de N SPT y nivel freático a 1,80 m. Incluye convenciones y notas.",
+  "imagenes": [
+   {
+    "src": "refs/acv8-hoja.jpg",
+    "pie": "Plano completo G-01: localización, perfil, convenciones y rótulo"
+   },
+   {
+    "src": "refs/acv8-localizacion.jpg",
+    "pie": "Localización de sondeos 1:100 con ejes de la vivienda, símbolos y cuadro"
+   },
+   {
+    "src": "refs/acv8-perfil.jpg",
+    "pie": "Perfil estratigráfico S-1 a 1:50: estratos, muestras, N SPT y nivel freático"
+   }
+  ],
+  "checklist": [
+   [
+    "Localización",
+    "Lote y ejes de la vivienda con los sondeos S-1, S-2, S-3 y el apique A-1 bien ubicados"
+   ],
+   [
+    "Símbolos",
+    "Símbolo de sondeo con SPT y de apique distintos, con nombre y profundidad"
+   ],
+   [
+    "Cuadro de sondeos",
+    "Tabla con coordenadas, profundidad, nivel freático y método"
+   ],
+   [
+    "Escala vertical",
+    "Perfil a 1:50 con escala de profundidad cada 1 m y subdivisiones cada 0,20 m"
+   ],
+   [
+    "Estratos",
+    "Cinco estratos con límites en 0,30 · 2,20 · 5,50 · 8,00 · 10,00 m"
+   ],
+   [
+    "Sombreados",
+    "Un sombreado distinto por tipo de suelo, igual al de las convenciones"
+   ],
+   [
+    "Descripción y USCS",
+    "Descripción de cada estrato y su símbolo USCS"
+   ],
+   [
+    "N SPT",
+    "Muestras marcadas y gráfica de N contra profundidad: 9, 6, 4, 18, 24, 41"
+   ],
+   [
+    "Nivel freático",
+    "Triángulo y línea a 1,80 m con la nota de medición"
+   ],
+   [
+    "Convenciones y notas",
+    "Cuadro de convenciones, notas de normas y rótulo G-01"
+   ]
+  ]
+ },
+ "acv9": {
+  "resumen": "Plano V-01 en hoja A2 con tres dibujos. Sección transversal de vía urbana a 1:50: andenes de 2,50, sardineles de 0,15, calzada de 7,00 en dos carriles, bombeo del 2 % y paramentos. Detalle a 1:10 de la estructura: carpeta MDC-19 de 0,10, base de 0,20, subbase de 0,30, sardinel A-10 y andén en concreto sobre recebo. Sección de zanja a 1:20 para tubería PVC de 200 mm: zanja de 0,70 × 1,60 m con cama de arena, atraque, relleno seleccionado y reposición del pavimento. Cada material lleva sombreado y leyenda.",
+  "imagenes": [
+   {
+    "src": "refs/acv9-hoja.jpg",
+    "pie": "Plano completo V-01: sección de vía, detalle de pavimento, zanja y notas"
+   },
+   {
+    "src": "refs/acv9-via.jpg",
+    "pie": "Sección transversal típica 1:50 con cotas, bombeo y paramentos"
+   },
+   {
+    "src": "refs/acv9-detalle.jpg",
+    "pie": "Detalle 1:10 de pavimento, sardinel y andén con espesores y leyendas"
+   },
+   {
+    "src": "refs/acv9-zanja.jpg",
+    "pie": "Sección típica de zanja 1:20 con capas de relleno y cotas"
+   }
+  ],
+  "checklist": [
+   [
+    "Anchos",
+    "Cadena 2,50 · 0,15 · 3,50 · 3,50 · 0,15 · 2,50 y total 12,30"
+   ],
+   [
+    "Eje y bombeo",
+    "Eje de vía con CENTER, bombeo 2 % hacia los sardineles y 1 % en andenes"
+   ],
+   [
+    "Estructura",
+    "Carpeta 0,10, base 0,20 y subbase 0,30 siguiendo la pendiente de la calzada"
+   ],
+   [
+    "Sardinel y andén",
+    "Sardinel 0,15 × 0,45, placa de andén 0,10 y recebo 0,15"
+   ],
+   [
+    "Detalle ampliado",
+    "Detalle a 1:10 con espesores acotados (factor de medida 0,2 en la hoja 1:50)"
+   ],
+   [
+    "Zanja",
+    "Zanja 0,70 de ancho y 1,60 de profundidad con la tubería de 200 mm en su sitio"
+   ],
+   [
+    "Capas de zanja",
+    "Cama 0,10, atraque hasta 0,30 sobre la clave, relleno seleccionado y reposición de base y carpeta"
+   ],
+   [
+    "Sombreados",
+    "Un sombreado distinto por material, el mismo material con el mismo sombreado"
+   ],
+   [
+    "Leyendas",
+    "Cada material con leyenda y líder, sin líderes cruzados"
+   ],
+   [
+    "Notas y rótulo",
+    "Notas de especificaciones y compactación; rótulo V-01"
+   ]
+  ]
+ },
+ "acv10": {
+  "resumen": "Rótulo como bloque ROTULO-A2 con 10 atributos ATTDEF (PROYECTO, CONTENIDO, DISENO, REVISO, FECHA, ESCALA, REV, ARCHIVO, PLANO, HOJA), insertado en la presentación y editable con doble clic. Tabla de estilos de impresión CIVIL-SLS.ctb: todo sale en negro y cada color de capa tiene su grosor (columnas y linderos 0,50; vigas y cimentación 0,35; refuerzo y textos 0,25; ejes y cotas 0,18; sombreados 0,09 tramados). Resultado: el plano E-01 exportado a PDF A2 en blanco y negro, con los grosores bien diferenciados (el PDF está en tu carpeta de referencias).",
+  "imagenes": [
+   {
+    "src": "refs/acv10-rotulo.jpg",
+    "pie": "El bloque del rótulo: definición con etiquetas ATTDEF (izquierda) e insertado con sus valores (derecha)"
+   },
+   {
+    "src": "refs/acv10-tablas.jpg",
+    "pie": "Lista de atributos con su solicitud y valor, y la tabla CTB con color, capa, salida y grosor"
+   },
+   {
+    "src": "refs/acv10-pdf.jpg",
+    "pie": "Así debe verse el PDF: E-01 en A2, blanco y negro, con grosores de línea"
+   }
+  ],
+  "checklist": [
+   [
+    "Bloque de rótulo",
+    "Rótulo hecho como bloque (BLOCK) con líneas, textos fijos y atributos"
+   ],
+   [
+    "Atributos",
+    "ATTDEF para proyecto, contenido, diseñó, revisó, fecha, escala, revisión, archivo, plano y hoja"
+   ],
+   [
+    "Editable",
+    "Al insertar pide los valores y se cambian con doble clic (EATTEDIT)"
+   ],
+   [
+    "Presentación",
+    "Layout A2 con la ventana a escala 1:50 bloqueada y el rótulo en el espacio papel"
+   ],
+   [
+    "Tabla CTB",
+    "Archivo .ctb propio: todos los colores salen en negro con su grosor"
+   ],
+   [
+    "Grosores",
+    "Columnas 0,50 · vigas y cimentación 0,35 · refuerzo y textos 0,25 · ejes y cotas 0,18 · sombreado 0,09"
+   ],
+   [
+    "Configuración de impresión",
+    "DWG To PDF, papel ISO A2 594×420, escala 1:1 en la presentación, con la CTB activa"
+   ],
+   [
+    "PDF",
+    "PDF exportado que se ve en blanco y negro y con las líneas de distinto grosor"
+   ],
+   [
+    "Escala correcta",
+    "En el PDF, 1 m del dibujo mide 20 mm (1:50)"
+   ]
+  ]
+ },
+ "acv11": {
+  "resumen": "Cantidades de obra de la estructura de la vivienda sacadas de los planos. Primero, la extracción de datos del E-01 (DATAEXTRACTION): 4 zapatas Z-1 de 1,20, 12 Z-2 de 1,00, 16 pedestales y 158,40 m de líneas de vigas, o sea 79,20 m de eje de VC-1. Luego, en Excel, cada ítem se calcula con la fórmula N° × largo × ancho × alto. Totales: excavación 70,88 m³, concreto 43,20 m³, losa 223,70 m² y acero (parcial) 806,09 kg. El archivo de Excel con las fórmulas está en tu carpeta de referencias.",
+  "imagenes": [
+   {
+    "src": "refs/acv11-extraccion.jpg",
+    "pie": "Hoja Extraccion: lo que devuelve DATAEXTRACTION del plano E-01"
+   },
+   {
+    "src": "refs/acv11-excel.jpg",
+    "pie": "Hoja Cantidades: ítems por capítulo, dimensiones del plano, fórmula de cantidad y resumen"
+   }
+  ],
+  "checklist": [
+   [
+    "Medir en el plano",
+    "Áreas y longitudes sacadas con AREA, LIST o MEASUREGEOM, no a mano"
+   ],
+   [
+    "Extracción",
+    "DATAEXTRACTION de E-01 con capa, objeto, cantidad, área y longitud"
+   ],
+   [
+    "Conteos",
+    "4 Z-1, 12 Z-2, 16 pedestales y 79,20 m de VC-1"
+   ],
+   [
+    "Excel con fórmulas",
+    "Cantidad = N° × largo × ancho × alto con fórmula, no escrita a mano"
+   ],
+   [
+    "Capítulos",
+    "Preliminares, cimentación, estructura y acero, con ítems numerados"
+   ],
+   [
+    "Unidades",
+    "m², m³ y kg correctos en cada ítem"
+   ],
+   [
+    "Descuentos",
+    "Vacío de escalera y losa maciza descontados de la losa aligerada"
+   ],
+   [
+    "Acero",
+    "Pesos desde la cartilla de despiece y kg/m de cada barra (#3 0,560 · #4 0,994 · #5 1,552)"
+   ],
+   [
+    "Resumen",
+    "Totales por tipo con SUMIFS: excavación, concreto, losa y acero"
+   ],
+   [
+    "Trazabilidad",
+    "Cada ítem dice de qué plano sale"
+   ]
+  ]
+ },
+ "acv12": {
+  "resumen": "Juego completo de planos estructurales de la vivienda de dos pisos, en hojas A2 con el mismo rótulo, numeración y grilla: E-01 planta de cimentación, E-02 planta estructural de entrepiso N+2,60, E-03 despiece de vigas, E-04 cuadro de columnas y detalle de zapata, y E-05 planta estructural de cubierta N+5,20 (vigas V-301 a V-404, losa maciza para el tanque, bajantes y pendientes). Se entrega en un solo PDF de 5 páginas en blanco y negro, que está en tu carpeta de referencias.",
+  "imagenes": [
+   {
+    "src": "refs/acv12-juego.jpg",
+    "pie": "Las 5 hojas del juego tal como salen en el PDF"
+   },
+   {
+    "src": "refs/acv12-e05.jpg",
+    "pie": "Plano nuevo E-05: planta estructural de cubierta"
+   }
+  ],
+  "checklist": [
+   [
+    "Juego completo",
+    "Cinco planos: cimentación, entrepiso, despiece, columnas y zapata, cubierta"
+   ],
+   [
+    "Coherencia",
+    "La misma grilla, ejes, nombres de elementos y medidas en todos los planos"
+   ],
+   [
+    "Cubierta",
+    "E-05 con vigas V-301 a V-404, losa aligerada, losa maciza para el tanque, bajantes y pendiente"
+   ],
+   [
+    "Referencias cruzadas",
+    "Los planos se refieren entre sí (ver despiece E-03, ver corte en E-01)"
+   ],
+   [
+    "Rótulo uniforme",
+    "Mismo rótulo con atributos en las 5 hojas, numeradas E-01 a E-05"
+   ],
+   [
+    "Escalas",
+    "Plantas a 1:50 y detalles a 1:20, cada uno con su título y escala"
+   ],
+   [
+    "Impresión",
+    "CTB y grosores iguales en todo el juego"
+   ],
+   [
+    "PDF único",
+    "Un solo PDF de 5 páginas en A2, en orden"
+   ],
+   [
+    "Listo para entrevista",
+    "Sin errores de texto, cotas completas, presentación limpia"
+   ]
+  ]
+ }
+}
