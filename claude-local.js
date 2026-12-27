@@ -11,21 +11,48 @@
     r.onerror = no; r.readAsDataURL(b);
   });
 
-  // En internet (landco.com.co) no hay servidor con OpenCode: la IA solo funciona en el computador (iniciar.bat)
+  // En internet (landco.com.co) la IA y la captura las da el Ayudante, un programa pequeño que corre en tu computador (puerto 4311).
+  // En la versión local (iniciar.bat, localhost:4310) las da server.js como siempre.
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const AYU = 'http://localhost:4311';
   window.INSTRUCTOR_WEB = !LOCAL;
-  if (!LOCAL) document.documentElement.classList.add('web');   // oculta "mirar mi pantalla", que solo sirve en el computador
-  const offline = () => Object.assign(new Error('Esta parte usa la IA del instructor y solo funciona en la versión de tu computador: abre iniciar.bat y entra a http://localhost:4310.'), {code: 'offline'});
+  if (!LOCAL) document.documentElement.classList.add('web');   // sin Ayudante se oculta "mirar mi pantalla"
+  let ayuP = null;
+  const probe = () => ayuP || (ayuP = fetch(AYU + '/api/health', {cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(2000) : undefined})
+    .then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(h => { window.INSTRUCTOR_AYUDANTE = h; if (h) try { localStorage.setItem('instructor-ayudante', '1'); } catch (e) {} document.documentElement.classList.toggle('web', !(h && h.captura)); if (!h || !h.listo) ayuP = null; try { window.dispatchEvent(new Event('ayudante')); } catch (e) {} return h; }));
+  // solo se busca al cargar si ya se usó antes (así nadie ve el aviso de red local sin necesitarlo)
+  window.INSTRUCTOR_AYUDANTE_LISTO = LOCAL ? Promise.resolve({local: true, listo: true}) : (localStorage.getItem('instructor-ayudante') ? probe() : Promise.resolve(null));
+  const offline = (h) => Object.assign(new Error(h ? 'Falta un paso en el Ayudante: abre http://localhost:4311 en este computador, pega tu clave de Gemini y guarda.' : 'Esta parte usa la IA del instructor: instala y abre el Ayudante en tu computador (te mostramos cómo).'), {code: 'offline'});
+
+  function showInstall(h){
+    let d = document.getElementById('ayuDlg');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'ayuDlg'; d.className = 'perfil-dlg';
+      document.body.appendChild(d);
+      d.addEventListener('click', e => { if (e.target.closest('[data-ayu-close]')) d.close(); if (e.target.closest('[data-ayu-retry]')) { ayuP = null; probe().then(x => { if (x && x.listo) { d.close(); window.dispatchEvent(new Event('ayudante')); } else showInstall(x); }); } });
+    }
+    d.innerHTML = h
+      ? '<h3 style="margin:0 0 8px">Casi listo: falta tu clave</h3><p>El Ayudante ya está abierto, pero le falta la clave de Gemini.</p><ol><li>Abre <a href="' + AYU + '" target="_blank" rel="noopener">localhost:4311</a> en este computador.</li><li>Sigue los pasos para sacar tu clave gratis y pégala.</li><li>Guarda y vuelve aquí.</li></ol><div class="bar" style="margin-top:14px"><button class="main" type="button" data-ayu-retry>Ya lo hice</button><button type="button" data-ayu-close>Cerrar</button></div>'
+      : '<h3 style="margin:0 0 8px">Activa tu instructor con IA</h3><p>Las lecciones, las dudas, las revisiones y "mirar mi pantalla" las hace el <b>Ayudante</b>, un programa pequeño para Windows que corre en tu computador.</p><ol><li><a href="https://github.com/santiagol17/instructor-civil-landco/releases/latest/download/InstructorAyudante.exe">Descarga el Ayudante</a> (Windows, 58 MB).</li><li>Ábrelo. Si Windows muestra "Windows protegió tu PC", pulsa <b>Más información → Ejecutar de todas formas</b> (el programa no tiene firma comercial).</li><li>Se abre una página para pegar tu clave gratis de Gemini. Guárdala.</li><li>Deja abierta la ventana negra del Ayudante y pulsa <b>Ya lo abrí</b>. Si el navegador pregunta si landco.com.co puede acceder a dispositivos de tu red local, pulsa <b>Permitir</b>: así habla con el Ayudante.</li></ol><p class="muted" style="font-size:13px">El Ayudante solo atiende a landco.com.co y a tu computador. Las capturas no se guardan.</p><div class="bar" style="margin-top:14px"><button class="main" type="button" data-ayu-retry>Ya lo abrí</button><button type="button" data-ayu-close>Ahora no</button></div>';
+    if (!d.open) d.showModal();
+  }
+  window.INSTRUCTOR_AYUDANTE_GUIA = () => probe().then(h => { if (!h || !h.listo) showInstall(h); });
 
   async function ask(prompt, opts = {}, json = false) {
-    if (!LOCAL) throw offline();
+    let base = '';
+    if (!LOCAL) {
+      const h = await probe();
+      if (!h || !h.listo) { showInstall(h); throw offline(h); }
+      base = AYU;
+    }
     const images = await Promise.all((opts.images || []).map(blobToB64));
-    const res = await fetch('/api/ask', {
+    const res = await fetch(base + '/api/ask', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({prompt, json, images, screen: !!opts.screen})
-    });
+    }).catch(() => { ayuP = null; throw offline(); });
     const j = await res.json().catch(() => ({}));
-    if (!res.ok) { const e = new Error(j.error || 'Error de OpenCode'); e.code = j.code || 'error'; throw e; }
+    if (!res.ok) { const e = new Error(j.error || 'Error del instructor'); e.code = j.code === 'config' ? 'offline' : (j.code || 'error'); if (j.code === 'config') showInstall({}); throw e; }
     if (!j.text) throw offline();
     return j.text;
   }
@@ -100,7 +127,7 @@
         return lines.reduce((p, l) => p.then(() => new Promise((ok, no) => {
           if (stopped) return no(new Error('stopped'));
           const u = new SpeechSynthesisUtterance(l.text || '');
-          const lang = l.language || o.language || 'es'; u.lang = lang === 'en' ? 'en-US' : 'es-CO';
+          const lang = l.language || o.language || 'es'; u.lang = lang === 'en' ? 'en-US' : lang === 'de' ? 'de-DE' : 'es-CO';
           const v = voiceFor(lang); if (v) u.voice = v;
           u.onstart = () => { lineCb && lineCb({id: l.id}); stateCb && stateCb({state: 'speaking'}); };
           u.onend = ok; u.onerror = () => ok();
@@ -118,7 +145,7 @@
     let rec = null, fin = null, st = null;
     return {
       async start() {
-        rec = new SR(); rec.lang = 'es-CO'; rec.continuous = true; rec.interimResults = false;
+        rec = new SR(); rec.lang = window.INSTRUCTOR_CARRERA === 'idiomas' ? 'de-DE' : 'es-CO'; rec.continuous = true; rec.interimResults = false;
         rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) fin && fin({text: e.results[i][0].transcript}); };
         rec.onstart = () => st && st({state: 'listening'});
         rec.onend = () => st && st({state: 'idle'});

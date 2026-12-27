@@ -75,6 +75,10 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline;tex
 .rail-stat{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
 .rail-stat b{display:block;font-family:var(--font-d);font-size:34px;font-weight:400;line-height:1;color:var(--ink)}
 .rail-stat span{display:block;font:400 10px/1.5 var(--font-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.perfil-dlg{border:1px solid var(--line);background:var(--surface);color:inherit;padding:22px;max-width:420px;width:calc(100% - 32px)}
+.perfil-dlg::backdrop{background:rgba(0,0,0,.45)}
+.perfil-dlg select,.perfil-dlg input{width:100%}
+.linkish{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;text-align:left}
 .rail-note{font:400 10px/1.55 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;padding:8px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);font:500 10px var(--font-m);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 #status{font:500 13px var(--font-u);letter-spacing:0;text-transform:none;color:var(--acc);text-align:right}
@@ -406,20 +410,20 @@ section.on{animation:fadein .28s ease}
         </button>
         <div class="nav-sub" id="nav-practica">
           <a href="#entrevista"><i>A</i><span>Entrevista</span></a>
-          <a href="#tecnica"><i>B</i><span>Técnica</span></a>
-          <a href="#ingles"><i>C</i><span>Inglés</span></a>
+          <a href="#tecnica"><i>B</i><span id="navTec">Técnica</span></a>
+          <a href="#ingles"><i>C</i><span id="navIng">Inglés</span></a>
         </div>
       </div>
     </nav>
     <div class="rail-foot">
       <div class="rail-stat"><b id="railPct">—</b><span id="railMeta">Tu avance</span></div>
-      <div class="rail-note">Ruta personal<br>Ingeniería civil</div>
+      <div class="rail-note" id="railNote">Ruta personal<br>Ingeniería civil</div>
     </div>
   </aside>
 
   <div class="main">
     <div class="topbar">
-      <span>Cuaderno de obra / Ingeniería civil</span>
+      <span id="topbarTxt">Cuaderno de obra / Ingeniería civil</span>
       <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
         <span id="status" role="status" aria-live="polite"></span>
         <button class="user-btn" id="userBtn" type="button" title="Cambiar perfil">Perfil: <b id="userName">Santiago</b></button>
@@ -431,12 +435,12 @@ section.on{animation:fadein .28s ease}
 
     <section id="s-inicio" class="on">
       <div class="cover">
-        <img src="img/portada.jpg" alt="Ingenieros revisando planos en una obra" fetchpriority="high">
-        <div class="cover-note">Cuaderno de obra · Ingeniería civil</div>
+        <img id="coverImg" src="img/portada.jpg" alt="Ingenieros revisando planos en una obra" fetchpriority="high">
+        <div class="cover-note" id="coverNote">Cuaderno de obra · Ingeniería civil</div>
         <div class="cover-in">
-          <div class="eyebrow">Tu instructor de carrera · Bogotá</div>
-          <h1>De estudiante a ingeniero de obra</h1>
-          <p>Elige una línea de la ingeniería civil, descubre por dónde conviene empezar y avanza con cursos prácticos, lecciones paso a paso y trabajos que se parecen a lo que se hace de verdad en obra.</p>
+          <div class="eyebrow" id="heroEyebrow">Tu instructor de carrera · Bogotá</div>
+          <h1 id="heroH1">De estudiante a ingeniero de obra</h1>
+          <p id="heroLead">Elige una línea de la ingeniería civil, descubre por dónde conviene empezar y avanza con cursos prácticos, lecciones paso a paso y trabajos que se parecen a lo que se hace de verdad en obra.</p>
           <div class="bar">
             <button class="main" type="button" data-nav="#vocacion">Descubrir mi vocación</button>
             <button type="button" data-nav="#cursos">Ver los cursos</button>
@@ -444,7 +448,7 @@ section.on{animation:fadein .28s ease}
         </div>
       </div>
       <div class="cover-strip">
-        <div class="wrap">
+        <div class="wrap" id="coverStrip">
           <div><b>10 rutas</b><span>Construcción, estructuras, pavimentos, hidráulica y más</span></div>
           <div><b>7 cursos nuevos</b><span>Con la misma estructura de trabajos y niveles</span></div>
           <div><b>Tu progreso intacto</b><span>Metas, entregas y racha guardados</span></div>
@@ -511,8 +515,8 @@ section.on{animation:fadein .28s ease}
       <div class="course-cover" id="portadaRuta">
         <img src="img/cursos.jpg" alt="Escritorio con planos, maqueta y cuaderno de trabajo">
         <div class="course-cover-in">
-          <div class="eyebrow">Catálogo de rutas · Ingeniería civil</div>
-          <h2>Aprende a hacer lo que hace un ingeniero</h2>
+          <div class="eyebrow" id="catEyebrow">Catálogo de rutas · Ingeniería civil</div>
+          <h2 id="catH2">Aprende a hacer lo que hace un ingeniero</h2>
           <p>Diez líneas de trabajo, cada una con cursos por niveles, trabajos prácticos, lecciones y revisión de entregas. Elige una ruta y verás solo sus cursos; tu progreso anterior sigue guardado.</p>
         </div>
       </div>
@@ -567,18 +571,18 @@ section.on{animation:fadein .28s ease}
       </div>
     </template>
     <section id="s-entrevista" class="wrap">
-      <div class="sec-bar"><span class="eyebrow">05 — Entrevista</span><span class="sec-note">Simulacro telefónico</span></div>
+      <div class="sec-bar"><span class="eyebrow">05 — Entrevista</span><span class="sec-note" id="entNote">Simulacro telefónico</span></div>
       <p class="muted" style="margin:0 0 16px;max-width:68ch">Escucha la pregunta, responde en voz alta o por escrito y recibe un puntaje de 0 a 10.</p>
       <div data-coach="entrevista"></div>
     </section>
     <section id="s-tecnica" class="wrap">
-      <div class="sec-bar"><span class="eyebrow">06 — Técnica</span><span class="sec-note">Construcción y geotecnia</span></div>
-      <p class="muted" style="margin:0 0 16px;max-width:68ch">Preguntas técnicas de construcción y geotecnia como las que hacen los ingenieros en una entrevista.</p>
+      <div class="sec-bar"><span class="eyebrow" id="tecEyebrow">06 — Técnica</span><span class="sec-note" id="tecNote">Construcción y geotecnia</span></div>
+      <p class="muted" id="tecP" style="margin:0 0 16px;max-width:68ch">Preguntas técnicas de construcción y geotecnia como las que hacen los ingenieros en una entrevista.</p>
       <div data-coach="tecnica"></div>
     </section>
     <section id="s-ingles" class="wrap">
-      <div class="sec-bar"><span class="eyebrow">07 — Inglés</span><span class="sec-note">Desde A2 · obra y entrevista</span></div>
-      <p class="muted" style="margin:0 0 16px;max-width:68ch">Preguntas en inglés de obra y de entrevista, ajustadas a tu nivel del curso. Las correcciones vienen en español.</p>
+      <div class="sec-bar"><span class="eyebrow" id="ingEyebrow">07 — Inglés</span><span class="sec-note" id="ingNote">Desde A2 · obra y entrevista</span></div>
+      <p class="muted" id="ingP" style="margin:0 0 16px;max-width:68ch">Preguntas en inglés de obra y de entrevista, ajustadas a tu nivel del curso. Las correcciones vienen en español.</p>
       <div data-coach="ingles"></div>
     </section>
 
@@ -587,10 +591,10 @@ section.on{animation:fadein .28s ease}
       <div class="two">
         <div class="card">
           <div class="eyebrow">Horas de práctica</div>
-          <p class="muted" style="margin:0 0 4px">Anota cada vez que practiques software o inglés.</p>
+          <p class="muted" id="registroP" style="margin:0 0 4px">Anota cada vez que practiques software o inglés.</p>
           <form class="form" id="logForm">
             <div class="r">
-              <label>Habilidad<select id="logSkill"><option>AutoCAD</option><option>Civil 3D</option><option>Excel</option><option>MS Project</option><option>Inglés</option></select></label>
+              <label>Habilidad<select id="logSkill" data-x><option>AutoCAD</option><option>Civil 3D</option><option>Excel</option><option>MS Project</option><option>Inglés</option></select></label>
               <label>Horas<input id="logHours" type="number" min="0.25" step="0.25" placeholder="Ej. 1.5" aria-label="Horas"></label>
             </div>
             <label>Qué hiciste<input id="logNote" placeholder="Ej. planta de una vivienda" aria-label="Qué hiciste"></label>
@@ -626,6 +630,10 @@ section.on{animation:fadein .28s ease}
 </div>
 
 <script>
+(function(){var u=(localStorage.getItem('instructor-user')||'Santiago').trim()||'Santiago';var s=u.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'santiago';window.INSTRUCTOR_SLUG=s;var c=localStorage.getItem('instructor-carrera-'+s)||'civil';window.INSTRUCTOR_CARRERA=c;if(c!=='civil')document.documentElement.classList.add('carrera-'+c);})();
+</script>
+<script src="carrera-idiomas.js"></script>
+<script>
 (function(){
   var btn = document.getElementById('themeBtn');
   var saved = localStorage.getItem('instructor-theme');
@@ -637,18 +645,36 @@ section.on{animation:fadein .28s ease}
     localStorage.setItem('instructor-theme', next);
   });
   var d = new Date();
-  document.getElementById('railDate').textContent = 'Bogotá · ' + d.getFullYear();
+  document.getElementById('railDate').textContent = (window.INSTRUCTOR_CARRERA === 'idiomas' ? 'Bogotá → Deutschland · ' : 'Bogotá · ') + d.getFullYear();
   var name = (localStorage.getItem('instructor-user') || 'Santiago').trim() || 'Santiago';
   var nameEl = document.getElementById('userName');
   if (nameEl) nameEl.textContent = name;
   var ub = document.getElementById('userBtn');
   if (ub) ub.addEventListener('click', function(){
-    var next = prompt('Escribe tu nombre para guardar tu propio progreso en este computador:', name);
-    if (next === null) return;
-    next = next.trim();
-    if (!next) return;
-    localStorage.setItem('instructor-user', next);
-    location.reload();
+    var dl = document.getElementById('perfilDlg');
+    if (!dl) {
+      dl = document.createElement('dialog'); dl.id = 'perfilDlg'; dl.className = 'perfil-dlg';
+      dl.innerHTML = '<form method="dialog" class="form"><h3 style="margin:0 0 6px">Tu perfil</h3><p class="muted" style="margin:0 0 12px">Cada nombre guarda su propio progreso en este navegador.</p>'
+        + '<label>Nombre<input id="pfName" required maxlength="40" autocomplete="off"></label>'
+        + '<label>Carrera<select id="pfCar"><option value="civil">Ingeniería civil</option><option value="idiomas">Idiomas y cultura · docente de alemán y español</option></select></label>'
+        + '<div class="bar" style="margin-top:14px"><button class="main" value="ok">Guardar</button><button value="cancel" formnovalidate>Cancelar</button></div></form>';
+      document.body.appendChild(dl);
+      var slugOf = function(u){ return u.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'santiago'; };
+      dl.querySelector('#pfName').addEventListener('input', function(){
+        var c = localStorage.getItem('instructor-carrera-' + slugOf(this.value.trim() || 'x'));
+        if (c) dl.querySelector('#pfCar').value = c;
+      });
+      dl.addEventListener('close', function(){
+        if (dl.returnValue !== 'ok') return;
+        var nn = dl.querySelector('#pfName').value.trim(); if (!nn) return;
+        localStorage.setItem('instructor-user', nn);
+        localStorage.setItem('instructor-carrera-' + slugOf(nn), dl.querySelector('#pfCar').value);
+        location.reload();
+      });
+    }
+    dl.querySelector('#pfName').value = name;
+    dl.querySelector('#pfCar').value = window.INSTRUCTOR_CARRERA || 'civil';
+    dl.returnValue = ''; dl.showModal();
   });
 })();
 </script>
@@ -656,15 +682,34 @@ section.on{animation:fadein .28s ease}
 <script src="claude-local.js"></script>
 <script>
 {
+const CX = window.INSTRUCTOR_CARRERA === 'idiomas' ? (window.CAREER_IDIOMAS || {}) : {};
+const IDI = !!CX.COURSES;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+if (CX.texts) {
+  const T = CX.texts, setT = (id, v) => { const e = document.getElementById(id); if (e && v != null) e.textContent = v; };
+  document.title = T.title;
+  setT('topbarTxt', T.topbar); setT('coverNote', T.coverNote); setT('heroEyebrow', T.eyebrow); setT('heroH1', T.h1); setT('heroLead', T.lead);
+  setT('navTec', T.navTecnica); setT('navIng', T.navIngles); setT('entNote', T.entNote);
+  setT('tecEyebrow', T.tecEyebrow); setT('tecNote', T.tecNote); setT('tecP', T.tecP);
+  setT('ingEyebrow', T.ingEyebrow); setT('ingNote', T.ingNote); setT('ingP', T.ingP);
+  setT('catEyebrow', T.catEyebrow); setT('catH2', T.catH2); setT('registroP', T.registroP);
+  const ci = document.getElementById('coverImg'); if (ci) { ci.src = T.coverImg; ci.alt = T.coverAlt; }
+  const rn = document.getElementById('railNote'); if (rn) rn.innerHTML = T.railNote;
+  const cs = document.getElementById('coverStrip'); if (cs) cs.innerHTML = T.strip.map(([b, sp]) => `<div><b>${esc(b)}</b><span>${esc(sp)}</span></div>`).join('');
+  const ph = (id, v) => { const e = document.getElementById(id); if (e) e.placeholder = v; };
+  ph('logNote', 'Ej. ficha de vocabulario en Canva'); ph('appCompany', 'Institución (VHS, colegio, academia…)'); ph('appRole', 'Ej. Lehrkraft DaF/DaZ');
+  const ls = document.getElementById('logSkill'); if (ls) ls.innerHTML = CX.SKILLS.map(k => `<option>${esc(k)}</option>`).join('');
+}
+
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 const fdate = ts => new Date(ts).toLocaleDateString('es-CO', {day:'numeric', month:'short'});
 const status = t => { $('#status').textContent = t || ''; };
 
-const PERFIL = 'Candidato: Santiago Lozano Sotelo, estudiante de último semestre de Ingeniería Civil en la Escuela Colombiana de Ingeniería Julio Garavito (Bogotá), con enfoque en construcción y geotecnia. Experiencia 2021-2025 con el contratista Ramón Idalgo: demolición, remodelación y acabados en obra blanca; instalación de pisos, enchapes, drywall y cubiertas; trabajos en cocinas, baños, patios y pintura; empezó como ayudante y llegó a ejecutor autónomo, supervisando instalaciones de pisos y enchapes. Promedio 3.7, asignatura destacada Geomática. Excel avanzado; Civil 3D (AutoCAD) y MS Project en aprendizaje; se prepara como auxiliar de residente de obra. Inglés B1. Busca práctica como aprendiz en construcción o geotecnia en Colombia; las entrevistas suelen ser telefónicas.';
+const PERFIL = CX.PERFIL || 'Candidato: Santiago Lozano Sotelo, estudiante de último semestre de Ingeniería Civil en la Escuela Colombiana de Ingeniería Julio Garavito (Bogotá), con enfoque en construcción y geotecnia. Experiencia 2021-2025 con el contratista Ramón Idalgo: demolición, remodelación y acabados en obra blanca; instalación de pisos, enchapes, drywall y cubiertas; trabajos en cocinas, baños, patios y pintura; empezó como ayudante y llegó a ejecutor autónomo, supervisando instalaciones de pisos y enchapes. Promedio 3.7, asignatura destacada Geomática. Excel avanzado; Civil 3D (AutoCAD) y MS Project en aprendizaje; se prepara como auxiliar de residente de obra. Inglés B1. Busca práctica como aprendiz en construcción o geotecnia en Colombia; las entrevistas suelen ser telefónicas.';
 
-const GOALS = [
+const GOALS = CX.GOALS || [
   {k:'apps', t:'Postulaciones enviadas', def:20, unit:''},
   {k:'calls', t:'Entrevistas conseguidas', def:3, unit:''},
   {k:'entrevista', t:'Simulacro de entrevista (promedio últimas 5)', def:8, unit:'/10', score:true},
@@ -676,7 +721,7 @@ const GOALS = [
   {k:'MS Project', t:'MS Project', def:15, unit:' h'},
   {k:'Inglés', t:'Horas de inglés', def:40, unit:' h'}
 ];
-const MODES = {
+const MODES = CX.MODES || {
   entrevista: {tag:'Simulacro de entrevista', bank:[
     'Cuénteme de usted.','¿Por qué le interesan la construcción y la geotecnia?','Hábleme de su experiencia en obra. ¿Qué hacía exactamente?','Cuénteme de un problema que tuvo en obra y cómo lo resolvió.','¿Qué manejo tiene de AutoCAD, Civil 3D, Excel y Project?','¿Cuál es su disponibilidad de horario y cuándo se gradúa?','¿Cuáles son sus principales fortalezas?','¿Cuál es una debilidad suya y qué hace para mejorarla?','¿Por qué quiere trabajar con nosotros?','¿Cuál es su aspiración salarial?','¿Cómo maneja la relación con maestros de obra y oficiales?','¿Dónde se ve en cinco años?','¿Qué hace si un trabajador no cumple con las normas de seguridad?','¿Por qué deberíamos escogerlo a usted y no a otro estudiante?','¿Tiene alguna pregunta para nosotros?'
   ]},
@@ -707,7 +752,7 @@ function values(){
     const s = sess.filter(x => x.mode === m).slice(0,5);
     v[m] = s.length ? Math.round(s.reduce((a,x) => a + x.score, 0) / s.length * 10) / 10 : 0;
   }
-  for (const k of ['AutoCAD','Civil 3D','Excel','MS Project','Inglés']) v[k] = Math.round(logs.filter(l => l.skill === k).reduce((a,l) => a + l.h, 0) * 100) / 100;
+  for (const k of (CX.SKILLS || ['AutoCAD','Civil 3D','Excel','MS Project','Inglés'])) v[k] = Math.round(logs.filter(l => l.skill === k).reduce((a,l) => a + l.h, 0) * 100) / 100;
   for (const c of ['autocad','civil3d','residente','project','ingles','geo']) v['c_' + c] = Object.values(docs).filter(d => d.kind === 'task' && d.course === c && d.status === 'aprobado').length;
   return v;
 }
@@ -743,10 +788,10 @@ function render(){
 }
 
 // targets editor
-$('#targets').innerHTML = GOALS.map(g => `<label>${esc(g.t)}<input type="number" min="0" step="0.5" id="tg-${g.k.replace(/\s/g,'')}"></label>`).join('');
-const fillTargets = () => { const t = targets(); GOALS.forEach(g => { $('#tg-' + g.k.replace(/\s/g,'')).value = t[g.k]; }); };
+$('#targets').innerHTML = GOALS.map(g => `<label>${esc(g.t)}<input type="number" min="0" step="0.5" id="tg-${g.k.replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ_-]/g,'')}"></label>`).join('');
+const fillTargets = () => { const t = targets(); GOALS.forEach(g => { $('#tg-' + g.k.replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ_-]/g,'')).value = t[g.k]; }); };
 $('#saveTargets').addEventListener('click', () => {
-  const t = {}; GOALS.forEach(g => { const n = parseFloat($('#tg-' + g.k.replace(/\s/g,'')).value); t[g.k] = isFinite(n) && n > 0 ? n : g.def; });
+  const t = {}; GOALS.forEach(g => { const n = parseFloat($('#tg-' + g.k.replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ_-]/g,'')).value); t[g.k] = isFinite(n) && n > 0 ? n : g.def; });
   save('goals', {kind:'goals', t, ts: Date.now()}); status('Metas guardadas.');
 });
 
@@ -785,7 +830,8 @@ document.querySelectorAll('[data-coach]').forEach(host => {
   const r = n => host.querySelector(`[data-r="${n}"]`);
   r('a').id = 'ans-' + mode;
   r('tag').textContent = cfg.tag;
-  if (mode === 'ingles') { r('alabel').textContent = 'Your answer (escribe o dicta en inglés)'; r('mtitle').textContent = 'Cómo sonaría mejor (en inglés)'; }
+  if (IDI) { r('alabel').textContent = 'Ihre Antwort (escríbela o díctala en alemán)'; r('mtitle').textContent = 'Cómo sonaría mejor (en alemán)'; }
+  else if (mode === 'ingles') { r('alabel').textContent = 'Your answer (escribe o dicta en inglés)'; r('mtitle').textContent = 'Cómo sonaría mejor (en inglés)'; }
   if (mode === 'tecnica') r('mtitle').textContent = 'Respuesta técnica sugerida';
   const st = {q: ''};
   coaches[mode] = {r, st};
@@ -801,7 +847,7 @@ document.querySelectorAll('[data-coach]').forEach(host => {
     if (!sample) { r('q').textContent = 'El instructor necesita OpenCode. Inicia el Instructor con iniciar.bat.'; return; }
     r('new').disabled = true; r('q').textContent = 'Pensando la pregunta…';
     const topic = cfg.topics ? cfg.topics[Math.floor(Math.random() * cfg.topics.length)] : '';
-    const prompt = mode === 'tecnica'
+    const prompt = CX.prompts ? (mode === 'tecnica' ? CX.prompts.tecnicaQ(topic, recent) : CX.prompts.inglesQ(englishLevel(), recent)) : mode === 'tecnica'
       ? `${PERFIL}\n\nEres un ingeniero geotecnista que entrevista practicantes en Colombia. Haz UNA pregunta técnica corta, de nivel de estudiante de último semestre, sobre: ${topic}. Que se pueda responder hablando en 1-2 minutos. Usa normas colombianas cuando aplique (NSR-10, INVÍAS). No repitas estas: ${JSON.stringify(recent)}.\nDevuelve solo JSON: {"pregunta":"..."}`
       : `${PERFIL}\n\nYou are an interviewer at a Colombian construction or geotechnical company. The candidate's current English level is ${englishLevel()}. Ask ONE short question in English at exactly that level (for A2: simple present or past, short and slow-paced, about the site, tools, materials or himself; for B1-B2: typical interview questions), typical for a civil engineering or construction intern (about himself, experience on site, teamwork, safety, motivation, simple technical topics). Do not repeat: ${JSON.stringify(recent)}.\nReturn only JSON: {"pregunta":"..."}`;
     try {
@@ -814,7 +860,7 @@ document.querySelectorAll('[data-coach]').forEach(host => {
 
   r('listen').addEventListener('click', () => {
     if (!tts || !st.q) return;
-    tts.speak(st.q, mode === 'ingles' ? {language:'en'} : {language:'es'}).catch(() => {});
+    tts.speak(st.q, IDI ? {language:'de'} : mode === 'ingles' ? {language:'en'} : {language:'es'}).catch(() => {});
   });
 
   r('mic').addEventListener('click', () => {
@@ -832,7 +878,7 @@ document.querySelectorAll('[data-coach]').forEach(host => {
     r('eval').disabled = true; r('msg').textContent = 'Evaluando…';
     const fmt = `Devuelve solo JSON: {"puntaje": entero de 0 a 10, "bien": "1 o 2 frases", "mejorar": ["punto concreto", "punto concreto"], "version_mejorada": "..."}`;
     const base = `${PERFIL}\n\nPregunta: ${st.q}\nRespuesta del candidato: ${a}\n\n`;
-    const prompt = mode === 'entrevista'
+    const prompt = CX.prompts ? base + (mode === 'entrevista' ? CX.prompts.evalEntrevista : mode === 'tecnica' ? CX.prompts.evalTecnica : CX.prompts.evalIngles(englishLevel())) + fmt : mode === 'entrevista'
       ? base + `Eres un instructor de carrera honesto y claro. Evalúa la respuesta como lo haría un reclutador de una constructora en una entrevista telefónica: claridad, ejemplos concretos, relación con construcción y geotecnia, duración adecuada (60-90 s hablando), tono seguro. Sé exigente: 8 o más solo si de verdad está lista para una entrevista. Escribe en español colombiano sencillo, sin palabras rebuscadas. "version_mejorada": cómo respondería él mismo, en primera persona, natural para decir por teléfono, máximo 120 palabras, SIN inventar experiencia, notas ni datos que no estén en su perfil o en su respuesta. ` + fmt
       : mode === 'tecnica'
       ? base + `Eres un ingeniero geotecnista evaluando a un practicante. Califica si la respuesta es técnicamente correcta, completa y bien explicada para un estudiante de último semestre. Si hay errores técnicos, dilo claramente en "mejorar". "version_mejorada": la respuesta técnica correcta, explicada como la diría un buen practicante en una entrevista, máximo 150 palabras. Español sencillo. ` + fmt
@@ -865,7 +911,7 @@ $('#mkPlan').addEventListener('click', async () => {
   const debiles = all('session').slice(0, 10).filter(s => s.score < 7).map(s => `${s.mode}: ${s.q} (${s.score}/10)`).join('\n') || 'ninguna';
   $('#mkPlan').disabled = true; $('#planMsg').textContent = 'Armando tu plan…';
   try {
-    const j = await sample.json(`${PERFIL}\n\nEstudia y trabaja: tiene clases martes, miércoles y viernes de día, así que las tareas deben ser cortas (20-60 min) y realistas.\n\nAvance actual hacia sus metas:\n${avance}\n\n${metaTxt}\n\nCursos de la meta actual:\n${cursos}\n\nPrácticas con puntaje bajo recientes:\n${debiles}\n\nEres su instructor de carrera. Arma un plan para esta semana con 6 tareas concretas SOLO de la meta actual (no lo abrumes con cursos de metas futuras), priorizando las partes más atrasadas y las preguntas donde le fue mal. Cada tarea debe ser específica (ej. "Importar en Civil 3D los puntos del levantamiento y crear los grupos BM y TN, 45 min"), no genérica. Incluye al menos una postulación o búsqueda de vacantes, y al menos dos tareas que sean el siguiente trabajo de un curso, nombrándolo igual que en la lista. Español sencillo.\nDevuelve solo JSON: {"tareas":[{"texto":"...","habilidad":"..."}]}`, {cache:false});
+    const j = await sample.json(`${PERFIL}\n\n${CX.prompts ? CX.prompts.planContexto : 'Estudia y trabaja: tiene clases martes, miércoles y viernes de día, así que las tareas deben ser cortas (20-60 min) y realistas.'}\n\nAvance actual hacia sus metas:\n${avance}\n\n${metaTxt}\n\nCursos de la meta actual:\n${cursos}\n\nPrácticas con puntaje bajo recientes:\n${debiles}\n\nEres su instructor de carrera. Arma un plan para esta semana con 6 tareas concretas SOLO de la meta actual (no lo abrumes con cursos de metas futuras), priorizando las partes más atrasadas y las preguntas donde le fue mal. ${CX.prompts ? "Cada tarea debe ser específica, no genérica. " + CX.prompts.planBusqueda : 'Cada tarea debe ser específica (ej. "Importar en Civil 3D los puntos del levantamiento y crear los grupos BM y TN, 45 min"), no genérica. Incluye al menos una postulación o búsqueda de vacantes'}, y al menos dos tareas que sean el siguiente trabajo de un curso, nombrándolo igual que en la lista. Español sencillo.\nDevuelve solo JSON: {"tareas":[{"texto":"...","habilidad":"..."}]}`, {cache:false});
     const tareas = (Array.isArray(j?.tareas) ? j.tareas : []).slice(0, 8).map(x => ({texto: String(x.texto || ''), habilidad: String(x.habilidad || ''), hecho: false}));
     if (tareas.length) save('plan', {kind:'plan', semana: today(), tareas, ts: Date.now()});
     else $('#planMsg').textContent = 'No salió el plan. Intenta de nuevo.';
@@ -875,7 +921,7 @@ $('#mkPlan').addEventListener('click', async () => {
 
 // ---------- cursos ----------
 const L = (n, tasks) => ({n, tasks: tasks.map(([id, t, d, e, c, key]) => ({id, t, d, e, c, key: !!key}))});
-const COURSES = [
+const COURSES = CX.COURSES || [
  {id:'autocad', name:'AutoCAD', intro:'AutoCAD para los planos que hace un ingeniero civil en Colombia: cimentaciones, plantas estructurales, despieces de refuerzo según NSR-10, topografía, exploración geotécnica, secciones de vías y redes, y entrega profesional en PDF. Es la base para el curso de Civil 3D. Las lecciones con la etiqueta VIDEO tienen video grabado en AutoCAD.', levels:[
   L('Base para planos de ingeniería', [
    ['acv1','Plantilla de ingeniería civil','Crea tu plantilla .dwt: unidades en metros, capas por disciplina con nombres claros (S-EJES, S-COLUMNAS, S-VIGAS, S-CIMENTACION, S-REFUERZO, C-TOPOGRAFIA, G-COTAS, G-TEXTOS), tipos de línea para ejes (CENTER) y elementos ocultos (HIDDEN), y estilos de texto y cota para 1:50 y 1:100.','Captura del administrador de capas y de los estilos de cota.','Capas por disciplina con color, grosor y tipo de línea; estilos de cota legibles a escala.', 1],
@@ -1177,7 +1223,7 @@ const NEW_COURSES = [
    ['ge11','Lecciones aprendidas','Redacta el informe de lecciones aprendidas de la obra: qué salió bien, qué falló y qué cambiarías en el próximo proyecto.','Tu informe.','Conclusiones concretas ligadas a datos del proyecto.'],
    ['ge12','Proyecto final de gerencia','Entrega el dossier de dirección de obra: acta de inicio, EDT, cronograma, presupuesto, flujo, curva S, matriz de riesgos y plan de calidad.','PDF o capturas ordenadas.','Documentos conectados entre sí, listo para mostrar en una entrevista.']])]}
 ];
-COURSES.push(...NEW_COURSES);
+if (!IDI) COURSES.push(...NEW_COURSES);
 const ALLT = {}; COURSES.forEach(c => c.levels.forEach((l, li) => l.tasks.forEach(t => { ALLT[t.id] = {...t, course: c, level: li}; })));
 const tdoc = id => docs['k_' + id];
 const tstat = id => tdoc(id)?.status || 'pendiente';
@@ -1208,8 +1254,8 @@ function md(s){
 
 
 // ---------- metas ----------
-const CERTS = {alturas: 'Certificado de trabajo en alturas (centro de entrenamiento autorizado)', sgsst: 'Curso virtual de 50 horas del SG-SST', copnia: 'Matrícula profesional (COPNIA) cuando te gradúes'};
-const METAS = [
+const CERTS = CX.CERTS || {alturas: 'Certificado de trabajo en alturas (centro de entrenamiento autorizado)', sgsst: 'Curso virtual de 50 horas del SG-SST', copnia: 'Matrícula profesional (COPNIA) cuando te gradúes'};
+const METAS = CX.METAS || [
   {t: 'Listo para postularme', why: 'Lo básico que te piden para entrar a una práctica en obra.', parts: [{c:'autocad', lv:[0,1]}, {c:'residente', lv:[0,1]}, {c:'ingles', lv:[0,1]}, {cert:'alturas'}, {cert:'sgsst'}, {score:'entrevista', min:7, t:'Simulacro de entrevista con promedio de 7 o más'}]},
   {t: 'Practicante fuerte', why: 'Lo que te hace destacar entre los demás practicantes.', parts: [{c:'autocad', lv:[2,3]}, {c:'residente', lv:[2,3]}, {c:'ingles', lv:[2,3]}, {c:'project', lv:[0,1]}, {count:'apps', min:10, t:'10 postulaciones enviadas'}, {score:'entrevista', min:8, t:'Simulacro de entrevista con promedio de 8 o más'}]},
   {t: 'Ingeniero de obra y geotecnia', why: 'Las herramientas de un ingeniero junior completo en obra y geotecnia.', parts: [{c:'civil3d', lv:[0,1,2,3]}, {c:'geo', lv:[0,1,2,3]}, {c:'geosoft', lv:[0,1]}, {c:'project', lv:[2,3]}, {c:'ingles', lv:[4,5]}, {cert:'copnia'}]},
@@ -1221,7 +1267,7 @@ const courseMeta = cid => METAS.findIndex(m => m.parts.some(p => p.c === cid));
 let showAll = false;
 
 // ---------- rutas de la ingeniería civil ----------
-const RUTAS = [
+const RUTAS = CX.RUTAS || [
  {id:'construccion', name:'Construcción', img:'img/construccion.jpg', tag:'Obra, planos y control', para:'Te gusta estar en obra, leer planos, controlar materiales y coordinar cuadrillas. Es la línea más directa para entrar como aprendiz de residente.', courses:[...ORDER, 'gerencia'], first:'acv1'},
  {id:'geotecnia', name:'Geotecnia', img:'img/geotecnia.jpg', tag:'Suelos, cimentación y taludes', para:'Te atrae lo que está debajo de la obra: ensayos de suelos, capacidad portante, asentamientos y estabilidad de taludes.', courses:['geo','geosoft','civil3d','autocad','code'], first:'gt1'},
  {id:'estructura', name:'Estructuras', img:'img/estructura.jpg', tag:'Cálculo, norma y modelos', para:'Te gusta calcular cuánto aguanta un edificio, modelarlo en ETABS o SAP2000 y dibujar el refuerzo según la NSR-10.', courses:['estructura','autocad','revit','geo','code'], first:'es1'},
@@ -1234,13 +1280,13 @@ const RUTAS = [
  {id:'ambiente', name:'Sostenibilidad', img:'img/ambiente.jpg', tag:'Obra verde y recursos', para:'Quieres reducir el impacto de la construcción: huella de carbono, agua lluvia, energía, residuos y gestión ambiental.', courses:['ambiente','urbanismo','hidraulica','residente'], first:'am1'}
 ];
 const trackInfo = id => RUTAS.find(r => r.id === id) || RUTAS[0];
-let curTrack = 'construccion', trackChosen = false;
+let curTrack = CX.texts?.defaultTrack || 'construccion', trackChosen = false;
 function renderRutas(){
   if (!trackChosen && docs.vocacion?.ruta && RUTAS.some(r => r.id === docs.vocacion.ruta)) curTrack = docs.vocacion.ruta;
   const grid = $('#rutaGrid'); if (!grid) return;
   grid.innerHTML = RUTAS.map(r => `<button class="ruta ${r.id === curTrack ? 'sel' : ''}" type="button" data-ruta="${r.id}" aria-pressed="${r.id === curTrack}"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy"><span class="rb"><b>${esc(r.name)}</b><span>${esc(r.tag)}</span></span></button>`).join('');
   const feat = $('#featRoutes');
-  if (feat) feat.innerHTML = ['construccion','estructura','pavimentos'].map(id => { const r = trackInfo(id); return `<figure data-ruta="${r.id}"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy"><figcaption><b>${esc(r.name)}</b><span>${esc(r.tag)}</span></figcaption></figure>`; }).join('');
+  if (feat) feat.innerHTML = (CX.texts?.featured || ['construccion','estructura','pavimentos']).map(id => { const r = trackInfo(id); return `<figure data-ruta="${r.id}"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy"><figcaption><b>${esc(r.name)}</b><span>${esc(r.tag)}</span></figcaption></figure>`; }).join('');
   const r = trackInfo(curTrack), v = docs.vocacion;
   const hint = $('#rutaHint');
   if (hint) hint.innerHTML = v?.ruta === curTrack
@@ -1251,7 +1297,7 @@ function renderRutas(){
 }
 
 // ---------- analista de vocación ----------
-const VOCQ = [
+const VOCQ = CX.VOCQ || [
  {q:'Cuando llegas a una obra, ¿qué te llama más la atención?', h:'Elige lo que más te atrae, no lo que crees que «debería» gustarte.', o:[
   ['Ver cómo se levanta la estructura, los andamios y los acabados', {construccion:3, gerencia:1}],
   ['Revisar el plano y calcular si una viga o una columna aguanta', {estructura:3, bim:1}],
@@ -1330,11 +1376,42 @@ function renderVres(v){
       ${starts.length ? `<ol style="margin:0;padding-left:20px">${starts.map(t => `<li style="margin:6px 0"><b>${esc(t.t)}</b><br><span class="muted">${esc(t.course.name)} · Nivel 1</span></li>`).join('')}</ol>` : '<p class="muted" style="margin:0">Ya aprobaste estos primeros trabajos. Sigue con el siguiente nivel de la ruta.</p>'}
       <p class="muted" style="margin:10px 0 0">Abre cada trabajo para pedir la lección y entregar tu resultado. No tienes que hacerlos todos de una vez.</p>
     </div>
+    ${IDI ? progHTML() : ''}
     <div class="vscores"><div class="eyebrow">Cómo quedaron las rutas según tus respuestas</div>
       ${ranks.map(([id, sc]) => `<div class="goal"><b>${esc(trackInfo(id).name)}</b><span class="val">${sc} pts</span><div class="track"><i style="width:${top ? Math.round(sc / top * 100) : 0}%"></i></div></div>`).join('')}
     </div>
   </div>`;
 }
+
+function progHTML(){
+  const p = docs.programa;
+  const list = p ? `<div style="margin-top:14px"><p>${esc(p.resumen)}</p>${(p.fases || []).map(f => `<div class="card" style="margin:10px 0;padding:14px 16px"><b>${esc(f.fase)}</b> <span class="muted">· ${esc(f.duracion)}</span><p class="muted" style="margin:6px 0">${esc(f.objetivo)}</p><ol style="margin:0;padding-left:20px">${(f.trabajos || []).map(x => `<li style="margin:4px 0">${ALLT[x] ? `<button type="button" class="linkish" data-open-task="${esc(x)}">${esc(ALLT[x].t)}</button> <span class="muted">· ${esc(ALLT[x].course.name)}</span>` : esc(x)}</li>`).join('')}</ol>${(f.extra || []).length ? `<p class="muted" style="margin:8px 0 0"><b>Además:</b> ${f.extra.map(esc).join(' · ')}</p>` : ''}</div>`).join('')}<p class="muted" style="font-size:13px">Diseñado el ${esc(p.day)} para: ${esc(p.meta)}</p></div>` : '';
+  return `<div class="vstart" id="progBox"><h4>Tu programa a la medida</h4>
+    <p class="muted" style="margin:0 0 8px">Cuéntale a tu instructora qué quieres lograr: dónde te ves, con quién, en cuánto tiempo y cuántas horas a la semana tienes. Con eso arma un programa solo para ti, usando los cursos de aquí.</p>
+    <textarea id="progMeta" rows="3" style="width:100%" placeholder="Ej. En un año quiero dar clases de alemán en un curso de integración en Berlín y español a niños colombianos los sábados. Tengo 6 horas a la semana.">${esc(p?.meta || '')}</textarea>
+    <div class="bar" style="margin-top:10px"><button class="main" type="button" id="progBtn">${p ? 'Rediseñar mi programa' : 'Diseñar mi programa'}</button><span class="muted" id="progMsg"></span></div>${list}</div>`;
+}
+async function makePrograma(){
+  const meta = ($('#progMeta')?.value || '').trim(), msg = $('#progMsg');
+  if (meta.length < 20) { msg.textContent = 'Escribe tu meta con un poco más de detalle.'; return; }
+  if (!sample) { msg.textContent = 'Esta parte necesita la IA del instructor.'; return; }
+  const catalogo = COURSES.map(c => `${c.id} · ${c.name}: ` + c.levels.map((l, li) => `N${li + 1} ${l.n}: ` + l.tasks.map(t => `${t.id}=${t.t}`).join('; ')).join(' | ')).join('\n');
+  const voc = docs.vocacion ? `Ruta recomendada por el analista de vocación: ${trackInfo(docs.vocacion.ruta).name}.` : '';
+  $('#progBtn').disabled = true; msg.textContent = 'Diseñando tu programa…';
+  try {
+    const j = await sample.json(`${PERFIL}\n\n${voc}\nSu meta, en sus palabras: ${meta}\n\nCatálogo de trabajos (id=título):\n${catalogo}\n\nEres su instructora de carrera. Diseña un programa a la medida de 3 a 5 fases, en orden, realista para las horas que dice tener. En cada fase elige trabajos del catálogo por su id (los que más la acercan a SU meta, no todos), y si hace falta algo que el catálogo no tiene (un certificado, un trámite, un contacto), ponlo en "extra" como acción corta. No inventes requisitos legales: si algo depende del Bundesland o del BAMF, dilo como "verificar". Español sencillo.\nDevuelve solo JSON: {"resumen":"2 frases","fases":[{"fase":"nombre corto","duracion":"ej. 4 semanas","objetivo":"1 frase","trabajos":["id", "..."],"extra":["acción"]}]}`, {cache:false});
+    const fases = (Array.isArray(j?.fases) ? j.fases : []).slice(0, 6).map(f => ({fase: String(f.fase || ''), duracion: String(f.duracion || ''), objetivo: String(f.objetivo || ''), trabajos: (Array.isArray(f.trabajos) ? f.trabajos : []).map(String).filter(x => ALLT[x]).slice(0, 8), extra: (Array.isArray(f.extra) ? f.extra : []).map(String).slice(0, 4)}));
+    if (!fases.length) throw new Error('vacío');
+    await save('programa', {kind:'programa', meta, resumen: String(j?.resumen || ''), fases, day: today(), ts: Date.now()});
+    renderVres(vocCurrent || docs.vocacion);
+    $('#progBox')?.scrollIntoView({behavior:'smooth', block:'start'});
+  } catch(e) { msg.textContent = e?.code === 'offline' ? e.message : 'No se pudo diseñar el programa. Intenta de nuevo.'; $('#progBtn').disabled = false; }
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#progBtn')) { makePrograma(); return; }
+  const ot = e.target.closest('[data-open-task]');
+  if (ot) { const t = ALLT[ot.dataset.openTask]; if (!t) return; curCourse = t.course.id; if (!trackInfo(curTrack).courses.includes(curCourse)) showAll = true; curTask = t.id; ws.lesson = ws.answer = ''; pics = []; location.hash = '#cursos'; renderRutas(); renderCourses(); renderWs(); }
+});
 async function finishVoc(){
   const scores = vocResults(vocSel), best = scores[0][0], r = trackInfo(best);
   const motivo = `${r.para} Según tus respuestas, esta es la línea con mejor enganche para empezar, sin cerrarte a las demás.`;
@@ -1345,7 +1422,7 @@ async function finishVoc(){
   if (sample) {
     try {
       const perfil = VOCQ.map((q, i) => `${q.q} ${q.o[vocSel[i]]?.[0] || ''}`).join('\n');
-      const j = await sample.json(`Eres instructor de una universidad en Bogotá. Un estudiante de último semestre de Ingeniería Civil respondió este analista de vocación:\n${perfil}\n\nEl resultado dio la ruta de ${r.name}. Escribe UNA frase corta, sencilla y cercana (máximo 35 palabras) explicándole por qué esa ruta le conviene y qué le puede gustar de ella. Sin halagos exagerados, sin palabras rebuscadas, sin enumerar cursos.\nDevuelve solo JSON: {"nota":"..."}`, {cache:false});
+      const j = await sample.json(`${CX.prompts ? CX.prompts.vocMotivo : 'Eres instructor de una universidad en Bogotá. Un estudiante de último semestre de Ingeniería Civil respondió este analista de vocación:'}\n${perfil}\n\nEl resultado dio la ruta de ${r.name}. Escribe UNA frase corta, sencilla y cercana (máximo 35 palabras) explicándole por qué esa ruta le conviene y qué le puede gustar de ella. Sin halagos exagerados, sin palabras rebuscadas, sin enumerar cursos.\nDevuelve solo JSON: {"nota":"..."}`, {cache:false});
       const nota = String(j?.nota || '').trim().slice(0, 260);
       if (nota && docs.vocacion?.ts === v.ts) { await save('vocacion', {...v, nota}); renderVres({...v, nota}); }
     } catch(e) {}
@@ -1437,8 +1514,8 @@ function renderWs(){
     <div class="vbox" id="wVideo"></div>
     <div class="lesson" id="wLessonOut" ${lesson ? '' : 'hidden'}>${md(lesson)}</div>
     <h4 style="margin-top:20px">¿Tienes una duda?</h4>
-    <div class="bar"><input id="wQ" placeholder="Ej. ¿cómo cambio la escala de la cota?" aria-label="Tu duda" style="flex:1 1 240px"><button id="wAsk">Preguntar</button></div>
-    <label class="muted" id="wScrL" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="wScr" checked> Que el instructor mire mi pantalla (AutoCAD u otro programa abierto)</label>
+    <div class="bar"><input id="wQ" placeholder="${IDI ? 'Ej. ¿cómo pongo audio en mi Genially?' : 'Ej. ¿cómo cambio la escala de la cota?'}" aria-label="Tu duda" style="flex:1 1 240px"><button id="wAsk">Preguntar</button></div>
+    <label class="muted" id="wScrL" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="wScr" checked> Que el instructor mire mi pantalla (el programa en el que estás trabajando)</label>
     <div class="lesson" id="wAnsOut" ${ws.answer ? '' : 'hidden'}>${md(ws.answer)}</div>
     <h4 style="margin-top:20px">Entregar trabajo</h4>
     <div class="drop" id="wDrop" tabindex="0" role="button" aria-label="Pega o arrastra aquí tus capturas"><b>Pega aquí tu captura</b> con Ctrl+V (o arrástrala). Para tomarla: Windows + Shift + S.</div>
@@ -1540,7 +1617,7 @@ async function makeVideo(t, lesson){
   const box = $('#wVideo'); if (!box || !sample) return;
   box.innerHTML = '<p class="muted">Preparando el video de la lección…</p>';
   try {
-    const j = await sample.json(`${PERFIL_CORTO}\n\n${taskCtx(t)}\n\nLección que le diste:\n${lesson.slice(0, 5000)}\n\nConvierte esta lección en el guion de un video explicativo corto de 5 a 8 escenas, siguiendo el mismo paso a paso. Cada escena tiene: "titulo" (máximo 6 palabras), "narracion" (lo que dice el instructor en voz alta, 25 a 55 palabras, natural y cercano, en español colombiano sencillo, hablándole a Santiago de tú), "comando" (el comando, menú, botón o fórmula clave de esa escena tal como aparece en el programa, o "" si no aplica), "puntos" (2 a 4 frases muy cortas que se ven en pantalla). La primera escena dice qué va a aprender y para qué sirve; la última repasa los errores comunes y qué debe entregar. Si la lección tiene datos de un ejercicio, menciónalos en la escena que corresponde. Agrega "youtube": una búsqueda corta en español para encontrar un tutorial real de este tema en YouTube.\nDevuelve solo JSON: {"escenas":[{"titulo":"","narracion":"","comando":"","puntos":[""]}],"youtube":""}`, {cache:false});
+    const j = await sample.json(`${PERFIL_CORTO}\n\n${taskCtx(t)}\n\nLección que le diste:\n${lesson.slice(0, 5000)}\n\nConvierte esta lección en el guion de un video explicativo corto de 5 a 8 escenas, siguiendo el mismo paso a paso. Cada escena tiene: "titulo" (máximo 6 palabras), "narracion" (lo que dice el instructor en voz alta, 25 a 55 palabras, natural y cercano, en español colombiano sencillo, hablándole ${IDI ? "a la alumna" : "a Santiago"} de tú), "comando" (el comando, menú, botón o fórmula clave de esa escena tal como aparece en el programa, o "" si no aplica), "puntos" (2 a 4 frases muy cortas que se ven en pantalla). La primera escena dice qué va a aprender y para qué sirve; la última repasa los errores comunes y qué debe entregar. Si la lección tiene datos de un ejercicio, menciónalos en la escena que corresponde. Agrega "youtube": una búsqueda corta en español para encontrar un tutorial real de este tema en YouTube.\nDevuelve solo JSON: {"escenas":[{"titulo":"","narracion":"","comando":"","puntos":[""]}],"youtube":""}`, {cache:false});
     const escenas = (Array.isArray(j?.escenas) ? j.escenas : []).slice(0, 10).map(s => ({titulo: String(s?.titulo || ''), narracion: String(s?.narracion || ''), comando: String(s?.comando || ''), puntos: (Array.isArray(s?.puntos) ? s.puntos : []).map(String).slice(0, 4)}));
     if (!escenas.length) throw new Error('vacío');
     const video = {escenas, youtube: String(j?.youtube || '')};
@@ -1569,8 +1646,8 @@ async function shrink(file){
   return new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85));
 }
 const taskCtx = t => `Curso: ${t.course.name}. Nivel ${t.level + 1} de ${t.course.levels.length} (${t.course.levels[t.level].n}).\nTrabajo: ${t.t}\nInstrucciones: ${t.d}\nEntrega: ${t.e}\nCriterios: ${t.c}`;
-const CONV = 'Convenciones del curso: en AutoCAD el alumno dibuja en METROS (1 unidad = 1 m, plantilla métrica); la escala general de cota (DIMSCALE) es la escala del plano dividida por 1000 (0.05 para 1:50, 0.1 para 1:100, 0.02 para 1:20), y altura de texto y tamaño de flecha se escriben en milímetros de papel (2.5). Por eso, en el espacio modelo las cotas de 1:100 se ven el doble de grandes que las de 1:50, y eso es correcto. Los decimales en pantalla usan coma y en la línea de comandos se escriben con punto. Para escala de anotación (annotative) en un dibujo en metros, las escalas estándar 1:50 y 1:100 de AutoCAD NO sirven (dan textos 1000 veces más grandes): hay que crear con SCALELISTEDIT las escalas «1:50 m» (unidades de papel 1 = unidades de dibujo 0.05) y «1:100 m» (1 = 0.1), y usarlas como escala de anotación y como escala de las ventanas.';
-const PERFIL_CORTO = 'Alumno: Santiago, estudiante de último semestre de Ingeniería Civil en Bogotá, enfoque en construcción y geotecnia, con experiencia práctica en obra blanca. Ya hizo un curso básico; está aprendiendo Civil 3D 2027 Metric, MS Project, Excel para control de obra (auxiliar de residente) e inglés (empieza en A2, enfocado en ingeniería civil y construcción). Le gusta el lenguaje sencillo, directo y sin palabras rebuscadas.';
+const CONV = CX.CONV || 'Convenciones del curso: en AutoCAD el alumno dibuja en METROS (1 unidad = 1 m, plantilla métrica); la escala general de cota (DIMSCALE) es la escala del plano dividida por 1000 (0.05 para 1:50, 0.1 para 1:100, 0.02 para 1:20), y altura de texto y tamaño de flecha se escriben en milímetros de papel (2.5). Por eso, en el espacio modelo las cotas de 1:100 se ven el doble de grandes que las de 1:50, y eso es correcto. Los decimales en pantalla usan coma y en la línea de comandos se escriben con punto. Para escala de anotación (annotative) en un dibujo en metros, las escalas estándar 1:50 y 1:100 de AutoCAD NO sirven (dan textos 1000 veces más grandes): hay que crear con SCALELISTEDIT las escalas «1:50 m» (unidades de papel 1 = unidades de dibujo 0.05) y «1:100 m» (1 = 0.1), y usarlas como escala de anotación y como escala de las ventanas.';
+const PERFIL_CORTO = CX.PERFIL_CORTO || 'Alumno: Santiago, estudiante de último semestre de Ingeniería Civil en Bogotá, enfoque en construcción y geotecnia, con experiencia práctica en obra blanca. Ya hizo un curso básico; está aprendiendo Civil 3D 2027 Metric, MS Project, Excel para control de obra (auxiliar de residente) e inglés (empieza en A2, enfocado en ingeniería civil y construcción). Le gusta el lenguaje sencillo, directo y sin palabras rebuscadas.';
 
 const MAXPICS = 20;
 async function addPics(files){
@@ -1625,7 +1702,7 @@ document.addEventListener('click', async e => {
     curTask = null; ws.lesson = ws.answer = ''; pics = []; renderCourses(); $('#ws').innerHTML = '<p class="muted">Elige un trabajo de la lista para empezar.</p>'; return;
   }
   const tb = e.target.closest('[data-task-open]');
-  if (tb) { curTask = tb.dataset.taskOpen; ws.lesson = ws.answer = ''; pics = []; renderCourses(); renderWs(); if (innerWidth < 860) $('#ws').scrollIntoView({behavior:'smooth'}); return; }
+  if (tb) { if (window.INSTRUCTOR_WEB && !window.__ayuGuia) { window.__ayuGuia = 1; window.INSTRUCTOR_AYUDANTE_GUIA?.(); } curTask = tb.dataset.taskOpen; ws.lesson = ws.answer = ''; pics = []; renderCourses(); renderWs(); if (innerWidth < 860) $('#ws').scrollIntoView({behavior:'smooth'}); return; }
   if (e.target.id === 'wPicB') { $('#wPic').click(); return; }
   if (e.target.id === 'vPlay') { if (vid.playing) stopVideo(); else { if (vid.ended) showScene(0); playVideo(); } return; }
   if (e.target.id === 'vPrev' || e.target.id === 'vNext') {
@@ -1648,7 +1725,7 @@ document.addEventListener('click', async e => {
     if (!sample) { $('#wMsg').textContent = 'Inicia el Instructor con iniciar.bat para usar OpenCode.'; return; }
     const out = $('#wLessonOut'), btn = e.target; out.hidden = false; out.innerHTML = '<p class="muted">Preparando la lección…</p>'; btn.disabled = true;
     const refTxt = REFS[t.id] ? `\n\nEste trabajo ya tiene un RESULTADO ESPERADO hecho por un profesional, que el alumno ve en la misma pantalla. El ejercicio de la lección DEBE usar exactamente estos mismos datos, medidas y nombres; no inventes otros ni cambies ninguno:\n${REFS[t.id].resumen}\n${(REFS[t.id].checklist || []).map(([a, b]) => '- ' + a + ': ' + b).join('\n')}` : '';
-    const prompt = `${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${CONV}${refTxt}\n\nEres su instructor personal. Enséñale a hacer este trabajo paso a paso, como un buen profesor del SENA: primero qué va a aprender y por qué sirve en obra o en una entrevista; luego los pasos numerados con los comandos, menús o fórmulas exactas (en ${t.course.id === 'ingles' ? 'español, con ejemplos y frases útiles en inglés' : 'español'}); después los errores más comunes y cómo evitarlos. Si el trabajo necesita datos (ensayos, cargas, dimensiones), dale un ejercicio con datos concretos y realistas para resolver (si hay resultado esperado, con sus mismos datos), pero NO le des el resultado final. Si es AutoCAD, enfócalo en planos de ingeniería civil colombianos y da los comandos en inglés y en español. Si es Civil 3D, usa la versión 2027 Metric y da los nombres de comandos, pestañas y menús en inglés y en español (por ejemplo Toolspace > Prospector). Si es Excel o Project, da las fórmulas o menús exactos.${t.course.id === 'ingles' ? ' Como es inglés, explica la gramática en español con ejemplos de obra, da el vocabulario con traducción y una guía simple de pronunciación entre paréntesis (por ejemplo trowel (tráuel)), y adapta la dificultad a su nivel: ' + t.course.levels[t.level].n + '.' : ''} Máximo 450 palabras. Usa títulos cortos con ## y listas.`;
+    const prompt = `${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${CONV}${refTxt}\n\nEres su instructor personal. Enséñale a hacer este trabajo paso a paso, ${CX.prompts ? CX.prompts.lessonIntro : 'como un buen profesor del SENA: primero qué va a aprender y por qué sirve en obra o en una entrevista'}; luego los pasos numerados con los comandos, menús o fórmulas exactas (en ${t.course.id === 'ingles' ? 'español, con ejemplos y frases útiles en inglés' : 'español'}); después los errores más comunes y cómo evitarlos. Si el trabajo necesita datos (ensayos, cargas, dimensiones), dale un ejercicio con datos concretos y realistas para resolver (si hay resultado esperado, con sus mismos datos), pero NO le des el resultado final. ${CX.prompts ? CX.prompts.lessonTools : 'Si es AutoCAD, enfócalo en planos de ingeniería civil colombianos y da los comandos en inglés y en español. Si es Civil 3D, usa la versión 2027 Metric y da los nombres de comandos, pestañas y menús en inglés y en español (por ejemplo Toolspace > Prospector). Si es Excel o Project, da las fórmulas o menús exactos.'}${t.course.id === 'ingles' ? ' Como es inglés, explica la gramática en español con ejemplos de obra, da el vocabulario con traducción y una guía simple de pronunciación entre paréntesis (por ejemplo trowel (tráuel)), y adapta la dificultad a su nivel: ' + t.course.levels[t.level].n + '.' : ''} Máximo 450 palabras. Usa títulos cortos con ## y listas.`;
     stopVideo(); $('#wVideo').innerHTML = '';
     try { const r = await sample(prompt, {cache:false, onText: ({text}) => { out.innerHTML = md(text); }}); ws.lesson = r.text; out.innerHTML = md(r.text); await save('k_' + t.id, {...(tdoc(t.id) || {kind:'task', course: t.course.id, task: t.id, status: 'pendiente'}), lesson: r.text.slice(0, 6000), video: null, ts: tdoc(t.id)?.ts || Date.now()}); btn.disabled = false; makeVideo(t, r.text); return; }
     catch(err) { out.innerHTML = '<p class="muted">' + (err?.code === 'offline' ? esc(err.message) : 'No se pudo preparar la lección. Intenta de nuevo en un momento.') + '</p>'; }
@@ -1657,7 +1734,7 @@ document.addEventListener('click', async e => {
   if (e.target.id === 'wAsk') {
     const q = $('#wQ').value.trim(); if (!q) { $('#wQ').focus(); return; }
     if (!sample) return;
-    const out = $('#wAnsOut'); out.hidden = false; const scr = $('#wScr')?.checked; out.innerHTML = '<p class="muted">' + (scr ? 'Mirando tu pantalla y pensando…' : 'Pensando…') + '</p>'; e.target.disabled = true;
+    const out = $('#wAnsOut'); out.hidden = false; const scr = $('#wScr')?.checked; out.innerHTML = '<p class="muted">' + (scr ? (window.INSTRUCTOR_AYUDANTE?.espera ? `Tienes ${window.INSTRUCTOR_AYUDANTE.espera} segundos: ve a la ventana del programa que quieres que mire. Sonará un aviso cuando tome la captura.` : 'Mirando tu pantalla y pensando…') : 'Pensando…') + '</p>'; e.target.disabled = true;
     const lesson = ws.lesson || tdoc(t.id)?.lesson || '';
     try { const r = await sample(`${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${lesson ? 'Lección que ya le diste:\n' + lesson.slice(0, 4000) + '\n\n' : ''}Su duda: ${q}\n\n${CONV}\n\n${scr ? 'Va adjunta una captura de lo que tiene abierto ahora en su computador (por ejemplo AutoCAD). Primero mira la captura: di en una frase qué ves (comando activo, cuadro de diálogo, valores, escala de anotación, estilos, mensajes de la línea de comandos) y si hay un error, dónde está. Luego dale la corrección exacta para lo que tiene en pantalla, con los nombres de botones y comandos tal como aparecen en su programa. Si la captura no muestra lo que hace falta, dile qué abrir para que vuelva a preguntar.\n\n' : ''}Responde como su instructor, corto y práctico (máximo 250 palabras), con pasos si aplica.`, {cache:false, screen: scr, onText: ({text}) => { out.innerHTML = md(text); }}); ws.answer = r.text; out.innerHTML = md(r.text); $('#wQ').value = ''; }
     catch(err) { out.innerHTML = '<p class="muted">' + (err?.code === 'offline' ? esc(err.message) : 'No se pudo responder. Intenta de nuevo.') + '</p>'; }
@@ -1711,7 +1788,7 @@ document.addEventListener('change', async e => {
   }
 });
 
-function englishLevel(){ const c = COURSES.find(x => x.id === 'ingles'); const next = c.levels.flatMap(l => l.tasks).find(t => tstat(t.id) !== 'aprobado' && ALLT[t.id].level >= startLvl(c)); return next ? c.levels[ALLT[next.id].level].n.split(' ')[0] : 'B2'; }
+function englishLevel(){ if (CX.texts) return CX.texts.langLevel; const c = COURSES.find(x => x.id === 'ingles'); const next = c.levels.flatMap(l => l.tasks).find(t => tstat(t.id) !== 'aprobado' && ALLT[t.id].level >= startLvl(c)); return next ? c.levels[ALLT[next.id].level].n.split(' ')[0] : 'B2'; }
 // routing
 const TABS = ['inicio','vocacion','cursos','progreso','entrevista','tecnica','ingles','registro','plan'];
 function route(){
@@ -1769,7 +1846,7 @@ addEventListener('resize', () => { if (innerWidth > 900) route(); });
   status('Cargando tu progreso…');
   const timer = setTimeout(() => status('Está tardando en cargar. Revisa tu conexión.'), 10000);
   db.collection('data/users/' + uid).onSnapshot(snap => {
-    clearTimeout(timer); status(window.INSTRUCTOR_WEB ? 'Versión web: tu progreso se guarda en este navegador. Las lecciones, dudas y revisiones con IA funcionan en la versión de tu computador (iniciar.bat).' : '');
+    clearTimeout(timer); status(''); if (window.INSTRUCTOR_WEB) { const ayuMsg = h => status(h && h.listo ? 'Ayudante conectado: tu instructor con IA está listo.' : 'Tu progreso se guarda en este navegador. Para lecciones y dudas con IA, activa el Ayudante.'); (window.INSTRUCTOR_AYUDANTE_LISTO || Promise.resolve(null)).then(ayuMsg); addEventListener('ayudante', () => ayuMsg(window.INSTRUCTOR_AYUDANTE)); };
     const next = {}; snap.docs.forEach(d => { next[d.id] = d.data(); });
     docs = next; loaded = true; render(); fillTargets();
   }, () => { clearTimeout(timer); status('No se pudo cargar tu progreso.'); });
