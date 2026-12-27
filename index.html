@@ -197,8 +197,9 @@ details[open]>summary::before{content:"−"}
 .refimgs img{width:100%;display:block;border:1px solid var(--line);border-radius:4px;background:#000;cursor:zoom-in}
 .refimgs figcaption{font:400 11px var(--font-m);color:var(--muted);margin-top:6px}
 #zoom{position:fixed;inset:0;background:rgba(15,16,14,.94);z-index:999;overflow:auto;display:none;cursor:zoom-out}
-#zoom img{display:block;width:200%;max-width:none}
-#zoom.fit img{width:100%}
+#zoom img{display:block;width:auto;max-width:none;margin:0 auto}
+#zoom.fit{align-items:center;justify-content:center}
+#zoom.fit img{max-width:100vw;max-height:100vh;object-fit:contain}
 #zoom .zc{position:fixed;top:14px;right:18px;color:#ECE8DE;font:400 11px var(--font-m);letter-spacing:.06em;background:#000a;padding:7px 11px;border-radius:5px}
 .chk{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
 .chk:last-child{border-bottom:0}
@@ -1544,7 +1545,7 @@ function renderGoal(){
   if (!r) { box.innerHTML = `<h4>Resultado esperado</h4><p class="muted">Mira cómo debe quedar el trabajo terminado y úsalo como meta: intenta llegar a ese resultado y compara.</p><button class="main" id="wRef">Ver el resultado final</button> <span class="muted" id="wRefMsg"></span>`; return; }
   const done = r.checklist.filter((_, i) => ticks[i]).length;
   box.innerHTML = `<h4>Resultado esperado</h4><p>${esc(r.resumen)}</p>
-    ${r.imagenes.length ? `<div class="refimgs">${r.imagenes.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.pie)}" loading="lazy"><figcaption>${esc(im.pie)}</figcaption></figure>`).join('')}</div>` : ''}
+    ${r.imagenes.length ? `<div class="refimgs">${r.imagenes.map(im => `<figure><img src="${esc(im.src.replace(/\.jpg$/, '-t.jpg'))}" data-full="${esc(im.src)}" alt="${esc(im.pie)}" loading="lazy"><figcaption>${esc(im.pie)}</figcaption></figure>`).join('')}</div>` : ''}
     <div class="refsvg" id="wRefSvg" ${r.svg ? '' : 'hidden'}></div>
     <h4>Compara tu trabajo: ${done} de ${r.checklist.length} listos</h4>
     <div>${r.checklist.map(([a, b], i) => `<label class="chk ${ticks[i] ? 'on' : ''}"><input type="checkbox" data-chk="${i}" ${ticks[i] ? 'checked' : ''}><span><b>${esc(a)}</b> — ${esc(b)}</span></label>`).join('')}</div>
@@ -1857,8 +1858,8 @@ addEventListener('resize', () => { if (innerWidth > 900) route(); });
 <div id="zoom" class="fit"><span class="zc">Toca para acercar · Esc para cerrar</span><img alt=""></div>
 <script>
 (function(){const z=document.getElementById('zoom'),zi=z.querySelector('img');
-document.addEventListener('click',e=>{const im=e.target.closest('.refimgs img');if(im){zi.src=im.src;z.className='fit';z.style.display='block';return;}
-if(e.target.closest('#zoom')){if(z.classList.contains('fit')){const r=zi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.className='';requestAnimationFrame(()=>{z.scrollLeft=fx*zi.width-innerWidth/2;z.scrollTop=fy*zi.height-innerHeight/2;});}else z.style.display='none';}});
+document.addEventListener('click',e=>{const im=e.target.closest('.refimgs img');if(im){zi.src=im.dataset.full||im.src;z.className='fit';z.style.display='flex';return;}
+if(e.target.closest('#zoom')){if(z.classList.contains('fit')){const r=zi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.className='';z.style.display='block';requestAnimationFrame(()=>{z.scrollLeft=fx*zi.width-innerWidth/2;z.scrollTop=fy*zi.height-innerHeight/2;});}else z.style.display='none';}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')z.style.display='none';});})();
 </script>
 </body>

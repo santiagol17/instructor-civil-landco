@@ -9,7 +9,7 @@ const os = require('os');
 const path = require('path');
 const {spawn} = require('child_process');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const PORT = 4311;
 const WIN = process.platform === 'win32';
 const DIR = path.join(process.env.APPDATA || path.join(os.homedir(), '.config'), 'InstructorAyudante');
@@ -25,6 +25,12 @@ const DEF = {motor: 'gemini', claveGemini: '', modelo: 'gemini-2.5-flash', openc
 const leerCfg = () => { try { return {...DEF, ...JSON.parse(fs.readFileSync(CFG_FILE, 'utf8'))}; } catch (e) { return {...DEF}; } };
 const guardarCfg = c => fs.writeFileSync(CFG_FILE, JSON.stringify(c, null, 1));
 let CFG = leerCfg();
+const STARTUP = WIN && process.env.APPDATA ? path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'InstructorAyudante.cmd') : '';
+const EMPAQUETADO = !!process.pkg;
+function inicioWindows(on) {
+  if (!STARTUP || !EMPAQUETADO) return;
+  try { if (on) fs.writeFileSync(STARTUP, `@echo off\r\nstart "Ayudante del Instructor" /min "${process.execPath}"\r\n`); else if (fs.existsSync(STARTUP)) fs.unlinkSync(STARTUP); } catch (e) { console.log('No pude cambiar el inicio con Windows:', e.message); }
+}
 const listo = () => CFG.motor === 'opencode' || !!CFG.claveGemini;
 
 const PS = String.raw`param([string]$Salida, [int]$Espera = 5)
@@ -53,7 +59,10 @@ if ($w -lt 200 -or $hh -lt 150) {
 $bmp = New-Object System.Drawing.Bitmap $w, $hh
 $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
-$bmp.Save($Salida, [System.Drawing.Imaging.ImageFormat]::Png)
+$enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+$ep = New-Object System.Drawing.Imaging.EncoderParameters 1
+$ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality, [long]88)
+$bmp.Save($Salida, $enc, $ep)
 $g.Dispose(); $bmp.Dispose()
 [System.Media.SystemSounds]::Asterisk.Play()
 $sb = New-Object System.Text.StringBuilder 300
@@ -77,25 +86,59 @@ const q = s => WIN ? `"${s}"` : s;
 
 async function captura() {
   if (!WIN) return null;
-  const f = path.join(TMP, `pantalla-${Date.now()}.png`);
+  const f = path.join(TMP, `pantalla-${Date.now()}.jpg`);
   const r = await run('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', q(PS_FILE), '-Salida', q(f), '-Espera', String(CFG.segundosEspera || 5)], 60);
   if (!fs.existsSync(f)) return null;
   const b64 = fs.readFileSync(f).toString('base64'); fs.rm(f, () => {});
   return {b64, titulo: r.out.trim()};
 }
 
+// Modelos gratis de Gemini: se piden a Google los disponibles con tu clave y se prueban en orden.
+// Si uno llega a su límite (429), está saturado (503) o ya no existe (404), pasa al siguiente.
+let modelosCache = null, modelosHora = 0;
+async function modelos() {
+  if (modelosCache && Date.now() - modelosHora < 6 * 3600e3) return modelosCache;
+  let lista = [];
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {headers: {'x-goog-api-key': CFG.claveGemini}, signal: AbortSignal.timeout(15000)});
+    const j = await r.json();
+    lista = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''))
+      .filter(n => /^gemini-[\d.]+-flash(-lite)?$/.test(n) || /^gemini-flash(-lite)?-latest$/.test(n));
+  } catch (e) {}
+  const ver = n => parseFloat((n.match(/gemini-([\d.]+)/) || [0, 0])[1]);
+  lista.sort((x, y) => (x.includes('lite') - y.includes('lite')) || (ver(y) - ver(x)));
+  const pref = [CFG.modelo, ...lista, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'].filter(Boolean);
+  modelosCache = [...new Set(pref)]; modelosHora = Date.now();
+  return modelosCache;
+}
+const dormir = ms => new Promise(r => setTimeout(r, ms));
 async function gemini(prompt, imgs, json) {
   const parts = [{text: prompt}, ...imgs.map(i => ({inline_data: {mime_type: i.mime, data: i.b64}}))];
-  const body = {contents: [{role: 'user', parts}], generationConfig: json ? {responseMimeType: 'application/json'} : {}};
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(CFG.modelo || DEF.modelo)}:generateContent`;
-  const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': CFG.claveGemini}, body: JSON.stringify(body)});
-  const j = await r.json().catch(() => ({}));
-  if (r.status === 429) throw Object.assign(new Error('Gemini dice que hiciste demasiadas preguntas seguidas. Espera un minuto.'), {code: 'rate_limited'});
-  if (r.status === 400 || r.status === 403) throw Object.assign(new Error('Gemini no aceptó la petición. Revisa tu clave en http://localhost:4311 (' + (j.error?.message || r.status) + ')'), {code: 'clave'});
-  if (!r.ok) throw Object.assign(new Error('Gemini: ' + (j.error?.message || r.status)), {code: 'error'});
-  const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-  if (!text) throw new Error('Gemini no devolvió respuesta (puede ser un filtro de contenido). Intenta reformular.');
-  return text;
+  const body = JSON.stringify({contents: [{role: 'user', parts}], generationConfig: json ? {responseMimeType: 'application/json'} : {}});
+  let ultimo = null, limite = false;
+  for (const m of await modelos()) {
+    for (let intento = 0; intento < 2; intento++) {
+      let r, j;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,
+          {method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': CFG.claveGemini}, body, signal: AbortSignal.timeout(150000)});
+        j = await r.json().catch(() => ({}));
+      } catch (e) { ultimo = new Error('No hay conexión con Gemini. Revisa tu internet.'); await dormir(1500); continue; }
+      if (r.ok) {
+        const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+        if (text) { if (m !== CFG.modelo) console.log('  (respondió ' + m + ')'); return text; }
+        ultimo = new Error('Gemini no devolvió respuesta (puede ser un filtro de contenido). Intenta reformular.'); break;
+      }
+      const msg = j.error?.message || String(r.status);
+      if (r.status === 400 && /api key|API_KEY/i.test(msg) || r.status === 401 || r.status === 403)
+        throw Object.assign(new Error('Gemini no aceptó tu clave. Revísala en http://localhost:4311 (' + msg + ')'), {code: 'clave'});
+      if (r.status === 429) { limite = true; ultimo = new Error('Llegaste al límite gratis de Gemini por ahora. Espera un minuto (o hasta mañana si es el límite diario).'); break; }
+      if (r.status === 404) { ultimo = new Error('Modelo no disponible: ' + m); break; }
+      if (r.status >= 500) { ultimo = new Error('Gemini está saturado en este momento. Intenta de nuevo.'); await dormir(2000 * (intento + 1)); continue; }
+      ultimo = new Error('Gemini: ' + msg); break;
+    }
+  }
+  throw Object.assign(ultimo || new Error('Gemini no respondió.'), {code: limite ? 'rate_limited' : 'error'});
 }
 
 async function opencode(prompt, imgs, json) {
@@ -116,7 +159,7 @@ async function preguntar({prompt = '', images = [], screen = false, json = false
   let nota = '';
   if (screen) {
     const c = await captura();
-    if (c) { imgs.unshift({b64: c.b64, mime: 'image/png'}); nota = `\n\nLa PRIMERA imagen es una captura de la pantalla de la alumna en este momento (ventana: "${c.titulo || 'pantalla completa'}"). Mírala con atención: di en una frase qué ves (programa, menú o cuadro abierto, valores), si hay un error dónde está y por qué, y cómo corregirlo paso a paso con los nombres de botones y menús como aparecen en su programa. Si la captura no muestra lo necesario, dile qué abrir y que vuelva a preguntar.`; }
+    if (c) { imgs.unshift({b64: c.b64, mime: 'image/jpeg'}); nota = `\n\nLa PRIMERA imagen es una captura de la pantalla de la alumna en este momento (ventana: "${c.titulo || 'pantalla completa'}"). Mírala con atención: di en una frase qué ves (programa, menú o cuadro abierto, valores), si hay un error dónde está y por qué, y cómo corregirlo paso a paso con los nombres de botones y menús como aparecen en su programa. Si la captura no muestra lo necesario, dile qué abrir y que vuelva a preguntar.`; }
   }
   const full = prompt + nota;
   return CFG.motor === 'opencode' ? opencode(full, imgs, json) : gemini(full, imgs, json);
@@ -132,9 +175,10 @@ ${msg ? `<p><b>${esc(msg)}</b></p>` : ''}
 <label>Motor de IA</label><select name="motor"><option value="gemini" ${CFG.motor === 'gemini' ? 'selected' : ''}>Gemini de Google (gratis con tu clave)</option><option value="opencode" ${CFG.motor === 'opencode' ? 'selected' : ''}>OpenCode (si ya lo tienes instalado)</option></select>
 <label>Clave de Gemini</label><input name="claveGemini" type="password" autocomplete="off" placeholder="${CFG.claveGemini ? 'Guardada · escribe otra solo si la quieres cambiar' : 'Empieza por AIza…'}">
 <p class="muted">Cómo sacarla (2 minutos): <ol class="muted"><li>Entra a <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> con tu cuenta de Google.</li><li>Pulsa <b>Create API key</b> y copia la clave.</li><li>Pégala aquí y pulsa Guardar. Se guarda solo en este computador.</li></ol></p>
-<label>Modelo de Gemini</label><input name="modelo" value="${esc(CFG.modelo)}">
+<label>Modelo de Gemini preferido</label><input name="modelo" value="${esc(CFG.modelo)}"><p class="muted">Si este modelo llega a su límite gratis, el Ayudante prueba solo con otros modelos gratis de Gemini.</p>
+${EMPAQUETADO && WIN ? `<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="inicio" style="width:auto" ${STARTUP && fs.existsSync(STARTUP) ? 'checked' : ''}> Abrir el Ayudante solo cada vez que prendo el computador</label>` : ''}
 <label>Segundos para cambiar de ventana antes de la captura</label><input name="segundosEspera" type="number" min="2" max="20" value="${esc(CFG.segundosEspera)}">
-<button>Guardar</button></form>
+<button>Guardar</button> <a href="/prueba" style="margin-left:14px">Probar la IA</a></form>
 <p class="muted">Versión ${VERSION} · tu configuración está en ${esc(CFG_FILE)}</p></html>`;
 
 function leerBody(req, max = 60e6) {
@@ -167,8 +211,14 @@ http.createServer(async (req, res) => {
       const f = new URLSearchParams(await leerBody(req, 1e5));
       const n = {...CFG, motor: f.get('motor') === 'opencode' ? 'opencode' : 'gemini', modelo: (f.get('modelo') || DEF.modelo).trim(), segundosEspera: Math.max(2, Math.min(20, parseInt(f.get('segundosEspera')) || 5))};
       const k = (f.get('claveGemini') || '').trim(); if (k) n.claveGemini = k;
-      CFG = n; guardarCfg(CFG);
+      CFG = n; guardarCfg(CFG); modelosCache = null;
+      if (EMPAQUETADO && WIN) inicioWindows(f.get('inicio') === 'on');
       return send(200, pagina('Guardado.'), 'text/html; charset=utf-8');
+    }
+    if (url.pathname === '/prueba') {
+      if (!listo()) return send(200, pagina('Primero pega y guarda tu clave.'), 'text/html; charset=utf-8');
+      try { const t = await preguntar({prompt: 'Responde solo con la palabra: funcionando'}); return send(200, pagina('Prueba correcta. La IA respondió: ' + t.slice(0, 60)), 'text/html; charset=utf-8'); }
+      catch (e) { return send(200, pagina('La prueba falló: ' + e.message), 'text/html; charset=utf-8'); }
     }
     if (url.pathname === '/') return send(200, pagina(), 'text/html; charset=utf-8');
     send(404, {error: 'no encontrado'});
