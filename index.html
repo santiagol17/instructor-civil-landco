@@ -1847,7 +1847,7 @@ addEventListener('resize', () => { if (innerWidth > 900) route(); });
   status('Cargando tu progreso…');
   const timer = setTimeout(() => status('Está tardando en cargar. Revisa tu conexión.'), 10000);
   db.collection('data/users/' + uid).onSnapshot(snap => {
-    clearTimeout(timer); status(''); if (window.INSTRUCTOR_WEB) { const ayuMsg = h => status(h && h.listo ? 'Ayudante conectado: tu instructor con IA está listo.' : 'Tu progreso se guarda en este navegador. Para lecciones y dudas con IA, activa el Ayudante.'); (window.INSTRUCTOR_AYUDANTE_LISTO || Promise.resolve(null)).then(ayuMsg); addEventListener('ayudante', () => ayuMsg(window.INSTRUCTOR_AYUDANTE)); };
+    clearTimeout(timer); status(''); if (window.INSTRUCTOR_WEB) { const ayuMsg = h => status(h && h.listo ? 'Ayudante conectado: tu instructor con IA está listo.' : ''); (window.INSTRUCTOR_AYUDANTE_LISTO || Promise.resolve(null)).then(ayuMsg); addEventListener('ayudante', () => ayuMsg(window.INSTRUCTOR_AYUDANTE)); };
     const next = {}; snap.docs.forEach(d => { next[d.id] = d.data(); });
     docs = next; loaded = true; render(); fillTargets();
   }, () => { clearTimeout(timer); status('No se pudo cargar tu progreso.'); });
