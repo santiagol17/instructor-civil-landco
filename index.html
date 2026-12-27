@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instructor de ingeniería civil · Cuaderno de obra</title>
 <meta name="claude:search" content="Instructor multipista para estudiantes de ingeniería civil: portada, analista de vocación con preguntas que recomiendan por dónde empezar, y rutas prácticas de construcción, geotecnia, estructuras, pavimentos, hidráulica, topografía, BIM, gerencia, urbanismo y medio ambiente. Cada ruta tiene cursos por niveles con trabajos prácticos, lecciones, resultado esperado y revisión de entregas. Incluye progreso por metas, simulacros de entrevista, preguntas técnicas, inglés de obra, registro de horas y plan semanal.">
+<meta name="description" content="Instructor de carrera para estudiantes de ingeniería civil en Colombia: rutas de construcción, geotecnia, estructuras, pavimentos y más, con cursos por niveles, trabajos prácticos, resultado esperado, simulacros de entrevista e inglés de obra.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://landco.com.co/">
+<meta property="og:title" content="Instructor de ingeniería civil · Cuaderno de obra">
+<meta property="og:description" content="Instructor de carrera para estudiantes de ingeniería civil en Colombia: rutas de construcción, geotecnia, estructuras, pavimentos y más, con cursos por niveles, trabajos prácticos, resultado esperado, simulacros de entrevista e inglés de obra.">
+<meta property="og:image" content="https://landco.com.co/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#B44A2D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23B44A2D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='white' text-anchor='middle'%3EIC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -35,6 +44,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f
 h1,h2,h3,.big,.score,.q,.vt,.cele-t,.step b{font-family:var(--font-d);font-optical-sizing:auto;font-weight:400;letter-spacing:-.022em;line-height:1.08;margin:0}
 mark{background:none;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.web #wScrL{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Estructura: filete lateral + columna de lectura */
@@ -435,7 +445,7 @@ section.on{animation:fadein .28s ease}
       </div>
       <div class="cover-strip">
         <div class="wrap">
-          <div><b>9 rutas</b><span>Construcción, estructuras, pavimentos, hidráulica y más</span></div>
+          <div><b>10 rutas</b><span>Construcción, estructuras, pavimentos, hidráulica y más</span></div>
           <div><b>7 cursos nuevos</b><span>Con la misma estructura de trabajos y niveles</span></div>
           <div><b>Tu progreso intacto</b><span>Metas, entregas y racha guardados</span></div>
         </div>
@@ -448,7 +458,7 @@ section.on{animation:fadein .28s ease}
           <div><i>02</i><b>Elige tu ruta</b><p>Cambia de especialidad cuando quieras, sin perder lo que ya aprobaste.</p></div>
           <div><i>03</i><b>Haz y entrega trabajos</b><p>Cada curso tiene niveles, lecciones, resultado esperado y revisión de tu entrega.</p></div>
         </div>
-        <p class="credits">Fotografías gratuitas de Pexels (pexels.com/license), guardadas en este proyecto para que funcionen sin internet.</p>
+        <p class="credits">Fotografías gratuitas de Pexels (pexels.com/license), alojadas en este mismo sitio.</p>
       </div>
     </section>
 
@@ -503,7 +513,7 @@ section.on{animation:fadein .28s ease}
         <div class="course-cover-in">
           <div class="eyebrow">Catálogo de rutas · Ingeniería civil</div>
           <h2>Aprende a hacer lo que hace un ingeniero</h2>
-          <p>Nueve líneas de trabajo, cada una con cursos por niveles, trabajos prácticos, lecciones y revisión de entregas. Elige una ruta y verás solo sus cursos; tu progreso anterior sigue guardado.</p>
+          <p>Diez líneas de trabajo, cada una con cursos por niveles, trabajos prácticos, lecciones y revisión de entregas. Elige una ruta y verás solo sus cursos; tu progreso anterior sigue guardado.</p>
         </div>
       </div>
       <div class="ruta-grid" id="rutaGrid"></div>
@@ -1428,7 +1438,7 @@ function renderWs(){
     <div class="lesson" id="wLessonOut" ${lesson ? '' : 'hidden'}>${md(lesson)}</div>
     <h4 style="margin-top:20px">¿Tienes una duda?</h4>
     <div class="bar"><input id="wQ" placeholder="Ej. ¿cómo cambio la escala de la cota?" aria-label="Tu duda" style="flex:1 1 240px"><button id="wAsk">Preguntar</button></div>
-    <label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="wScr" checked> Que el instructor mire mi pantalla (AutoCAD u otro programa abierto)</label>
+    <label class="muted" id="wScrL" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="wScr" checked> Que el instructor mire mi pantalla (AutoCAD u otro programa abierto)</label>
     <div class="lesson" id="wAnsOut" ${ws.answer ? '' : 'hidden'}>${md(ws.answer)}</div>
     <h4 style="margin-top:20px">Entregar trabajo</h4>
     <div class="drop" id="wDrop" tabindex="0" role="button" aria-label="Pega o arrastra aquí tus capturas"><b>Pega aquí tu captura</b> con Ctrl+V (o arrástrala). Para tomarla: Windows + Shift + S.</div>
@@ -1641,7 +1651,7 @@ document.addEventListener('click', async e => {
     const prompt = `${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${CONV}${refTxt}\n\nEres su instructor personal. Enséñale a hacer este trabajo paso a paso, como un buen profesor del SENA: primero qué va a aprender y por qué sirve en obra o en una entrevista; luego los pasos numerados con los comandos, menús o fórmulas exactas (en ${t.course.id === 'ingles' ? 'español, con ejemplos y frases útiles en inglés' : 'español'}); después los errores más comunes y cómo evitarlos. Si el trabajo necesita datos (ensayos, cargas, dimensiones), dale un ejercicio con datos concretos y realistas para resolver (si hay resultado esperado, con sus mismos datos), pero NO le des el resultado final. Si es AutoCAD, enfócalo en planos de ingeniería civil colombianos y da los comandos en inglés y en español. Si es Civil 3D, usa la versión 2027 Metric y da los nombres de comandos, pestañas y menús en inglés y en español (por ejemplo Toolspace > Prospector). Si es Excel o Project, da las fórmulas o menús exactos.${t.course.id === 'ingles' ? ' Como es inglés, explica la gramática en español con ejemplos de obra, da el vocabulario con traducción y una guía simple de pronunciación entre paréntesis (por ejemplo trowel (tráuel)), y adapta la dificultad a su nivel: ' + t.course.levels[t.level].n + '.' : ''} Máximo 450 palabras. Usa títulos cortos con ## y listas.`;
     stopVideo(); $('#wVideo').innerHTML = '';
     try { const r = await sample(prompt, {cache:false, onText: ({text}) => { out.innerHTML = md(text); }}); ws.lesson = r.text; out.innerHTML = md(r.text); await save('k_' + t.id, {...(tdoc(t.id) || {kind:'task', course: t.course.id, task: t.id, status: 'pendiente'}), lesson: r.text.slice(0, 6000), video: null, ts: tdoc(t.id)?.ts || Date.now()}); btn.disabled = false; makeVideo(t, r.text); return; }
-    catch(err) { out.innerHTML = '<p class="muted">No se pudo preparar la lección. Intenta de nuevo en un momento.</p>'; }
+    catch(err) { out.innerHTML = '<p class="muted">' + (err?.code === 'offline' ? esc(err.message) : 'No se pudo preparar la lección. Intenta de nuevo en un momento.') + '</p>'; }
     btn.disabled = false; return;
   }
   if (e.target.id === 'wAsk') {
@@ -1650,7 +1660,7 @@ document.addEventListener('click', async e => {
     const out = $('#wAnsOut'); out.hidden = false; const scr = $('#wScr')?.checked; out.innerHTML = '<p class="muted">' + (scr ? 'Mirando tu pantalla y pensando…' : 'Pensando…') + '</p>'; e.target.disabled = true;
     const lesson = ws.lesson || tdoc(t.id)?.lesson || '';
     try { const r = await sample(`${PERFIL_CORTO}\n\n${taskCtx(t)}\n\n${lesson ? 'Lección que ya le diste:\n' + lesson.slice(0, 4000) + '\n\n' : ''}Su duda: ${q}\n\n${CONV}\n\n${scr ? 'Va adjunta una captura de lo que tiene abierto ahora en su computador (por ejemplo AutoCAD). Primero mira la captura: di en una frase qué ves (comando activo, cuadro de diálogo, valores, escala de anotación, estilos, mensajes de la línea de comandos) y si hay un error, dónde está. Luego dale la corrección exacta para lo que tiene en pantalla, con los nombres de botones y comandos tal como aparecen en su programa. Si la captura no muestra lo que hace falta, dile qué abrir para que vuelva a preguntar.\n\n' : ''}Responde como su instructor, corto y práctico (máximo 250 palabras), con pasos si aplica.`, {cache:false, screen: scr, onText: ({text}) => { out.innerHTML = md(text); }}); ws.answer = r.text; out.innerHTML = md(r.text); $('#wQ').value = ''; }
-    catch(err) { out.innerHTML = '<p class="muted">No se pudo responder. Intenta de nuevo.</p>'; }
+    catch(err) { out.innerHTML = '<p class="muted">' + (err?.code === 'offline' ? esc(err.message) : 'No se pudo responder. Intenta de nuevo.') + '</p>'; }
     e.target.disabled = false; return;
   }
   if (e.target.id === 'wSend') {
@@ -1710,7 +1720,7 @@ function route(){
   document.querySelectorAll('#nav a[href^="#"]').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('#nav .nav-group').forEach(g => {
     const has = !!g.querySelector('a[aria-current="page"]');
-    const shouldOpen = has || (g.dataset.group === 'ruta' && (cur === 'inicio' || cur === 'vocacion' || cur === 'cursos'));
+    const shouldOpen = innerWidth > 900 && (has || (g.dataset.group === 'ruta' && (cur === 'inicio' || cur === 'vocacion' || cur === 'cursos')));   // en celular el menú arranca cerrado
     g.classList.toggle('open', shouldOpen);
     const btn = g.querySelector('.nav-toggle');
     if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
@@ -1727,11 +1737,12 @@ document.addEventListener('click', e => {
     });
     return;
   }
-  if (e.target.closest('#nav a[href^="#"]') && innerWidth <= 900) {
-    document.querySelectorAll('#nav .nav-group').forEach(g => { if (!g.querySelector('a[aria-current="page"]')) { g.classList.remove('open'); const b=g.querySelector('.nav-toggle'); if(b) b.setAttribute('aria-expanded','false'); } });
+  if (innerWidth <= 900 && (e.target.closest('#nav a[href^="#"]') || !e.target.closest('#nav'))) {   // en celular: cerrar el menú al elegir o al tocar fuera
+    document.querySelectorAll('#nav .nav-group').forEach(g => { g.classList.remove('open'); const b=g.querySelector('.nav-toggle'); if(b) b.setAttribute('aria-expanded','false'); });
   }
 });
 addEventListener('hashchange', route); route(); render(); fillTargets();
+addEventListener('resize', () => { if (innerWidth > 900) route(); });
 
 // capabilities
 (async () => {
@@ -1758,7 +1769,7 @@ addEventListener('hashchange', route); route(); render(); fillTargets();
   status('Cargando tu progreso…');
   const timer = setTimeout(() => status('Está tardando en cargar. Revisa tu conexión.'), 10000);
   db.collection('data/users/' + uid).onSnapshot(snap => {
-    clearTimeout(timer); status('');
+    clearTimeout(timer); status(window.INSTRUCTOR_WEB ? 'Versión web: tu progreso se guarda en este navegador. Las lecciones, dudas y revisiones con IA funcionan en la versión de tu computador (iniciar.bat).' : '');
     const next = {}; snap.docs.forEach(d => { next[d.id] = d.data(); });
     docs = next; loaded = true; render(); fillTargets();
   }, () => { clearTimeout(timer); status('No se pudo cargar tu progreso.'); });

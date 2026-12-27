@@ -11,7 +11,14 @@
     r.onerror = no; r.readAsDataURL(b);
   });
 
+  // En internet (landco.com.co) no hay servidor con OpenCode: la IA solo funciona en el computador (iniciar.bat)
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  window.INSTRUCTOR_WEB = !LOCAL;
+  if (!LOCAL) document.documentElement.classList.add('web');   // oculta "mirar mi pantalla", que solo sirve en el computador
+  const offline = () => Object.assign(new Error('Esta parte usa la IA del instructor y solo funciona en la versión de tu computador: abre iniciar.bat y entra a http://localhost:4310.'), {code: 'offline'});
+
   async function ask(prompt, opts = {}, json = false) {
+    if (!LOCAL) throw offline();
     const images = await Promise.all((opts.images || []).map(blobToB64));
     const res = await fetch('/api/ask', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -19,7 +26,8 @@
     });
     const j = await res.json().catch(() => ({}));
     if (!res.ok) { const e = new Error(j.error || 'Error de OpenCode'); e.code = j.code || 'error'; throw e; }
-    return j.text || '';
+    if (!j.text) throw offline();
+    return j.text;
   }
 
   function parseJSON(t) {
