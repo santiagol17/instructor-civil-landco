@@ -9,7 +9,7 @@ const os = require('os');
 const path = require('path');
 const {spawn} = require('child_process');
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const PORT = 4311;
 const WIN = process.platform === 'win32';
 const DIR = path.join(process.env.APPDATA || path.join(os.homedir(), '.config'), 'InstructorAyudante');
@@ -21,10 +21,11 @@ const ORIGENES = [/^https:\/\/(www\.)?landco\.com\.co$/, /^http:\/\/(localhost|1
 if (process.env.AYUDANTE_ORIGEN_PRUEBA) ORIGENES.push(new RegExp(process.env.AYUDANTE_ORIGEN_PRUEBA));
 const origenOk = o => !o || ORIGENES.some(r => r.test(o));
 
-const DEF = {motor: 'gemini', claveGemini: '', modelo: 'gemini-2.5-flash', opencode: 'opencode', segundosEspera: 5};
+const DEF = {motor: 'gemini', claveGemini: '', modelo: 'auto', opencode: 'opencode', segundosEspera: 5};
 const leerCfg = () => { try { return {...DEF, ...JSON.parse(fs.readFileSync(CFG_FILE, 'utf8'))}; } catch (e) { return {...DEF}; } };
 const guardarCfg = c => fs.writeFileSync(CFG_FILE, JSON.stringify(c, null, 1));
 let CFG = leerCfg();
+if (/^gemini-2\.[05]-flash/.test(CFG.modelo || '')) { CFG.modelo = 'auto'; try { guardarCfg(CFG); } catch (e) {} }   // modelos que Google retiró
 const STARTUP = WIN && process.env.APPDATA ? path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'InstructorAyudante.cmd') : '';
 const EMPAQUETADO = !!process.pkg;
 function inicioWindows(on) {
@@ -93,9 +94,10 @@ async function captura() {
   return {b64, titulo: r.out.trim()};
 }
 
-// Modelos gratis de Gemini: se piden a Google los disponibles con tu clave y se prueban en orden.
-// Si uno llega a su límite (429), está saturado (503) o ya no existe (404), pasa al siguiente.
-let modelosCache = null, modelosHora = 0;
+// Modelos gratis de Gemini. Google retira modelos viejos (404) y los nuevos a veces están saturados (503),
+// así que el Ayudante pide la lista con tu clave, prueba primero el último que funcionó y salta rápido al siguiente.
+let modelosCache = null, modelosHora = 0, ultimoBueno = '';
+const muertos = new Set();
 async function modelos() {
   if (modelosCache && Date.now() - modelosHora < 6 * 3600e3) return modelosCache;
   let lista = [];
@@ -103,40 +105,42 @@ async function modelos() {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {headers: {'x-goog-api-key': CFG.claveGemini}, signal: AbortSignal.timeout(15000)});
     const j = await r.json();
     lista = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''))
-      .filter(n => /^gemini-[\d.]+-flash(-lite)?$/.test(n) || /^gemini-flash(-lite)?-latest$/.test(n));
+      .filter(n => /^gemini-[\d.]+-flash(-lite)?$/.test(n));
   } catch (e) {}
   const ver = n => parseFloat((n.match(/gemini-([\d.]+)/) || [0, 0])[1]);
-  lista.sort((x, y) => (x.includes('lite') - y.includes('lite')) || (ver(y) - ver(x)));
-  const pref = [CFG.modelo, ...lista, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'].filter(Boolean);
+  // primero los "lite" (rápidos y casi nunca saturados en el plan gratis), del más nuevo al más viejo; luego los flash
+  lista.sort((x, y) => (y.includes('lite') - x.includes('lite')) || (ver(y) - ver(x)));
+  const pref = ['gemini-flash-lite-latest', ...lista.filter(n => n.includes('lite')), 'gemini-flash-latest', ...lista.filter(n => !n.includes('lite'))];
+  if (CFG.modelo && CFG.modelo !== 'auto') pref.unshift(CFG.modelo);
   modelosCache = [...new Set(pref)]; modelosHora = Date.now();
   return modelosCache;
 }
-const dormir = ms => new Promise(r => setTimeout(r, ms));
 async function gemini(prompt, imgs, json) {
   const parts = [{text: prompt}, ...imgs.map(i => ({inline_data: {mime_type: i.mime, data: i.b64}}))];
   const body = JSON.stringify({contents: [{role: 'user', parts}], generationConfig: json ? {responseMimeType: 'application/json'} : {}});
   let ultimo = null, limite = false;
-  for (const m of await modelos()) {
-    for (let intento = 0; intento < 2; intento++) {
-      let r, j;
-      try {
-        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,
-          {method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': CFG.claveGemini}, body, signal: AbortSignal.timeout(150000)});
-        j = await r.json().catch(() => ({}));
-      } catch (e) { ultimo = new Error('No hay conexión con Gemini. Revisa tu internet.'); await dormir(1500); continue; }
-      if (r.ok) {
-        const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-        if (text) { if (m !== CFG.modelo) console.log('  (respondió ' + m + ')'); return text; }
-        ultimo = new Error('Gemini no devolvió respuesta (puede ser un filtro de contenido). Intenta reformular.'); break;
-      }
-      const msg = j.error?.message || String(r.status);
-      if (r.status === 400 && /api key|API_KEY/i.test(msg) || r.status === 401 || r.status === 403)
-        throw Object.assign(new Error('Gemini no aceptó tu clave. Revísala en http://localhost:4311 (' + msg + ')'), {code: 'clave'});
-      if (r.status === 429) { limite = true; ultimo = new Error('Llegaste al límite gratis de Gemini por ahora. Espera un minuto (o hasta mañana si es el límite diario).'); break; }
-      if (r.status === 404) { ultimo = new Error('Modelo no disponible: ' + m); break; }
-      if (r.status >= 500) { ultimo = new Error('Gemini está saturado en este momento. Intenta de nuevo.'); await dormir(2000 * (intento + 1)); continue; }
-      ultimo = new Error('Gemini: ' + msg); break;
+  const inicio = Date.now();
+  const orden = [...new Set([ultimoBueno, ...(await modelos())].filter(m => m && !muertos.has(m)))];
+  for (const m of orden) {
+    if (Date.now() - inicio > 100000) break;                       // no dejar a la alumna esperando más de ~2 minutos
+    let r, j;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,
+        {method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': CFG.claveGemini}, body, signal: AbortSignal.timeout(imgs.length ? 60000 : 40000)});
+      j = await r.json().catch(() => ({}));
+    } catch (e) { ultimo = new Error(e.name === 'TimeoutError' ? 'Gemini tardó demasiado en responder. Intenta de nuevo.' : 'No hay conexión con Gemini. Revisa tu internet.'); continue; }
+    if (r.ok) {
+      const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      if (text) { if (m !== ultimoBueno) console.log('  (modelo: ' + m + ')'); ultimoBueno = m; return text; }
+      ultimo = new Error('Gemini no devolvió respuesta (puede ser un filtro de contenido). Intenta reformular.'); continue;
     }
+    const msg = j.error?.message || String(r.status);
+    if (r.status === 400 && /api key|API_KEY/i.test(msg) || r.status === 401 || r.status === 403)
+      throw Object.assign(new Error('Gemini no aceptó tu clave. Revísala en http://localhost:4311 (' + msg + ')'), {code: 'clave'});
+    if (r.status === 404) { muertos.add(m); continue; }              // modelo retirado: no volver a probarlo
+    if (r.status === 429) { limite = true; ultimo = new Error('Llegaste al límite gratis de Gemini por ahora. Espera un minuto (o hasta mañana si es el límite diario).'); continue; }
+    if (r.status >= 500) { ultimo = new Error('Gemini está saturado en este momento. Intenta de nuevo en un rato.'); if (m === ultimoBueno) ultimoBueno = ''; continue; }
+    ultimo = new Error('Gemini: ' + msg);
   }
   throw Object.assign(ultimo || new Error('Gemini no respondió.'), {code: limite ? 'rate_limited' : 'error'});
 }
@@ -175,7 +179,7 @@ ${msg ? `<p><b>${esc(msg)}</b></p>` : ''}
 <label>Motor de IA</label><select name="motor"><option value="gemini" ${CFG.motor === 'gemini' ? 'selected' : ''}>Gemini de Google (gratis con tu clave)</option><option value="opencode" ${CFG.motor === 'opencode' ? 'selected' : ''}>OpenCode (si ya lo tienes instalado)</option></select>
 <label>Clave de Gemini</label><input name="claveGemini" type="password" autocomplete="off" placeholder="${CFG.claveGemini ? 'Guardada · escribe otra solo si la quieres cambiar' : 'Empieza por AIza…'}">
 <p class="muted">Cómo sacarla (2 minutos): <ol class="muted"><li>Entra a <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> con tu cuenta de Google.</li><li>Pulsa <b>Create API key</b> y copia la clave.</li><li>Pégala aquí y pulsa Guardar. Se guarda solo en este computador.</li></ol></p>
-<label>Modelo de Gemini preferido</label><input name="modelo" value="${esc(CFG.modelo)}"><p class="muted">Si este modelo llega a su límite gratis, el Ayudante prueba solo con otros modelos gratis de Gemini.</p>
+<label>Modelo de Gemini</label><input name="modelo" value="${esc(CFG.modelo)}"><p class="muted">Déjalo en <b>auto</b>: el Ayudante elige solo un modelo gratis que esté respondiendo${ultimoBueno ? ' (ahora usa ' + esc(ultimoBueno) + ')' : ''}.</p>
 ${EMPAQUETADO && WIN ? `<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="inicio" style="width:auto" ${STARTUP && fs.existsSync(STARTUP) ? 'checked' : ''}> Abrir el Ayudante solo cada vez que prendo el computador</label>` : ''}
 <label>Segundos para cambiar de ventana antes de la captura</label><input name="segundosEspera" type="number" min="2" max="20" value="${esc(CFG.segundosEspera)}">
 <button>Guardar</button> <a href="/prueba" style="margin-left:14px">Probar la IA</a></form>
@@ -209,7 +213,7 @@ http.createServer(async (req, res) => {
     if (url.pathname === '/config' && req.method === 'POST') {
       if (origin && !/localhost|127\.0\.0\.1/.test(origin)) return send(403, {error: 'solo desde este computador'});
       const f = new URLSearchParams(await leerBody(req, 1e5));
-      const n = {...CFG, motor: f.get('motor') === 'opencode' ? 'opencode' : 'gemini', modelo: (f.get('modelo') || DEF.modelo).trim(), segundosEspera: Math.max(2, Math.min(20, parseInt(f.get('segundosEspera')) || 5))};
+      const n = {...CFG, motor: f.get('motor') === 'opencode' ? 'opencode' : 'gemini', modelo: (f.get('modelo') || 'auto').trim(), segundosEspera: Math.max(2, Math.min(20, parseInt(f.get('segundosEspera')) || 5))};
       const k = (f.get('claveGemini') || '').trim(); if (k) n.claveGemini = k;
       CFG = n; guardarCfg(CFG); modelosCache = null;
       if (EMPAQUETADO && WIN) inicioWindows(f.get('inicio') === 'on');
