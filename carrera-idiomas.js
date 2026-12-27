@@ -3,7 +3,7 @@
 (function () {
   const L = (n, tasks) => ({n, tasks: tasks.map(([id, t, d, e, c, key]) => ({id, t, d, e, c, key: !!key}))});
 
-  const PERFIL = 'Candidata: profesora colombiana de idiomas (licenciatura en Idiomas y cultura), docente de alemán, con alemán C1.2 y TestDaF con TDN 4. Habla español como lengua materna. Quiere trabajar en Alemania enseñando alemán (DaF/DaZ) y español (ELE y español como lengua de herencia) a alemanes nativos y a migrantes, sobre todo colombianos e hispanohablantes, en universidades, colegios, academias, Volkshochschulen, cursos de integración u online. No busca prácticas: busca dominar programas digitales para enseñar, crear cursos prácticos propios y prepararse para los procesos de selección y entrevistas en Alemania.';
+  const PERFIL = 'Candidata: profesora colombiana de idiomas (licenciatura en Idiomas y cultura), docente de alemán, con alemán C1.2 y TestDaF con TDN 4. Habla español como lengua materna. Quiere trabajar en Alemania enseñando alemán (DaF/DaZ) y español (ELE y español como lengua de herencia) a hablantes nativos de alemán y a migrantes, sobre todo colombianos e hispanohablantes, en universidades, colegios, academias, Volkshochschulen, cursos de integración u online. No busca prácticas: busca dominar programas digitales para enseñar, crear cursos prácticos propios y prepararse para los procesos de selección y entrevistas en Alemania.';
   const PERFIL_CORTO = 'Alumna: profesora colombiana de alemán y español, alemán C1.2 (TestDaF TDN 4). Meta: enseñar alemán y español en Alemania (universidad, colegios, academias, cursos de integración u online), a nativos y a migrantes colombianos. Quiere desarrollar habilidades con programas para enseñar, crear cursos prácticos y prepararse para entrevistas en Alemania. Explica en español claro y cercano; los ejemplos de clase pueden ir en alemán o en español según el curso.';
   const CONV = 'Convenciones del curso: los materiales y objetivos siguen el MCER (GER en alemán) con niveles A1 a C2; las consignas para alumnos van en alemán o en español sencillo según el nivel del grupo; las entregas pueden ser capturas, enlaces (Canva, Genially, Google Sites, Moodle) o PDF; en los planes de clase se indican nivel, duración, objetivo, fases, materiales y forma social (Sozialform). Califica solo con los criterios escritos del trabajo.';
 
@@ -37,17 +37,17 @@
       'Warum sollten wir uns gerade für Sie entscheiden?',
       'Welche Gehaltsvorstellung haben Sie?',
       'Wo sehen Sie sich in fünf Jahren?',
-      'Wie würden Sie Migrantinnen und Migranten aus Kolumbien beim Ankommen in Deutschland unterstützen?',
+      'Wie würden Sie Zugewanderte aus verschiedenen Ländern beim Ankommen in Deutschland unterstützen?',
       'Worin unterscheidet sich der Unterricht in Kolumbien von dem in Deutschland?',
       'Beschreiben Sie eine Unterrichtsstunde, die besonders gut gelaufen ist.',
       'Wie bringen Sie Landeskunde und Interkulturalität in Ihren Unterricht?',
-      'Wie planen Sie eine Probestunde von 45 Minuten für ein A2-Niveau?',
+      'Wie planen Sie eine Probestunde von 45 Minuten für eine Gruppe auf A2-Niveau?',
       'Wie gehen Sie mit Lernenden um, die nicht alphabetisiert sind?'
     ]},
     tecnica: {tag:'Pregunta de didáctica', topics:[
       'enfoque comunicativo y orientado a la acción (Handlungsorientierung)',
       'el MCER/GER y las Kann-Beschreibungen',
-      'fases de una clase (Einstieg, Präsentation, Semantisierung, Übung, Transfer)',
+      'fases de una clase (Einstieg, Präsentation/Semantisierung, Übung, Transfer)',
       'corrección de errores orales y escritos',
       'diferenciación interna (Binnendifferenzierung) en grupos heterogéneos',
       'enseñanza del vocabulario',
@@ -81,8 +81,8 @@
         ['al9','Pronunciación y prosodia','Graba un texto de 1 minuto, escucha tus errores de acento, entonación y sonidos difíciles (ü, ö, ch, r) y vuelve a grabarlo mejorado.','Las dos grabaciones y tu lista de mejoras.','Diferencia audible entre la primera y la segunda versión, errores bien identificados.']])]},
     {id:'didactica', name:'Didáctica DaF/DaZ y ELE', intro:'Cómo se planean y dan las clases de idiomas en Alemania: planes de clase por fases, objetivos según el MCER, materiales propios, grupos de migrantes, niños con español como lengua de herencia y evaluación.', levels:[
       L('Planear la clase', [
-        ['dd1','Plan de clase de 45 minutos','Haz un Unterrichtsentwurf de 45 minutos para un grupo A2 de adultos sobre "Beim Arzt": objetivo, fases (Einstieg, Präsentation, Übung, Transfer), tiempos, forma social y materiales.','Tu plan de clase en tabla.','Objetivo medible, fases completas con tiempos, actividades coherentes con el objetivo.', 1],
-        ['dd2','Objetivos con el MCER','Redacta los objetivos de una unidad de 4 clases con descriptores Kann-Beschreibungen del MCER para A1 y para B1.','Tu tabla de objetivos.','Objetivos observables, nivel correcto, conectados con actividades.'],
+        ['dd1','Plan de clase de 45 minutos','Haz un Unterrichtsentwurf de 45 minutos para un grupo A2 de adultos sobre "Beim Arzt": objetivo, fases (Einstieg, Präsentation/Semantisierung, Übung, Transfer), tiempos, forma social y materiales.','Tu plan de clase en tabla.','Objetivo medible, fases completas con tiempos, actividades coherentes con el objetivo.', 1],
+        ['dd2','Objetivos con el MCER','Redacta los objetivos de una unidad de 4 clases con Kann-Beschreibungen (descriptores) del MCER/GER para A1 y para B1.','Tu tabla de objetivos.','Objetivos observables, nivel correcto, conectados con actividades.'],
         ['dd3','Ficha de trabajo en tres niveles','Diseña una ficha (Arbeitsblatt) sobre un mismo texto con tres versiones: apoyo, estándar y reto.','Las tres versiones en PDF o captura.','Diferencias reales de dificultad, consignas claras, diseño limpio.']]),
       L('Grupos reales en Alemania', [
         ['dd4','Clase para migrantes adultos','Planea una clase de alemán para migrantes adultos de nivel A1 sobre buscar vivienda (Wohnungssuche), al estilo de los cursos de integración.','Plan de clase y material.','Tema de la vida diaria, apoyo visual, tareas reales (leer un anuncio, llamar), tiempos realistas.', 1],
@@ -105,7 +105,7 @@
         ['dg7','Grabar una clase con OBS','Con OBS Studio graba una mini clase de 5 minutos con pantalla y cámara.','El video.','Audio limpio, cámara y pantalla bien ubicadas, se ve y se oye bien.', 1],
         ['dg8','Editar con CapCut','Edita en CapCut o DaVinci Resolve un video de 3 minutos con cortes, subtítulos y una portada.','El video editado.','Ritmo ágil, subtítulos correctos, portada clara.'],
         ['dg9','Clase en vivo en línea','Planea y da una clase de 30 minutos por Zoom o Teams con salas pequeñas (breakout rooms) y una herramienta interactiva.','Plan y capturas.','Interacción real, tiempos bien manejados, uso de salas y herramienta.']])]},
-    {id:'cursopropio', name:'Crea tu curso práctico', intro:'Diseña, prueba y publica un curso propio, por ejemplo "Alemán A1 para colombianos que se van a Alemania" o "Spanisch für Anfänger mit Kolumbien". Es la mejor muestra de lo que sabes hacer.', levels:[
+    {id:'cursopropio', name:'Crea tu curso práctico', intro:'Diseña, prueba y publica un curso propio, por ejemplo "Alemán A1 para colombianos que se van a Alemania" o "Spanisch für Anfänger – mit Blick auf Kolumbien". Es la mejor muestra de lo que sabes hacer.', levels:[
       L('Diseñar', [
         ['cp1','Público y meta del curso','Define a quién va dirigido tu curso, qué problema le resuelve, qué nivel tiene al empezar y al terminar, y en qué formato será (en vivo, grabado o mixto).','Ficha del curso de 1 página.','Público concreto, resultado medible, formato realista.', 1],
         ['cp2','Programa de 8 semanas','Arma el programa (syllabus) de 8 semanas con objetivos por semana según el MCER, temas, actividades y evaluación.','El programa en tabla.','Progresión lógica, objetivos medibles, carga realista por semana.'],
@@ -118,7 +118,7 @@
       L('Documentos', [
         ['de1','Lebenslauf alemán','Haz tu hoja de vida en formato alemán (tabular, antecedentes en orden cronológico inverso, datos de idiomas con nivel MCER y TestDaF).','Tu Lebenslauf en PDF.','Formato alemán correcto, 1 a 2 páginas, sin errores, logros docentes concretos.', 1],
         ['de2','Anschreiben','Escribe dos cartas de presentación en alemán: una para una academia de idiomas y otra para un puesto en una universidad o colegio.','Las dos cartas.','Adaptadas a cada lugar, estructura alemana, una página, tono profesional.'],
-        ['de3','Mapa de reconocimiento','Investiga y resume qué necesitas para cada camino: enseñar en cursos de integración (aprobación del BAMF como docente), en colegios públicos (Anerkennung en el Bundesland), en colegios privados o internacionales, y la evaluación de tu título (Zeugnisbewertung).','Tu tabla con requisitos, dónde se pide y enlaces oficiales.','Requisitos por camino, fuentes oficiales citadas, próximos pasos claros.', 1]]),
+        ['de3','Mapa de reconocimiento','Investiga y resume qué necesitas para cada camino: enseñar en cursos de integración (aprobación del BAMF como docente, § 15 IntV), en colegios públicos (Anerkennung en el Bundesland: es profesión regulada, suele pedir dos asignaturas y puede exigir una Ausgleichsmaßnahme), y en academias, VHS o colegios privados o internacionales (ahí basta normalmente la Zeugnisbewertung de la ZAB).','Tu tabla con requisitos, dónde se pide y enlaces oficiales.','Requisitos por camino, fuentes oficiales citadas, próximos pasos claros.', 1]]),
       L('Buscar y postular', [
         ['de4','Mapa de empleadores','Arma una lista de 15 posibles empleadores en la ciudad que te interese: Volkshochschulen, academias, entidades de cursos de integración, centros de idiomas de universidades, colegios privados o internacionales, clases de lengua de herencia y plataformas online.','Tu lista con enlaces y contacto.','Variedad de tipos de empleador, datos reales y verificados, prioridad marcada.'],
         ['de5','Probestunde','Planea y graba una clase de prueba de 15 minutos como la que piden en un proceso de selección.','Plan y video.','Inicio atractivo, objetivo claro, interacción, cierre con verificación.', 1],
@@ -129,18 +129,18 @@
         ['de9','Contactar instituciones','Escribe y envía 5 mensajes a instituciones de tu lista presentándote y ofreciendo una clase de prueba.','Los mensajes enviados (sin datos privados).','Mensajes personalizados, cortos, con enlace a tu portafolio.']])]},
     {id:'espanol', name:'Español como lengua extranjera', intro:'Enseñar español en Alemania: a alemanes que lo aprenden desde cero, a niños y jóvenes que lo hablan en casa, y a quienes preparan el DELE o el SIELE. Incluye cultura colombiana y variedades del español.', levels:[
       L('Español para germanohablantes', [
-        ['ec1','Errores típicos de alemanes','Haz una guía con los 12 errores más comunes de los alemanes al aprender español (ser y estar, género, subjuntivo, r y j…) con ejercicios para cada uno.','Tu guía.','Errores reales y bien explicados, ejercicios útiles, ejemplos correctos.', 1],
+        ['ec1','Errores típicos de germanohablantes','Haz una guía con los 12 errores más comunes de los germanohablantes al aprender español (ser y estar, género, subjuntivo, r y j…) con ejercicios para cada uno.','Tu guía.','Errores reales y bien explicados, ejercicios útiles, ejemplos correctos.', 1],
         ['ec2','Colombia en la clase','Diseña una unidad de cultura colombiana (Landeskunde) para A2–B1: regiones, música, comida y expresiones.','La unidad.','Cultura actual y sin estereotipos, actividades comunicativas, nivel correcto.'],
         ['ec3','Variedades del español','Prepara una clase comparando el español de Colombia y el de España: pronunciación, vocabulario y trato (tú, usted, vos).','Plan y material.','Comparación correcta, ejemplos auténticos, actividad de práctica.']]),
       L('Herencia y certificaciones', [
         ['ec4','Lectura y escritura para niños bilingües','Crea un mini programa de 4 clases de lectura y escritura en español para niños colombo-alemanes.','El programa y una ficha.','Progresión clara, adecuado a la edad, aprovecha lo que ya hablan.'],
         ['ec5','Taller con familias','Prepara un taller de 60 minutos para familias colombianas en Alemania sobre cómo mantener el español en casa.','Plan y presentación.','Consejos prácticos, actividades para hacer en casa, tono cercano.'],
-        ['ec6','Preparar el DELE','Explica la estructura del DELE B1 y arma una sesión de preparación de la prueba oral.','Resumen y sesión.','Estructura correcta del examen, práctica realista, criterios de evaluación claros.', 1]])]}
+        ['ec6','Preparar el DELE','Explica la estructura del DELE B1 (4 pruebas: comprensión de lectura 70 min, comprensión auditiva 40 min, expresión e interacción escritas 60 min, expresión e interacción orales 15 + 15 min de preparación; dos grupos y mínimo 30 puntos en cada uno) y arma una sesión de preparación de la prueba oral.','Resumen y sesión.','Estructura correcta del examen, práctica realista, criterios de evaluación claros.', 1]])]}
   ];
 
   const CERTS = {
-    bamf: 'Revisar con el BAMF si tu título te da aprobación directa como docente de cursos de integración o si necesitas la cualificación adicional DaZ',
-    anerkennung: 'Iniciar la evaluación o el reconocimiento de tu título (Zeugnisbewertung o Anerkennung en el Bundesland)'
+    bamf: 'Revisar con el BAMF tu aprobación como docente de cursos de integración (§ 15 IntV): directa solo con un título de DaF/DaZ; con otra licenciatura, normalmente la Zusatzqualifizierung DaZ (ZQ DaZ); C1 siempre; para cursos de alfabetización, aprobación adicional',
+    anerkennung: 'Iniciar el trámite que corresponda a tu camino: Anerkennung como docente en el Bundesland (colegio público, profesión regulada) o Zeugnisbewertung de la ZAB (academias, VHS, colegios privados)'
   };
   const METAS = [
     {t:'Portafolio docente digital', why:'Lo básico para mostrar cómo enseñas: planes de clase, materiales propios y tu primera clase grabada.', parts:[{c:'didactica', lv:[0]}, {c:'digital', lv:[0]}, {c:'aleman', lv:[0]}, {score:'entrevista', min:7, t:'Entrevista en alemán con promedio de 7 o más'}]},
@@ -151,9 +151,9 @@
 
   const IMG = n => 'img/idiomas/' + n + '.jpg';
   const RUTAS = [
-    {id:'integracion', name:'Alemán para migrantes', img:IMG('integracion'), tag:'DaZ y cursos de integración', para:'Quieres enseñar alemán a adultos que acaban de llegar, entre ellos colombianos: vida diaria, trabajo y examen final de los cursos de integración.', courses:['didactica','aleman','alemania','digital']},
-    {id:'escuela', name:'Colegios y lengua de herencia', img:IMG('escuela'), tag:'Niños, jóvenes y familias', para:'Te ves en un colegio: alemán para alumnos que llegan sin el idioma o español para niños que lo hablan en casa.', courses:['didactica','espanol','alemania','aleman']},
-    {id:'universidad', name:'Universidad y centros de idiomas', img:IMG('universidad'), tag:'Lectora y docente universitaria', para:'Te atrae el ambiente académico: cursos de español o alemán en centros de idiomas universitarios y puestos de lectora.', courses:['aleman','didactica','alemania','espanol']},
+    {id:'integracion', name:'Alemán para migrantes', img:IMG('integracion'), tag:'DaZ y cursos de integración', para:'Quieres enseñar alemán a adultos que acaban de llegar, entre ellos colombianos: vida diaria, trabajo y examen final de los cursos de integración. Ojo: en 2026 el BAMF frenó y luego reabrió solo en parte la admisión de participantes voluntarios, y en 2025 recortó los cursos de alemán para el trabajo (BSK); revisa cómo está la demanda en tu ciudad.', courses:['didactica','aleman','alemania','digital']},
+    {id:'escuela', name:'Colegios y lengua de herencia', img:IMG('escuela'), tag:'Niños, jóvenes y HSU (Herkunftssprachlicher Unterricht)', para:'Te ves en un colegio: alemán para alumnos que llegan sin el idioma o español para niños que lo hablan en casa.', courses:['didactica','espanol','alemania','aleman']},
+    {id:'universidad', name:'Universidad y centros de idiomas', img:IMG('universidad'), tag:'Lektorin · Lehrkraft für besondere Aufgaben (LfbA)', para:'Te atrae el ambiente académico: cursos de español o alemán en centros de idiomas universitarios y puestos de lectora.', courses:['aleman','didactica','alemania','espanol']},
     {id:'ele', name:'Español para alemanes', img:IMG('ele'), tag:'Volkshochschulen y academias', para:'Quieres enseñar español a adultos alemanes que lo aprenden por viaje, trabajo o gusto, con mucha cultura colombiana.', courses:['espanol','didactica','digital','cursopropio']},
     {id:'online', name:'Profesora online y cursos propios', img:IMG('online'), tag:'Tu propio proyecto', para:'Prefieres crear y vender tus propios cursos en línea, con horario flexible y alumnos de cualquier lugar.', courses:['cursopropio','digital','aleman','espanol']},
     {id:'materiales', name:'Diseño de materiales digitales', img:IMG('materiales'), tag:'Canva, Genially y H5P', para:'Disfrutas diseñando fichas, actividades interactivas y videos; puedes trabajar para editoriales, academias o plataformas.', courses:['digital','cursopropio','didactica','aleman']}
@@ -202,7 +202,7 @@
     planContexto: 'Trabaja como profesora, así que las tareas deben ser cortas (20-60 min) y realistas. Ejemplo de tarea específica: "Diseñar en Canva la ficha de vocabulario Beim Arzt para A2 con tu plantilla, 40 min".',
     planBusqueda: 'Incluye al menos una tarea de búsqueda de empleo o de contacto con una institución en Alemania',
     lessonIntro: 'como una buena formadora de profesores de idiomas: primero qué va a aprender y por qué le sirve en una clase o en un proceso de selección en Alemania',
-    lessonTools: 'Si el trabajo usa un programa (Canva, Genially, H5P, Moodle, Google Classroom, Wordwall, Kahoot, OBS, CapCut), da los nombres de menús y botones tal como aparecen en el programa, en español y en inglés si la interfaz suele estar en inglés. Si es un plan de clase, usa la estructura de fases alemana (Einstieg, Präsentation, Übung, Transfer) con tiempos y forma social. Si es alemán, da ejemplos en alemán y explica en español. Si el trabajo trata de requisitos o trámites en Alemania, di que verifique en la fuente oficial del Bundesland o del BAMF, porque cambian.'
+    lessonTools: 'Si el trabajo usa un programa (Canva, Genially, H5P, Moodle, Google Classroom, Wordwall, Kahoot, OBS, CapCut), da los nombres de menús y botones tal como aparecen en el programa, en español y en inglés si la interfaz suele estar en inglés. Si es un plan de clase, usa la estructura de fases alemana (Einstieg, Präsentation/Semantisierung, Übung, Transfer) con tiempos y forma social. Si es alemán, da ejemplos en alemán y explica en español. Si el trabajo trata de requisitos o trámites en Alemania, di que verifique en la fuente oficial del Bundesland o del BAMF, porque cambian.'
   };
 
   const texts = {
@@ -223,7 +223,7 @@
     catEyebrow: 'Catálogo de rutas · Idiomas y cultura', catH2: 'Aprende a hacer lo que hace una docente en Alemania',
     registroP: 'Anota cada vez que practiques un programa, alemán o didáctica.',
     featured: ['integracion', 'ele', 'online'],
-    defaultTrack: 'integracion',
+    defaultTrack: 'ele',
     langLevel: 'C1.2 (TestDaF con TDN 4)',
     ttsLang: 'de'
   };
